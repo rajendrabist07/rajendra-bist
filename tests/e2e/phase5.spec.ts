@@ -47,7 +47,7 @@ test.describe('Phase 5 Contact Hub, Footer, Case Studies, and Notes', () => {
     await expect(footer).toBeVisible();
     await expect(footer.getByText('RB.')).toBeVisible();
     await expect(footer.getByText(/Full-stack developer building typed applications/i)).toBeVisible();
-    await expect(footer.getByText('Last updated: Nov 2026')).toBeVisible();
+    await expect(footer.getByText(/Last updated:\s+\w+\s+2026/)).toBeVisible();
     await expect(footer.getByText('© 2026 Rajendra Bist. All rights reserved.')).toBeVisible();
 
     // Verify footer socials

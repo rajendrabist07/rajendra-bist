@@ -13,13 +13,13 @@ Manual actions and optional owner inputs. These cannot be automated.
 - [ ] Take 3 screenshots while logged in (ensure zero personal data/tokens are visible):
   - Sovereign: Approvals queue / execution status
   - DevGuard AI: Dashboard showing active PR review execution
-  - Chronicle: Writer workspace / rich editor
+  - Nexus AI Workspace: Writer workspace / rich editor
 - [ ] Place them in `owner-inputs/screens/<project>/`.
 
 ## Live Profile Alignment
 
 - [ ] **Resume:** `public/resume/Rajendra_Bist_Full_Stack_Developer.pdf` is active.
-- [ ] **Naukri Profile:** Confirm core projects (Sovereign, Chronicle, DevGuard AI); set React version to React 18.3.
+- [ ] **Naukri Profile:** Confirm core projects (Sovereign, Nexus AI Workspace, DevGuard AI); set React version to React 18.3.
 - [ ] **LinkedIn & GitHub:** Set website URL to `https://www.bistrajendra.com.np`.
 
 ## Google Search Console & Sitemaps
@@ -31,7 +31,7 @@ Manual actions and optional owner inputs. These cannot be automated.
 
 - [ ] **Sovereign**: Confirm problem statement: "Multi-tenant AI agent platforms require strict tenant isolation and durable execution to prevent cross-tenant data exposure and lost execution state during background runs."
 - [ ] **DevGuard AI**: Confirm problem statement: "Automated code review relying solely on single-shot LLM prompts on raw diffs produces unverified comments. Collecting deterministic static analysis, AST linting, and dependency vulnerability scans prior to inference grounds findings in concrete repository evidence."
-- [ ] **Chronicle**: Confirm problem statement: "Technical publishing platforms require verified accounts, abuse resistance, schema-validated AI tooling, and server-rendered public pages to maintain editorial trust and search visibility."
+- [ ] **Nexus AI Workspace**: Confirm problem statement: "Technical publishing platforms require verified accounts, abuse resistance, schema-validated AI tooling, and server-rendered public pages to maintain editorial trust and search visibility."
 
 ## Certificate Issuer & Date Confirmation (Needs Owner Input)
 

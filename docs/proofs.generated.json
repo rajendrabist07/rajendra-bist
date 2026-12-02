@@ -36,7 +36,7 @@
     {
       "name": "React",
       "tier": "Core",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/chronicle/main/package.json",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/nexus-ai-workspace/main/package.json",
       "regex": "\"react\":\\s*\"19",
       "status": "VERIFIED",
       "matchedLine": "\"react\": \"19.2.8\","
@@ -68,7 +68,7 @@
     {
       "name": "Tailwind CSS",
       "tier": "Working",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/chronicle/main/package.json",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/nexus-ai-workspace/main/package.json",
       "regex": "\"tailwindcss\":\\s*\"\\^?4",
       "status": "VERIFIED",
       "matchedLine": "\"tailwindcss\": \"^4\","
@@ -100,7 +100,7 @@
     {
       "name": "Vitest",
       "tier": "Working",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/chronicle/main/package.json",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/nexus-ai-workspace/main/package.json",
       "regex": "\"vitest\":",
       "status": "VERIFIED",
       "matchedLine": "\"vitest\": \"^5.0.3\""
@@ -108,7 +108,7 @@
     {
       "name": "GitHub Actions",
       "tier": "Working",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/chronicle/main/.github/workflows/ci.yml",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/nexus-ai-workspace/main/.github/workflows/ci.yml",
       "regex": "uses:\\s*actions/checkout@v4",
       "status": "VERIFIED",
       "matchedLine": "uses: actions/checkout@v4"

@@ -16,7 +16,7 @@ const PUBLIC_ROUTES = [
   '/projects',
   '/projects/sovereign',
   '/projects/devguard-ai',
-  '/projects/chronicle',
+  '/projects/nexus-ai-workspace',
   '/blog',
   '/blog/pgvector-vs-external-vector-db',
   '/blog/multi-model-llm-fallback-router',

@@ -51,6 +51,7 @@ export interface CaseFileProject {
   summary?: string;
   problem?: string;
   constraints?: string[];
+  knownLimitations?: string[];
   whatNext?: string[];
   screenshot?: {
     desktopWebp: string;

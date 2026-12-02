@@ -1,11 +1,13 @@
 import { CaseFileProject } from './types';
 
+const SOVEREIGN_SHA = 'd3d7231c1494a1e7aec12c86004c0c189324a4f6';
+
 export const SOVEREIGN_PROJECT: CaseFileProject = {
   slug: 'sovereign',
   title: 'Sovereign',
   status: 'In Development',
-  timeframe: '2026',
-  isLead: true, // Leads the section and is visibly larger
+  timeframe: 'Oct 2026 – Present',
+  isLead: false,
   headline:
     'Multi-tenant B2B workflow platform where organizations define autonomous AI agents with fail-closed database isolation.',
   summary:
@@ -44,29 +46,29 @@ export const SOVEREIGN_PROJECT: CaseFileProject = {
       label: 'Database Isolation (RLS)',
       value: 'PostgreSQL RLS with fail-closed tenant policies',
       source:
-        'https://raw.githubusercontent.com/rajendrabist07/sovereign/main/packages/db/prisma/migrations/20261002111243_enable_rls/migration.sql',
-      verifiedOn: '2026-11-19',
+        `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/packages/db/prisma/migrations/20261002111243_enable_rls/migration.sql`,
+      verifiedOn: '2026-12-02',
     },
     {
       label: 'Workflow Approvals UI',
       value: 'Human-in-the-loop review routes & components',
       source:
-        'https://raw.githubusercontent.com/rajendrabist07/sovereign/main/apps/web/app/(app)/approvals/page.tsx',
-      verifiedOn: '2026-11-19',
+        `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/apps/web/app/(app)/approvals/page.tsx`,
+      verifiedOn: '2026-12-02',
     },
     {
-      label: 'Audit Log Immutability',
-      value: 'Revoked UPDATE and DELETE on audit log tables',
+      label: 'Audit Log Role Restriction',
+      value: 'Revoked UPDATE/DELETE on audit_log from app_user',
       source:
-        'https://raw.githubusercontent.com/rajendrabist07/sovereign/main/packages/db/prisma/migrations/20261010104804_audit_log_revoke_update_delete/migration.sql',
-      verifiedOn: '2026-11-19',
+        `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/packages/db/prisma/migrations/20261010104804_audit_log_revoke_update_delete/migration.sql`,
+      verifiedOn: '2026-12-02',
     },
     {
       label: 'Monorepo Architecture',
       value: 'Turborepo workspace with web, db, and shared packages',
       source:
-        'https://raw.githubusercontent.com/rajendrabist07/sovereign/main/apps/web/package.json',
-      verifiedOn: '2026-11-19',
+        `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/apps/web/package.json`,
+      verifiedOn: '2026-12-02',
     },
   ],
   links: {

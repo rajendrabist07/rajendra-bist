@@ -9,29 +9,29 @@ const ENGINEERING_STEPS = [
   {
     number: '01',
     title: 'Schema & Migrations',
-    description: 'PostgreSQL RLS modeling with Prisma; zero-drift migrations run before app boot.',
-    evidence: 'Chronicle prisma/migrations · Sovereign enable_rls',
+    description: 'PostgreSQL schema and RLS modeling with Prisma migrations.',
+    evidence: 'Nexus prisma/schema.prisma · Sovereign enable_rls',
     icon: Database,
   },
   {
     number: '02',
     title: 'Contract Validation',
-    description: 'Runtime Zod schemas enforce boundaries on all REST inputs and tool-calling agent outputs.',
-    evidence: 'DevGuard lib/schemas · Chronicle api/validators',
+    description: 'Runtime Zod schemas validate API inputs and structured outputs.',
+    evidence: 'DevGuard lib/validation/schemas.ts · Nexus lib/validations',
     icon: ShieldCheck,
   },
   {
     number: '03',
     title: 'Automated CI Gates',
-    description: 'Vitest unit & integration test suites, linting, and GitHub Actions CI blocking regressions.',
-    evidence: 'DevGuard evals/run-eval · Chronicle vitest suite',
+    description: 'Vitest test suites, linting, and GitHub Actions CI checks.',
+    evidence: 'DevGuard evals/run-eval.ts · Portfolio ci.yml',
     icon: CheckCircle2,
   },
   {
     number: '04',
-    title: 'Resilient Deployment',
-    description: 'Multi-provider model fallback router and graceful degradation across Vercel and Render.',
-    evidence: 'DevGuard router.ts (Groq → Gemini → rules)',
+    title: 'Resilient Fallbacks',
+    description: 'Multi-provider model fallback routing and deterministic local modes.',
+    evidence: 'DevGuard router.ts · Nexus lib/ai/providers.ts',
     icon: CloudLightning,
   },
 ];
@@ -63,10 +63,10 @@ export default async function About() {
 
             <p>
               I learn by building, alongside a Diploma in IT. Since July 2026 I have shipped{' '}
-              <strong className="text-[--text-primary] font-semibold">DevGuard AI</strong>, a GitHub App
-              that reviews pull requests, and{' '}
-              <strong className="text-[--text-primary] font-semibold">Chronicle</strong>, a publishing
-              platform with AI writing tools.{' '}
+              <strong className="text-[--text-primary] font-semibold">Nexus AI Workspace</strong>, a
+              multi-tenant workspace for docs, tasks, and AI workflows, and{' '}
+              <strong className="text-[--text-primary] font-semibold">DevGuard AI</strong>, a GitHub
+              App that reviews pull requests.{' '}
               <strong className="text-[--text-primary] font-semibold">Sovereign</strong>, a
               multi-tenant SaaS for AI workflow agents, is in active development.
             </p>

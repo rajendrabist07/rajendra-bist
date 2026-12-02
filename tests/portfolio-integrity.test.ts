@@ -41,9 +41,9 @@ describe('Portfolio Integrity & Truthfulness Data Contracts', () => {
   it('verifies all featured projects have valid links, slugs, stacks, and sourced evidence', () => {
     expect(PROJECTS.length).toBeGreaterThanOrEqual(3)
     const titles = PROJECTS.map((p) => p.title)
-    expect(titles).toContain('Sovereign')
-    expect(titles).toContain('Chronicle')
+    expect(titles).toContain('Nexus AI Workspace')
     expect(titles).toContain('DevGuard AI')
+    expect(titles).toContain('Sovereign')
 
     const devguard = PROJECTS.find((p) => p.title === 'DevGuard AI')
     expect(devguard?.timeframe).toBe('Jul 2026 – Aug 2026')
@@ -84,7 +84,7 @@ describe('Portfolio Integrity & Truthfulness Data Contracts', () => {
     expect(CASE_STUDIES.length).toBeGreaterThanOrEqual(3)
     expect(getCaseStudy('sovereign')?.title).toBe('Sovereign')
     expect(getCaseStudy('devguard-ai')?.title).toBe('DevGuard AI')
-    expect(getCaseStudy('chronicle')?.title).toBe('Chronicle')
+    expect(getCaseStudy('nexus-ai-workspace')?.title).toBe('Nexus AI Workspace')
     expect(getCaseStudy('non-existent')).toBeUndefined()
 
     for (const study of CASE_STUDIES) {

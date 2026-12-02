@@ -246,7 +246,7 @@ Strictly adheres to performance and respect for accessibility:
 | |-- 1200px VERIFIED PRODUCTION CASE FILES ---------------------------------------------------| |
 +--------------------------------------------------------------------------------------------------+
 |                                                                                                  |
-| CASE FILE #01: CHRONICLE                                              [DEVOPS // CI PASS]        |
+| CASE FILE #01: nexus-ai-workspace                                              [DEVOPS // CI PASS]        |
 | Two-Service Publishing Platform & Schema-Validated AI Tooling          (Next.js 15 + Express 4)  |
 |                                                                                                  |
 | +--[INTERACTIVE ARCHITECTURE SCHEMATIC]--------------------------------------------------------+ |
@@ -272,7 +272,7 @@ Strictly adheres to performance and respect for accessibility:
 +--------------------------------------------------------------------------------------------------+
 |                                                                                                  |
 | TECHNICAL TIMELINE: DUAL-LANE (ENGINEERING WORK + SYSTEMS SHIPPED)                               |
-| [2025 - PRESENT] Independent Full-Stack Engineer   ===> Shipped Chronicle, DevGuard AI, Sovereign|
+| [2025 - PRESENT] Independent Full-Stack Engineer   ===> Shipped Nexus AI Workspace, DevGuard AI, Sovereign|
 | [2024] Full-Stack Apprenticeship & Research        ===> Mastered PostgreSQL, Inngest, Next.js   |
 |                                                                                                  |
 +--------------------------------------------------------------------------------------------------+
@@ -306,7 +306,7 @@ Strictly adheres to performance and respect for accessibility:
 | [ Download Resume (PDF) ]             |
 |                                       |
 +---------------------------------------+
-| CASE FILE #01: CHRONICLE              |
+| CASE FILE #01: nexus-ai-workspace              |
 | Two-Service Publishing Platform       |
 |                                       |
 | [Client] -> [Next.js] -> [Express API]|
@@ -345,7 +345,7 @@ Unlike heavy WebGL or Canvas background libraries that trigger continuous GPU re
 ## 10. Signature Interactive Element
 
 ### Interactive Architecture Flowchart
-For each project case file (Chronicle, Sovereign, DevGuard AI):
+For each project case file (Nexus AI Workspace, Sovereign, DevGuard AI):
 - A live interactive SVG architecture diagram that plots data flow on hover or tap.
 - Clicking an architectural block (e.g., `PostgreSQL + RLS`) highlights the corresponding schema snippet, migration file link, and security guarantee.
 - **Trace Lines:** Animated cyan dashes indicate request flow from Client -> Edge Gateway -> Service API -> Database.

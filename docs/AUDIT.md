@@ -35,7 +35,7 @@
 ```
 /                       — single-page (all sections)
 /projects               — static list
-/projects/[slug]        — devguard-ai, chronicle, sovereign (edumethod-ai redirects → /projects)
+/projects/[slug]        — devguard-ai, nexus-ai-workspace, sovereign (edumethod-ai redirects → /projects)
 /blog                   — post list (3 posts)
 /blog/[slug]            — 3 slugs
 /blog/rss.xml           — RSS feed
@@ -148,7 +148,7 @@
 |---|---|---|
 | `About.tsx:46` | "High-Throughput Backend" strength title | No throughput data. **Rewrite: "Secure API Layer"** or omit |
 | `About.tsx:111` | "production systems including AST review agents" | DevGuard AI is live → this is defensible. Rephrase to avoid "production systems" trope |
-| `Experience.tsx:40` | "Track record of shipping production APIs" | 2 live APIs (Chronicle, DevGuard). Rephrase: "Shipped two live APIs and three full-stack applications" |
+| `Experience.tsx:40` | "Track record of shipping production APIs" | 2 live APIs (Nexus AI Workspace, DevGuard). Rephrase: "Shipped two live APIs and three full-stack applications" |
 | `Contact.tsx:116` | "distributed backend" | No distributed system (multi-region, pub/sub, etc.). Remove "distributed" |
 | `Credentials.tsx` | "Rigorous practical engineering diploma" | "Rigorous" is a banned adjective. Remove |
 | `Projects.tsx:326` | "React 18.3" in DevGuard stack | DevGuard repo shows React 18.3 in `package.json` ✅ — defensible but should come from repo, not hard-coded |
@@ -180,7 +180,7 @@
 | Project | Stack shown on site | From `package.json`? |
 |---|---|---|
 | Sovereign | TypeScript, Turborepo, PostgreSQL (RLS), Inngest, Zod, Node.js, Next.js 15 | NOT verified from repo `package.json` |
-| Chronicle | Next.js 15, TypeScript, Express, Prisma, PostgreSQL, Gemini 2.5, Brevo, Vitest, GitHub Actions | NOT verified from repo |
+| Nexus AI Workspace | Next.js 15, TypeScript, Express, Prisma, PostgreSQL, Gemini 2.5, Brevo, Vitest, GitHub Actions | NOT verified from repo |
 | DevGuard AI | Next.js 15, **React 18.3**, TypeScript, Tailwind v4, Supabase, Groq, Gemini 2.5 Flash, GitHub App | React 18.3 hard-coded in `Projects.tsx:326` — package.json shows `"react": "18.3.1"` for THIS portfolio, not DevGuard repo. Needs verification from DevGuard's own repo. |
 
 ---

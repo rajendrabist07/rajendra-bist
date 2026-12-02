@@ -19,12 +19,12 @@ test.describe('Phase 4B Projects & Case Files', () => {
     const projectsSection = page.locator('#projects');
     await expect(projectsSection).toBeVisible();
 
-    // 2. Sovereign Case File (Lead)
-    const sovereignArticle = page.locator('#project-sovereign');
-    await expect(sovereignArticle).toBeVisible();
-    await expect(sovereignArticle.getByText('Featured')).toBeVisible();
-    await expect(sovereignArticle.getByText('Database-Level Isolation Over Application-Level Filters')).toBeVisible();
-    await expect(sovereignArticle.getByText('apps/web/app/(app)/approvals/page.tsx')).toBeVisible();
+    // 2. Nexus AI Workspace Case File (Lead)
+    const nexusArticle = page.locator('#project-nexus-ai-workspace');
+    await expect(nexusArticle).toBeVisible();
+    await expect(nexusArticle.getByText('Featured')).toBeVisible();
+    await expect(nexusArticle.getByText('Deterministic Local Fallback Alongside Live AI Providers')).toBeVisible();
+    await expect(nexusArticle.getByText('components/ai/copilot-chat.tsx')).toBeVisible();
 
     // 3. DevGuard AI Case File
     const devguardArticle = page.locator('#project-devguard-ai');
@@ -32,11 +32,11 @@ test.describe('Phase 4B Projects & Case Files', () => {
     await expect(devguardArticle.getByText('Static Analysis Before LLM Generation')).toBeVisible();
     await expect(devguardArticle.getByText('app/dashboard/page.tsx')).toBeVisible();
 
-    // 4. Chronicle Case File
-    const chronicleArticle = page.locator('#project-chronicle');
-    await expect(chronicleArticle).toBeVisible();
-    await expect(chronicleArticle.getByText('Fail-Safe Schema Validation on AI Outputs')).toBeVisible();
-    await expect(chronicleArticle.getByText('app/components/reading/ArticleReaderView.tsx')).toBeVisible();
+    // 4. Sovereign Case File
+    const sovereignArticle = page.locator('#project-sovereign');
+    await expect(sovereignArticle).toBeVisible();
+    await expect(sovereignArticle.getByText('Database-Level Isolation Over Application-Level Filters')).toBeVisible();
+    await expect(sovereignArticle.getByText('apps/web/app/(app)/approvals/page.tsx')).toBeVisible();
 
     // 5. Architecture Diagram Interactivity on Sovereign
     const sovereignDiagram = sovereignArticle.locator('figure[aria-label*="Architecture Diagram"]');
@@ -112,10 +112,10 @@ test.describe('Phase 4B Projects & Case Files', () => {
     await expect(page.locator('h1')).toHaveText('DevGuard AI');
     await expect(page.getByText('Static Analysis Before LLM Generation')).toBeVisible();
 
-    // Case Study Route: /projects/chronicle
-    await page.goto('/projects/chronicle');
+    // Case Study Route: /projects/nexus-ai-workspace
+    await page.goto('/projects/nexus-ai-workspace');
     await page.waitForLoadState('networkidle');
-    await expect(page.locator('h1')).toHaveText('Chronicle');
+    await expect(page.locator('h1')).toHaveText('Nexus AI Workspace');
     await expect(page.getByText('Fail-Safe Schema Validation on AI Outputs')).toBeVisible();
   });
 });

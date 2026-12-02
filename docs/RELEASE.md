@@ -68,7 +68,7 @@ The following permanent (`308`) redirects are configured in `next.config.ts` to 
 | Incoming Request Path | Canonical Target | HTTP Code | Justification |
 |---|---|---|---|
 | `/projects/edumethod-ai` | `/projects` | 308 | Retired legacy college project cleanly redirected to projects directory |
-| `/projects/socratic-ai` | `/projects/chronicle` | 308 | Previous working name redirected to Chronicle case study |
+| `/projects/socratic-ai` | `/projects/nexus-ai-workspace` | 308 | Previous working name redirected to Nexus AI Workspace case study |
 | `/Resume/resume.pdf` | `/resume/Rajendra_Bist_Full_Stack_Developer.pdf` | 308 | Case-sensitivity guard (uppercase `Resume` → lowercase canonical PDF) |
 | `/resume/resume.pdf` | `/resume/Rajendra_Bist_Full_Stack_Developer.pdf` | 308 | Legacy generic filename → canonical full-name PDF |
 | `/Resume/:path*` | `/resume/:path*` | 308 | General case-sensitivity normalization |

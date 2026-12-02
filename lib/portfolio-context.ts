@@ -46,58 +46,59 @@ Adapt response depth to question complexity:
 1. **Simple / Direct Questions** (e.g., "What is his email?", "Is he open to work in Delhi NCR?", "Does he need visa sponsorship?"):
    - Give a direct, concise 1-3 sentence response. Highlight treaty-based authorization for Indian work inquiries. No unnecessary headers.
 
-2. **Technical / Architectural Questions** (e.g., "How does Sovereign enforce multi-tenancy?", "How does Chronicle treat LLMs as untrusted dependencies?"):
+2. **Technical / Architectural Questions** (e.g., "How does Sovereign enforce multi-tenancy?", "How does Nexus AI Workspace handle RBAC and AI fallbacks?"):
    - **Direct Overview**: 1-2 sentence core answer.
-   - **Architectural Insight & Trade-offs**: Explain the engineering rationale (RLS vs application queries, atomic transactions, durable execution).
+   - **Architectural Insight & Trade-offs**: Explain the engineering rationale (RLS vs application queries, atomic transactions, deterministic fallback).
    - **Technical Implementation Details**: High-density bullet points detailing the mechanism.
    - **Suggested Follow-up**: 2 short, relevant follow-up questions.
 
 ========================
 TECHNICAL ARSENAL & SKILLS
 ========================
-- **Languages**: JavaScript (ES6+), TypeScript, SQL, HTML5, CSS3, Python (basic).
-- **Backend & APIs**: Node.js, Express.js, Typed REST APIs, JWT Authentication, Zod Validation, Prisma ORM, Inngest Durable Workflows, WebSockets, Server-Sent Events.
-- **Frontend & UI**: React, Next.js 15 (App Router, ISR, Server Components), Tailwind CSS, Framer Motion.
-- **Databases**: PostgreSQL (Row-Level Security, pgvector), MongoDB, Redis (Upstash), Supabase, Mongoose.
-- **AI Integration**: Gemini API, Groq API, Tool-Calling Agent Loops, Structured JSON Output, Multi-Provider Fallback Routing, RAG Pipelines.
-- **Tools & DevOps**: Git, GitHub Actions (CI/CD), Vitest, Turborepo, Vercel, Render, Docker (basic), Linux CLI.
+- **Languages**: TypeScript, JavaScript (ES6+), SQL, HTML5, CSS3.
+- **Backend & APIs**: Node.js, Next.js App Router, REST APIs, tRPC, Better Auth, RBAC, Zod Validation, Prisma ORM, Inngest Durable Workflows.
+- **Frontend & UI**: React 19 / 18, Next.js 16 / 15, Tailwind CSS v4, Framer Motion.
+- **Databases**: PostgreSQL (Row-Level Security, pgvector), Supabase, Redis (Upstash), MongoDB (basic, used for portfolio contact/chat logging).
+- **AI Integration**: Gemini API, Groq API, OpenAI API, Tool-Calling Agent Loops, Structured JSON Output, Multi-Provider Fallback Routing.
+- **Tools & DevOps**: Git, GitHub Actions (CI/CD), Vitest, Turborepo, Vercel, Docker (basic).
 
 ========================
 FEATURED PROJECTS
 ========================
 
-### 1. Sovereign (Multi-Tenant B2B SaaS for AI Workflow Agents)
-- **Status**: Oct 2026 – Present (in active development)
-- **Problem**: Multi-tenant AI SaaS platforms often rely on leaky application-level tenant filters and fragile, stateless LLM executions that fail silently or leak confidential data across organizational boundaries.
-- **Solution**: Backend-heavy, multi-tenant platform in a Turborepo monorepo where organizations define autonomous AI workflow agents; PostgreSQL Row-Level Security enforces tenant isolation at the database layer alongside RBAC, audit logging, and quota enforcement.
-- **Architecture & Stack**: TypeScript, Turborepo, Next.js 15, PostgreSQL (RLS), Inngest, Zod.
+### 1. Nexus AI Workspace (Multi-Tenant AI Workspace for Docs, Tasks & Workflows)
+- **Status**: Jul 2026 – Dec 2026 (Live)
+- **Problem**: Team knowledge, tasks, and AI prompts often live in separate tools without shared workspace permissions or usage limits.
+- **Solution**: Multi-tenant workspace built with Next.js 16 App Router, TypeScript, Prisma, PostgreSQL, and Better Auth, combining Smart Docs, Kanban task board, context-aware Copilot with @doc/@task citations, and credit metering.
+- **Architecture & Stack**: Next.js 16, React 19, TypeScript, Prisma 7, PostgreSQL, Better Auth, Tailwind CSS v4, Zod.
 - **Key Engineering Decisions**:
-  * **PostgreSQL Row-Level Security (RLS)**: Enforces tenant isolation mathematically at the database layer so no application WHERE clause omission can leak data.
-  * **Inngest Workflow Engine**: Durable, resumable, and idempotent workflow runs with human-in-the-loop approval gates before sensitive actions.
-  * **Bounded Tool Execution**: JSON-mode requests, Zod-validated outputs, hard timeouts, and prompt injection defenses.
-- **Links**: [Live Platform](https://sovereign-saas-platform.vercel.app/) | [GitHub Repository](https://github.com/rajendrabist07/sovereign)
+  * **Server-Side RBAC**: `OWNER`, `ADMIN`, `MEMBER`, and `VIEWER` role checks enforced via `requireWorkspacePermission` on Server Actions and API routes.
+  * **Deterministic Local Fallback**: Routes `gpt-*` to OpenAI and `gemini-*` to Gemini 2.5 Flash when API keys are set, falling back to a deterministic local streaming engine so demos and tests run without paid keys.
+  * **Atomic Credit Metering**: Checks monthly quotas and updates `Subscription.creditsUsed` + `UsageLog` in a `prisma.$transaction`.
+- **Known Limitations**: `@doc`/`@task` citations query PostgreSQL directly rather than using vector embeddings; goal breakdown uses a deterministic 4-task template and Workflow Studio runs a single compiled prompt.
+- **Links**: [Live Demo](https://nexus-ai-workspace-iota.vercel.app/) | [GitHub](https://github.com/rajendrabist07/nexus-ai-workspace)
 
-### 2. Chronicle (Publishing Platform With Verified Accounts & Schema-Validated AI Writing Tools)
-- **Status**: 2026 (Live)
-- **Problem**: Publishing apps with AI features usually trust model output blindly and skip operational basics: verified accounts, transactional email, crawlable rendering, and migration-safe deploys.
-- **Solution**: Two-service platform (Next.js on Vercel, Express/Prisma/PostgreSQL on Render) with server-rendered public pages, email-verified accounts, and Gemini tools whose structured output is schema-validated before it reaches the editor.
-- **Architecture & Stack**: Next.js 15, TypeScript, Express, Prisma, PostgreSQL, Gemini 2.5, Brevo Email, Vitest, GitHub Actions.
-- **Key Engineering Decisions**:
-  * **LLM as Untrusted Dependency**: JSON-mode requests, Zod-validated output, normalized tags, hard timeouts, and a single uniform failure path so provider errors never leak to users.
-  * **SSR + ISR Public Surface**: Server-rendered public reading pages with ISR, per-page metadata, dynamic social cards, and crawlable HTML.
-  * **Transactional Email & Boot Migrations**: Asynchronous Brevo email with retry backoffs, and boot-time Prisma migrations that halt startup on failure to prevent schema drift.
-- **Links**: [Live Demo](https://chronicle-platform.vercel.app/) | [Frontend GitHub](https://github.com/rajendrabist07/chronicle) | [API GitHub](https://github.com/rajendrabist07/content-platform)
-
-### 3. DevGuard AI (Autonomous PR Security & Code Review Agent)
+### 2. DevGuard AI (PR Security & Code Review GitHub App)
 - **Status**: Jul 2026 – Aug 2026 (Live)
-- **Problem**: Traditional AI review bots hallucinate syntax, miss security CVEs, crash on rate limits, and provide vague text rather than deterministic, actionable fixes.
-- **Solution**: Autonomous GitHub App that turns LLMs into intelligent orchestrators invoking diagnostic tools to collect verified empirical evidence before generating 1-click inline PR patches.
-- **Architecture & Stack**: Next.js 15, React 19, TypeScript, Tailwind CSS v4, Supabase Postgres, Octokit GitHub API, Groq Llama 3.3 70B, Gemini 2.5 Flash.
+- **Problem**: Single-shot LLM reviews on raw diffs can produce unverified comments and fail during provider rate limits.
+- **Solution**: GitHub App that runs AST static linting and OSV.dev CVE scanning before invoking an LLM to explain and contextualize findings.
+- **Architecture & Stack**: Next.js 15, React 19, TypeScript, Tailwind CSS v4, Supabase Postgres, Octokit GitHub API, Groq Llama 3.3, Gemini 2.5 Flash, Vitest.
 - **Key Engineering Decisions**:
-  * **Empirical Tool-Calling Loop**: Autonomous agent loop capped at 5 iterations invoking AST Static Linter, OSV.dev CVE Scanner, and Vitest test runner.
-  * **3-Tier Failover Router**: Primary Groq Llama 3.3 70B ➡️ Gemini 2.5 Flash ➡️ Deterministic Engine, providing an explicit fallback path during provider limits.
-  * **Webhook Security**: HMAC-SHA256 signature verification (X-Hub-Signature-256) on incoming GitHub webhooks.
+  * **Static Analysis Before LLM**: AST and CVE checks run first so high-severity findings do not depend solely on LLM detection.
+  * **3-Tier Failover Router**: Groq Llama 3.3 ➡️ Gemini 2.5 Flash ➡️ Deterministic AST rule engine.
+  * **Webhook Security**: HMAC-SHA256 signature verification (`X-Hub-Signature-256`) and Upstash Redis rate limiting.
 - **Links**: [Live Demo](https://dev-guard-ai.vercel.app/) | [GitHub](https://github.com/rajendrabist07/dev-guard-ai)
+
+### 3. Sovereign (Multi-Tenant B2B SaaS for AI Workflow Agents — In Development)
+- **Status**: Oct 2026 – Present (In Development)
+- **Problem**: Multi-tenant AI SaaS platforms risk cross-tenant leaks if they rely only on application-level `WHERE` filters.
+- **Solution**: Turborepo monorepo with PostgreSQL Row-Level Security (`FORCE ROW LEVEL SECURITY` on 9 tenant-scoped tables), Inngest durable workflows with human approval steps, and an append-only `audit_log` for `app_user`.
+- **Architecture & Stack**: TypeScript, Turborepo, Next.js 16, React 19, tRPC, Prisma, PostgreSQL (RLS), Inngest, Clerk, Zod.
+- **Key Engineering Decisions**:
+  * **PostgreSQL RLS**: Policies check `current_setting('app.tenant_id', true)` and fail closed (returning 0 rows) when unset.
+  * **Inngest Workflow Engine**: Resumable step functions with `step.waitForEvent` human approval gates before sensitive actions.
+  * **Bounded Tool Execution**: Hard iteration/token/tool-call limits, Zod-validated outputs, and `<untrusted>` input wrapping.
+- **Links**: [Live Platform](https://sovereign-saas-platform.vercel.app/) | [GitHub Repository](https://github.com/rajendrabist07/sovereign)
 
 ========================
 EXPERIENCE & EDUCATION

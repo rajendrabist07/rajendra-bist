@@ -13,7 +13,7 @@ const IMAGES_TO_FETCH = [
   { urlPath: '/twitter-image', outName: 'twitter-home.png' },
   { urlPath: '/projects/sovereign/opengraph-image', outName: 'og-project-sovereign.png' },
   { urlPath: '/projects/devguard-ai/opengraph-image', outName: 'og-project-devguard-ai.png' },
-  { urlPath: '/projects/chronicle/opengraph-image', outName: 'og-project-chronicle.png' },
+  { urlPath: '/projects/nexus-ai-workspace/opengraph-image', outName: 'og-project-nexus-ai-workspace.png' },
   { urlPath: '/blog/pgvector-vs-external-vector-db/opengraph-image', outName: 'og-blog-pgvector.png' },
   { urlPath: '/blog/multi-model-llm-fallback-router/opengraph-image', outName: 'og-blog-router.png' },
   { urlPath: '/blog/ast-based-pr-review/opengraph-image', outName: 'og-blog-ast-review.png' },

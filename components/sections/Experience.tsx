@@ -15,19 +15,11 @@ interface TimelineEntry {
 
 const BUILDING_MILESTONES: TimelineEntry[] = [
   {
-    title: 'Sovereign — Multi-Tenant B2B SaaS',
+    title: 'Nexus AI Workspace — Multi-Tenant AI Workspace',
     organization: 'Independent Project',
-    timeframe: 'Oct 2026 – Present',
-    outcome: 'Architected PostgreSQL RLS tenant isolation with Inngest durable workflow runs and human approval UI.',
-    stack: ['PostgreSQL (RLS)', 'Next.js 15', 'Inngest', 'Turborepo'],
-    link: '#projects',
-  },
-  {
-    title: 'Chronicle — Publishing Platform',
-    organization: 'Independent Project',
-    timeframe: 'Sep 2026',
-    outcome: 'Shipped two-service architecture (Next.js on Vercel + Express on Render) with Zod-validated Gemini AI tools.',
-    stack: ['Next.js', 'Express', 'Prisma', 'PostgreSQL'],
+    timeframe: 'Jul 2026 – Dec 2026',
+    outcome: 'Shipped Smart Docs, Kanban task board, @doc/@task Copilot, Better Auth, RBAC, and credit metering on Next.js 16 and Prisma.',
+    stack: ['Next.js 16', 'TypeScript', 'Prisma', 'Better Auth'],
     link: '#projects',
   },
   {
@@ -36,6 +28,14 @@ const BUILDING_MILESTONES: TimelineEntry[] = [
     timeframe: 'Jul 2026 – Aug 2026',
     outcome: 'Engineered GitHub App with 3-tier model router (Groq → Gemini → rules), HMAC webhooks, and AST linting.',
     stack: ['Node.js', 'Groq', 'Gemini', 'Redis'],
+    link: '#projects',
+  },
+  {
+    title: 'Sovereign — Multi-Tenant B2B SaaS (In Development)',
+    organization: 'Independent Project',
+    timeframe: 'Oct 2026 – Present',
+    outcome: 'Building PostgreSQL RLS tenant isolation with Inngest durable workflow runs and human approval UI.',
+    stack: ['PostgreSQL (RLS)', 'Next.js 16', 'Inngest', 'Turborepo'],
     link: '#projects',
   },
 ];

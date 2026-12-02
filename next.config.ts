@@ -57,7 +57,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/projects/socratic-ai',
-        destination: '/projects/chronicle',
+        destination: '/projects',
         permanent: true,
       },
       {

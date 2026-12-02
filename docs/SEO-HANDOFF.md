@@ -37,7 +37,7 @@ To accelerate crawling, use the **URL Inspection** search bar at the top of GSC 
 1. `https://www.bistrajendra.com.np/` -> Click **Test Live URL** -> **Request Indexing**.
 2. `https://www.bistrajendra.com.np/projects/sovereign` -> **Request Indexing**.
 3. `https://www.bistrajendra.com.np/projects/devguard-ai` -> **Request Indexing**.
-4. `https://www.bistrajendra.com.np/projects/chronicle` -> **Request Indexing**.
+4. `https://www.bistrajendra.com.np/projects/nexus-ai-workspace` -> **Request Indexing**.
 
 ---
 
@@ -64,7 +64,7 @@ The codebase uses strongly typed `schema-dts` definitions injected into static s
      - `WebSite` (`https://www.bistrajendra.com.np/#website`)
      - `ProfilePage` (`https://www.bistrajendra.com.np/#webpage`)
      - `BreadcrumbList`
-     - `ItemList` (Featured Projects: Sovereign, Chronicle, DevGuard AI)
+     - `ItemList` (Featured Projects: Sovereign, Nexus AI Workspace, DevGuard AI)
      - `FAQPage` (Author identity, location, legal work authorization)
    - Input: `https://www.bistrajendra.com.np/projects/sovereign`
      - Expected: `SoftwareApplication`, `BreadcrumbList`.
@@ -98,9 +98,9 @@ Search engines rank personal portfolio names based on graph authority and citati
      ```markdown
      > **Architecture Deep Dive**: Read the complete case study and production analysis at [bistrajendra.com.np/projects/devguard-ai](https://www.bistrajendra.com.np/projects/devguard-ai).
      ```
-   - In `github.com/rajendrabist07/chronicle/README.md`:
+   - In `github.com/rajendrabist07/nexus-ai-workspace/README.md`:
      ```markdown
-     > **Architecture Deep Dive**: Read the complete case study and production analysis at [bistrajendra.com.np/projects/chronicle](https://www.bistrajendra.com.np/projects/chronicle).
+     > **Architecture Deep Dive**: Read the complete case study and production analysis at [bistrajendra.com.np/projects/nexus-ai-workspace](https://www.bistrajendra.com.np/projects/nexus-ai-workspace).
      ```
 
 ### B. Professional Profiles

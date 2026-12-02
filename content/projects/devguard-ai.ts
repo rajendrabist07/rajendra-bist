@@ -1,5 +1,7 @@
 import { CaseFileProject } from './types';
 
+const DEVGUARD_SHA = '7bd7b2333d3ef942fc2f3056d2e3eded322df44b';
+
 export const DEVGUARD_PROJECT: CaseFileProject = {
   slug: 'devguard-ai',
   title: 'DevGuard AI',
@@ -44,29 +46,29 @@ export const DEVGUARD_PROJECT: CaseFileProject = {
       label: 'Model Failover Router',
       value: '3-tier router (Groq -> Gemini -> AST rules)',
       source:
-        'https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/main/lib/agent/router.ts',
-      verifiedOn: '2026-11-19',
+        `https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/${DEVGUARD_SHA}/lib/agent/router.ts`,
+      verifiedOn: '2026-12-02',
     },
     {
       label: 'Runtime Schema Validation',
       value: 'Zod schemas for webhook payloads and findings',
       source:
-        'https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/main/lib/validation/schemas.ts',
-      verifiedOn: '2026-11-19',
+        `https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/${DEVGUARD_SHA}/lib/validation/schemas.ts`,
+      verifiedOn: '2026-12-02',
     },
     {
       label: 'Automated Eval Runner',
       value: 'Offline evaluation benchmark suite',
       source:
-        'https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/main/evals/run-eval.ts',
-      verifiedOn: '2026-11-19',
+        `https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/${DEVGUARD_SHA}/evals/run-eval.ts`,
+      verifiedOn: '2026-12-02',
     },
     {
       label: 'Webhook Signature Auth',
       value: 'HMAC verification suite with replay defense',
       source:
-        'https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/main/__tests__/github/webhook-verify.test.ts',
-      verifiedOn: '2026-11-19',
+        `https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/${DEVGUARD_SHA}/__tests__/github/webhook-verify.test.ts`,
+      verifiedOn: '2026-12-02',
     },
   ],
   links: {

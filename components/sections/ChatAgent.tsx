@@ -15,8 +15,8 @@ type Message = {
 const QUICK_QUESTIONS = [
   'What projects has Rajendra built?',
   "What's his tech stack?",
+  'Tell me about Nexus AI Workspace',
   'Tell me about Sovereign (Postgres RLS)',
-  'Tell me about Chronicle',
   'Is he open to work in Delhi NCR / remote?',
 ]
 
@@ -494,15 +494,15 @@ export default function ChatAgent() {
                       <ul className="mt-4 space-y-2 text-sm text-slate-400 inline-block text-left w-fit mx-auto">
                         <li className="flex items-center gap-2">
                           <span className="h-1.5 w-1.5 rounded-full bg-[--accent-primary]" />
-                          Multi-tenant <strong>Sovereign</strong> B2B SaaS on Postgres RLS
+                          Multi-tenant <strong>Nexus AI Workspace</strong> on Prisma &amp; Better Auth
                         </li>
                         <li className="flex items-center gap-2">
                           <span className="h-1.5 w-1.5 rounded-full bg-[--accent-primary]" />
-                          Two-service <strong>Chronicle</strong> publishing platform
+                          GitHub PR review app <strong>DevGuard AI</strong> with 3-tier failover
                         </li>
                         <li className="flex items-center gap-2">
                           <span className="h-1.5 w-1.5 rounded-full bg-[--accent-primary]" />
-                          Autonomous <strong>DevGuard AI</strong> agent review loop
+                          Multi-tenant <strong>Sovereign</strong> SaaS on Postgres RLS
                         </li>
                       </ul>
                     </div>

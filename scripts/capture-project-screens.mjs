@@ -5,10 +5,10 @@ import path from 'path';
 
 const PROJECTS = [
   {
-    slug: 'sovereign',
-    title: 'Sovereign',
-    url: 'https://sovereign-saas-platform.vercel.app/',
-    alt: 'Sovereign multi-tenant B2B workflow SaaS landing interface',
+    slug: 'nexus-ai-workspace',
+    title: 'Nexus AI Workspace',
+    url: 'https://nexus-ai-workspace-iota.vercel.app/',
+    alt: 'Nexus AI Workspace multi-tenant docs, tasks, and copilot interface',
   },
   {
     slug: 'devguard-ai',
@@ -17,10 +17,10 @@ const PROJECTS = [
     alt: 'DevGuard AI automated pull request review and security intelligence platform',
   },
   {
-    slug: 'chronicle',
-    title: 'Chronicle',
-    url: 'https://chronicle-platform.vercel.app/',
-    alt: 'Chronicle technical content and publishing platform reading interface',
+    slug: 'sovereign',
+    title: 'Sovereign',
+    url: 'https://sovereign-saas-platform.vercel.app/',
+    alt: 'Sovereign multi-tenant B2B workflow SaaS landing interface',
   },
 ];
 

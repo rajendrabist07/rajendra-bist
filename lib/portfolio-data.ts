@@ -17,7 +17,7 @@ export {
 } from '../content/facts'
 
 export const FEATURED_LINKS = {
-  chronicle: 'https://chronicle-platform.vercel.app/',
-  sovereign: 'https://sovereign-saas-platform.vercel.app/',
+  nexus: 'https://nexus-ai-workspace-iota.vercel.app/',
   devguard: 'https://dev-guard-ai.vercel.app/',
+  sovereign: 'https://sovereign-saas-platform.vercel.app/',
 }
