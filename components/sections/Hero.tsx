@@ -192,9 +192,9 @@ export default function Hero() {
                   {/* Live clock annotation */}
                   <div className="absolute bottom-3 right-3 pointer-events-none">
                     {istTime ? (
-                      <Annotation>{istTime}</Annotation>
+                      <Annotation className="bg-[--bg-surface-1]/95 backdrop-blur-sm shadow-sm">{istTime}</Annotation>
                     ) : (
-                      <Annotation>New Delhi · IST</Annotation>
+                      <Annotation className="bg-[--bg-surface-1]/95 backdrop-blur-sm shadow-sm">New Delhi · IST</Annotation>
                     )}
                   </div>
                 </div>
