@@ -152,7 +152,7 @@ const STACK_DATA: StackItem[] = [
     tier: 'Working',
     icon: SiGithubactions,
     context: 'Automated CI pipelines for linting, tests, and builds',
-    proofUrl: 'https://raw.githubusercontent.com/rajendrabist07/rajendra-bist/0c110421e952c0c40d23a0df85038534a91445f6/.github/workflows/ci.yml',
+    proofUrl: 'https://raw.githubusercontent.com/rajendrabist07/rajendra-bist/0c11042e545b68da67aca5ecf0c91a7874d17adb/.github/workflows/ci.yml',
   },
   {
     name: 'Turborepo',
@@ -168,7 +168,7 @@ const STACK_DATA: StackItem[] = [
     tier: 'Working',
     icon: SiFramer,
     context: 'Reduced-motion aware transitions in this portfolio',
-    proofUrl: 'https://raw.githubusercontent.com/rajendrabist07/rajendra-bist/0c110421e952c0c40d23a0df85038534a91445f6/package.json',
+    proofUrl: 'https://raw.githubusercontent.com/rajendrabist07/rajendra-bist/0c11042e545b68da67aca5ecf0c91a7874d17adb/package.json',
   },
 
   // Basics (coursework or basic usage)
@@ -199,7 +199,7 @@ const STACK_DATA: StackItem[] = [
     tier: 'Basics',
     icon: SiMongodb,
     context: 'Contact & chat telemetry logging in this portfolio',
-    proofUrl: 'https://raw.githubusercontent.com/rajendrabist07/rajendra-bist/0c110421e952c0c40d23a0df85038534a91445f6/app/api/contact/route.ts',
+    proofUrl: 'https://raw.githubusercontent.com/rajendrabist07/rajendra-bist/0c11042e545b68da67aca5ecf0c91a7874d17adb/app/api/contact/route.ts',
   },
 ];
 

@@ -116,6 +116,6 @@ test.describe('Phase 4B Projects & Case Files', () => {
     await page.goto('/projects/nexus-ai-workspace');
     await page.waitForLoadState('networkidle');
     await expect(page.locator('h1')).toHaveText('Nexus AI Workspace');
-    await expect(page.getByText('Fail-Safe Schema Validation on AI Outputs')).toBeVisible();
+    await expect(page.getByText('Deterministic Local Fallback Alongside Live AI Providers')).toBeVisible();
   });
 });

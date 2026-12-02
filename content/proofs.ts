@@ -15,7 +15,7 @@ export interface ClaimProof {
 const NEXUS_SHA = '50d234baed04487357dac1b843e36da35ab62f7f';
 const DEVGUARD_SHA = '7bd7b2333d3ef942fc2f3056d2e3eded322df44b';
 const SOVEREIGN_SHA = 'd3d7231c1494a1e7aec12c86004c0c189324a4f6';
-const PORTFOLIO_SHA = '0c110421e952c0c40d23a0df85038534a91445f6';
+const PORTFOLIO_SHA = '0c11042e545b68da67aca5ecf0c91a7874d17adb';
 
 export const SKILL_PROOFS: SkillProof[] = [
   // Core (8 technologies verified across shipped applications)

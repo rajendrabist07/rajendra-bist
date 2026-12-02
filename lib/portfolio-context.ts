@@ -72,10 +72,10 @@ FEATURED PROJECTS
 - **Solution**: Multi-tenant workspace built with Next.js 16 App Router, TypeScript, Prisma, PostgreSQL, and Better Auth, combining Smart Docs, Kanban task board, context-aware Copilot with @doc/@task citations, and credit metering.
 - **Architecture & Stack**: Next.js 16, React 19, TypeScript, Prisma 7, PostgreSQL, Better Auth, Tailwind CSS v4, Zod.
 - **Key Engineering Decisions**:
-  * **Server-Side RBAC**: `OWNER`, `ADMIN`, `MEMBER`, and `VIEWER` role checks enforced via `requireWorkspacePermission` on Server Actions and API routes.
-  * **Deterministic Local Fallback**: Routes `gpt-*` to OpenAI and `gemini-*` to Gemini 2.5 Flash when API keys are set, falling back to a deterministic local streaming engine so demos and tests run without paid keys.
-  * **Atomic Credit Metering**: Checks monthly quotas and updates `Subscription.creditsUsed` + `UsageLog` in a `prisma.$transaction`.
-- **Known Limitations**: `@doc`/`@task` citations query PostgreSQL directly rather than using vector embeddings; goal breakdown uses a deterministic 4-task template and Workflow Studio runs a single compiled prompt.
+  * **Server-Side RBAC**: OWNER, ADMIN, MEMBER, and VIEWER role checks enforced via requireWorkspacePermission on Server Actions and API routes.
+  * **Deterministic Local Fallback**: Routes gpt-* to OpenAI and gemini-* to Gemini 2.5 Flash when API keys are set, falling back to a deterministic local streaming engine so demos and tests run without paid keys.
+  * **Atomic Credit Metering**: Checks monthly quotas and updates Subscription.creditsUsed + UsageLog in a prisma.$transaction.
+- **Known Limitations**: @doc/@task citations query PostgreSQL directly rather than using vector embeddings; goal breakdown uses a deterministic 4-task template and Workflow Studio runs a single compiled prompt.
 - **Links**: [Live Demo](https://nexus-ai-workspace-iota.vercel.app/) | [GitHub](https://github.com/rajendrabist07/nexus-ai-workspace)
 
 ### 2. DevGuard AI (PR Security & Code Review GitHub App)
@@ -86,18 +86,18 @@ FEATURED PROJECTS
 - **Key Engineering Decisions**:
   * **Static Analysis Before LLM**: AST and CVE checks run first so high-severity findings do not depend solely on LLM detection.
   * **3-Tier Failover Router**: Groq Llama 3.3 ➡️ Gemini 2.5 Flash ➡️ Deterministic AST rule engine.
-  * **Webhook Security**: HMAC-SHA256 signature verification (`X-Hub-Signature-256`) and Upstash Redis rate limiting.
+  * **Webhook Security**: HMAC-SHA256 signature verification (X-Hub-Signature-256) and Upstash Redis rate limiting.
 - **Links**: [Live Demo](https://dev-guard-ai.vercel.app/) | [GitHub](https://github.com/rajendrabist07/dev-guard-ai)
 
 ### 3. Sovereign (Multi-Tenant B2B SaaS for AI Workflow Agents — In Development)
 - **Status**: Oct 2026 – Present (In Development)
-- **Problem**: Multi-tenant AI SaaS platforms risk cross-tenant leaks if they rely only on application-level `WHERE` filters.
-- **Solution**: Turborepo monorepo with PostgreSQL Row-Level Security (`FORCE ROW LEVEL SECURITY` on 9 tenant-scoped tables), Inngest durable workflows with human approval steps, and an append-only `audit_log` for `app_user`.
+- **Problem**: Multi-tenant AI SaaS platforms risk cross-tenant leaks if they rely only on application-level WHERE filters.
+- **Solution**: Turborepo monorepo with PostgreSQL Row-Level Security (FORCE ROW LEVEL SECURITY on 9 tenant-scoped tables), Inngest durable workflows with human approval steps, and an append-only audit_log for app_user.
 - **Architecture & Stack**: TypeScript, Turborepo, Next.js 16, React 19, tRPC, Prisma, PostgreSQL (RLS), Inngest, Clerk, Zod.
 - **Key Engineering Decisions**:
-  * **PostgreSQL RLS**: Policies check `current_setting('app.tenant_id', true)` and fail closed (returning 0 rows) when unset.
-  * **Inngest Workflow Engine**: Resumable step functions with `step.waitForEvent` human approval gates before sensitive actions.
-  * **Bounded Tool Execution**: Hard iteration/token/tool-call limits, Zod-validated outputs, and `<untrusted>` input wrapping.
+  * **PostgreSQL RLS**: Policies check current_setting('app.tenant_id', true) and fail closed (returning 0 rows) when unset.
+  * **Inngest Workflow Engine**: Resumable step functions with step.waitForEvent human approval gates before sensitive actions.
+  * **Bounded Tool Execution**: Hard iteration/token/tool-call limits, Zod-validated outputs, and <untrusted> input wrapping.
 - **Links**: [Live Platform](https://sovereign-saas-platform.vercel.app/) | [GitHub Repository](https://github.com/rajendrabist07/sovereign)
 
 ========================
@@ -105,7 +105,7 @@ EXPERIENCE & EDUCATION
 ========================
 - **Full-Stack Developer (Self-Employed) | Feb 2025 – Present**:
   * Independent Projects (Remote)
-  * Designing, building, and deploying full-stack applications end to end across Next.js (Vercel) and Express (Render) with PostgreSQL (Prisma) and MongoDB, owning schema design, REST APIs, authentication, CI, and production deployment.
+  * Designing, building, and deploying full-stack applications end to end with Next.js, TypeScript, and PostgreSQL (Prisma), owning schema design, APIs, authentication, CI, and deployment.
 - **Diploma in IT (Full-Stack Web Development) | 2025 – 2026**:
   * Vcare Technical Institute (India)
   * Comprehensive practical engineering training covering Node.js, Express.js, React, MongoDB, REST APIs, database schema design, and deployment discipline.
