@@ -107,7 +107,7 @@ export default function TenantIsolationSimulator() {
       </div>
 
       <p className="mt-4 text-[11px] leading-relaxed text-[--text-tertiary]">
-        Cross-tenant queries are blocked at the database engine level. Switching the active tenant session recalculates the query filter mathematically without relying on application WHERE clauses.
+        Cross-tenant queries are blocked at the database engine level by PostgreSQL RLS policies without relying on application WHERE clauses.
       </p>
     </div>
   );

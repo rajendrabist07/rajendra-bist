@@ -11,7 +11,7 @@ export const DEVGUARD_PROJECT: CaseFileProject = {
   headline:
     'Automated GitHub PR review agent combining AST security checks, CVE scans, and a 3-tier resilient model router.',
   summary:
-    'An autonomous GitHub review agent combining deterministic AST security linting, OSV.dev CVE database checks, and a 3-tier model router to produce verified pull request feedback.',
+    'A GitHub review agent combining deterministic AST security linting, OSV.dev CVE database checks, and a 3-tier model router to produce pull request feedback.',
   problem:
     'Automated code review relying solely on single-shot LLM prompts on raw diffs produces unverified comments. Collecting deterministic static analysis, AST linting, and dependency vulnerability scans prior to inference grounds findings in concrete repository evidence.',
   constraints: [
@@ -19,10 +19,14 @@ export const DEVGUARD_PROJECT: CaseFileProject = {
     'External model providers can rate-limit or fail, requiring resilient multi-provider fallback.',
     'Review output must remain strictly tied to collected repository evidence.',
   ],
+  knownLimitations: [
+    'The rule-based fallback detects patterns covered by maintained static rules rather than semantic logic bugs.',
+    'Live GitHub PR comment posting requires configured GitHub App installation credentials.',
+  ],
   whatNext: [
-    'Custom organizational rule packs authored in Rego/OPA for enterprise policy compliance.',
+    'Custom organizational rule packs for team-specific policy checks.',
     'PR comment threading with interactive review suggestion acceptance directly on GitHub.',
-    'Local tree-sitter AST parser compiled to WebAssembly for sub-100ms local developer reviews.',
+    'Local tree-sitter AST parser compiled to WebAssembly for faster local developer reviews.',
   ],
   builtBullets: [
     'GitHub App webhook service validating HMAC-SHA256 signatures with replay protection before queuing review execution.',
@@ -34,7 +38,7 @@ export const DEVGUARD_PROJECT: CaseFileProject = {
     description:
       'Structured the analysis so static AST and CVE checks run first; the LLM is only invoked to explain and contextualize findings rather than detect them from raw text.',
     tradeoff:
-      'Guarantees high-severity vulnerabilities are never hallucinated or dropped during provider outages, but requires maintaining static security rules.',
+      'Ensures deterministic AST and CVE findings still surface during provider outages, at the cost of maintaining static security rules.',
   },
   frontendNote: {
     summary:

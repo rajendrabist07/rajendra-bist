@@ -443,7 +443,7 @@ export default function Contact() {
                       Professional Profile
                     </p>
                     <p className="truncate font-medium text-[--text-primary] text-xs group-hover:text-[--accent] transition-colors">
-                      linkedin.com/in/rajendra-bist-169926370
+                      {PERSONAL.linkedin.replace('https://www.', '')}
                     </p>
                   </div>
                 </div>

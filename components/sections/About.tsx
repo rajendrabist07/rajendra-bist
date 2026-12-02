@@ -43,9 +43,8 @@ export default async function About() {
     <section id="about" className="relative py-20 md:py-28 border-b border-[--border-hairline]">
       <Container>
         <SectionHeader
-          eyebrow="ENGINEERING PHILOSOPHY & CAPABILITY"
-          title="Building Systems from Schema to Deployment"
-          description="Focusing on contract integrity, verifiable tenant boundaries, and failure resilience."
+          title="About"
+          description="Full-stack development from database schema to deployment."
         />
 
         {/* Two-Column About Layout */}

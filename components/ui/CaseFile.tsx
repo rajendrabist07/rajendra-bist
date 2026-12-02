@@ -144,6 +144,13 @@ export default function CaseFile({ project }: CaseFileProps) {
             <span className="text-[--text-secondary] font-semibold">Trade-off: </span>
             {project.decision.tradeoff}
           </div>
+
+          {project.knownLimitations && project.knownLimitations.length > 0 && (
+            <div className="pt-3 border-t border-[--line-hair] font-sans text-xs text-[--text-tertiary]">
+              <span className="text-[--text-secondary] font-semibold">Known limitations: </span>
+              {project.knownLimitations[0]}
+            </div>
+          )}
         </div>
       </div>
 

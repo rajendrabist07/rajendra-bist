@@ -62,9 +62,8 @@ export default function Experience() {
     <section id="experience" className="relative py-20 md:py-28 border-b border-[--line-hair]">
       <Container>
         <SectionHeader
-          eyebrow="Chronology & Track Record"
-          title="Dual-Lane Experience Timeline"
-          description="Parallel progression across self-directed production software and structured technical education."
+          title="Experience"
+          description="Independent software projects alongside formal full-stack training."
         />
 
         {/* "Today" Live Marker */}

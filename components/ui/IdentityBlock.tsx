@@ -59,14 +59,14 @@ export default function IdentityBlock({ highlightedHtml, rawCode }: IdentityBloc
           <div className="p-4 sm:p-5 overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed bg-[--bg-surface-1]">
             <div
               dangerouslySetInnerHTML={{ __html: highlightedHtml }}
-              className="shiki-wrapper"
+              className="shiki-wrapper [&_pre]:whitespace-pre-wrap [&_pre]:break-words"
             />
           </div>
 
           {/* Technical footer metadata */}
           <div className="flex items-center justify-between border-t border-[--border-hairline] bg-[--bg-surface-2] px-4 py-2 font-mono text-[11px] text-[--text-tertiary]">
-            <span>TypeScript 5.x · Static Verification</span>
-            <span className="text-[--status-live]">✓ Valid Schema</span>
+            <span>TypeScript 5.x · Compiled Type</span>
+            <span className="text-[--status-live]">✓ satisfies Engineer</span>
           </div>
         </div>
       </CropMarks>

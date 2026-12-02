@@ -244,9 +244,8 @@ export default function Skills() {
       <div id="stack" className="absolute -top-24" />
       <Container>
         <SectionHeader
-          eyebrow="TECHNICAL STACK & ARSENAL"
-          title="Verified Production Tooling"
-          description="Every core and working technology is anchored in shipped project code."
+          title="Stack"
+          description="Core and working technologies anchored to shipped project files; basics reflect coursework or utility use."
         />
 
         {/* Accessible Category Tablist */}

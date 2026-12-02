@@ -20,7 +20,7 @@
 - **OpenAPI 3.1.0 Specification:** [bistrajendra.com.np/api/v1/docs.json](https://www.bistrajendra.com.np/api/v1/docs.json)
 - **GitHub Repository:** [github.com/rajendrabist07/rajendra-bist](https://github.com/rajendrabist07/rajendra-bist)
 - **Canonical Resume (Verified PDF):** [bistrajendra.com.np/resume/Rajendra_Bist_Full_Stack_Developer.pdf](https://www.bistrajendra.com.np/resume/Rajendra_Bist_Full_Stack_Developer.pdf)
-- **LinkedIn Profile:** [linkedin.com/in/rajendra-bist-721591325](https://www.linkedin.com/in/rajendra-bist-721591325)
+- **LinkedIn Profile:** [linkedin.com/in/rajendra-bist-169926370](https://www.linkedin.com/in/rajendra-bist-169926370)
 - **Direct Contact:** [rajendrabist396@gmail.com](mailto:rajendrabist396@gmail.com)
 
 ---
@@ -388,7 +388,7 @@ Full-Stack Developer & Backend Systems Engineer
 *New Delhi, India (IST)*
 
 - 🌐 **Portfolio:** [https://www.bistrajendra.com.np](https://www.bistrajendra.com.np)
-- 💼 **LinkedIn:** [linkedin.com/in/rajendra-bist-721591325](https://www.linkedin.com/in/rajendra-bist-721591325)
+- 💼 **LinkedIn:** [linkedin.com/in/rajendra-bist-169926370](https://www.linkedin.com/in/rajendra-bist-169926370)
 - 🐙 **GitHub:** [github.com/rajendrabist07](https://github.com/rajendrabist07)
 - 📧 **Email:** [rajendrabist396@gmail.com](mailto:rajendrabist396@gmail.com)
 
