@@ -50,14 +50,15 @@ export default function ArchitectureDiagram({
 
   const { nodes, edges, requestPath } = architecture;
 
-  // ViewBox coordinates
-  const W = 880;
-  const H = 220;
+  // ViewBox coordinates: compact height when single-row to avoid excess empty space
+  const hasLowerRow = nodes.some((n) => n.y > 60);
+  const W = 1020;
+  const H = hasLowerRow ? 210 : 140;
 
-  // Map 0-100 coordinates to ViewBox pixels
+  // Map 0-100 coordinates to ViewBox pixels with generous horizontal padding
   const getNodePos = (node: ArchitectureNode) => ({
-    x: (node.x / 100) * (W - 140) + 70,
-    y: (node.y / 100) * (H - 80) + 40,
+    x: (node.x / 100) * (W - 160) + 80,
+    y: hasLowerRow ? (node.y / 100) * (H - 76) + 38 : H / 2 + 4,
   });
 
   const activeNode = nodes.find((n) => n.id === activeNodeId);
@@ -79,7 +80,8 @@ export default function ArchitectureDiagram({
       </div>
 
       {/* SVG Diagram Canvas */}
-      <div className="relative w-full aspect-[88/26] min-h-[190px] select-none">
+      <div className="relative w-full overflow-x-auto pb-1 select-none">
+        <div className={`relative w-full min-w-[680px] ${hasLowerRow ? 'aspect-[102/21]' : 'aspect-[102/14]'}`}>
         <svg
           viewBox={`0 0 ${W} ${H}`}
           className="w-full h-full"
@@ -147,10 +149,10 @@ export default function ArchitectureDiagram({
                 {edge.label && (
                   <text
                     x={(p1.x + p2.x) / 2}
-                    y={(p1.y + p2.y) / 2 - 8}
+                    y={(p1.y + p2.y) / 2 - 10}
                     textAnchor="middle"
-                    fill="var(--text-tertiary)"
-                    className="font-mono text-[9px] select-none"
+                    fill="var(--text-secondary)"
+                    className="font-mono text-[11px] select-none"
                   >
                     {edge.label}
                   </text>
@@ -179,10 +181,10 @@ export default function ArchitectureDiagram({
               >
                 {/* Node Box */}
                 <rect
-                  x="-55"
-                  y="-22"
-                  width="110"
-                  height="44"
+                  x="-64"
+                  y="-24"
+                  width="128"
+                  height="48"
                   rx="6"
                   fill="var(--bg-surface-2)"
                   stroke={isActive ? 'var(--accent)' : 'var(--border-strong)'}
@@ -196,7 +198,7 @@ export default function ArchitectureDiagram({
                   y="-4"
                   textAnchor="middle"
                   fill="var(--text-primary)"
-                  className="font-sans font-bold text-[11px] select-none pointer-events-none"
+                  className="font-sans font-bold text-[12px] select-none pointer-events-none"
                 >
                   {node.label}
                 </text>
@@ -204,10 +206,10 @@ export default function ArchitectureDiagram({
                 {/* Node Sublabel */}
                 <text
                   x="0"
-                  y="12"
+                  y="13"
                   textAnchor="middle"
-                  fill="var(--text-tertiary)"
-                  className="font-mono text-[9px] select-none pointer-events-none"
+                  fill="var(--text-secondary)"
+                  className="font-mono text-[11px] select-none pointer-events-none"
                 >
                   {node.sublabel}
                 </text>
@@ -215,6 +217,7 @@ export default function ArchitectureDiagram({
             );
           })}
         </svg>
+        </div>
 
         {/* Live Technical Tooltip */}
         {activeNode && (
@@ -224,7 +227,7 @@ export default function ArchitectureDiagram({
           >
             <div className="flex items-center justify-between mb-1 text-[11px] font-bold text-[--text-primary]">
               <span>{activeNode.label}</span>
-              <span className="text-[--accent] uppercase tracking-wider text-[9px]">
+              <span className="text-[--accent] uppercase tracking-wider text-[11px]">
                 {activeNode.type}
               </span>
             </div>

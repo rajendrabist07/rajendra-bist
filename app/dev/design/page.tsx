@@ -52,11 +52,11 @@ CREATE POLICY tenant_isolation ON tenants
       tag: 'RLS // 04 POLICIES',
     },
     {
-      date: 'AUG – SEP 2026',
-      title: 'Chronicle Publishing Engine',
-      organization: 'Two-Service Architecture',
-      description: 'Next.js 15 front-end on Vercel with Express 4 REST API on Render, 48 Vitest suites passing.',
-      tag: 'CI // 48 SUITES',
+      date: 'JUL – DEC 2026',
+      title: 'Nexus AI Workspace',
+      organization: 'Multi-Tenant Workspace OS',
+      description: 'Next.js 16 workspace with Smart Docs, Kanban tasks, @doc/@task Copilot, Better Auth, and RBAC.',
+      tag: 'RBAC // 4 ROLES',
     },
   ];
 
@@ -138,7 +138,7 @@ CREATE POLICY tenant_isolation ON tenants
             </div>
             <div className="flex items-center gap-6 pt-4 border-t border-[--border-hairline]">
               <Link href="/">Internal Link</Link>
-              <Link href="https://github.com/rajendrabist07/chronicle" isExternal>
+              <Link href="https://github.com/rajendrabist07/nexus-ai-workspace" isExternal>
                 External GitHub Link
               </Link>
             </div>

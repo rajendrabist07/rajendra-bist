@@ -9,15 +9,14 @@ Email: rajendrabist396@gmail.com
 Phone: +91 8700918036
 
 Primary focus:
-- Backend engineering with Node.js, Express.js, REST APIs, JWT authentication, Zod validation, and Prisma ORM.
-- Database architecture with PostgreSQL (Row-Level Security, pgvector), Supabase, MongoDB, and Redis.
-- Orchestration & workflows with Inngest (durable, resumable execution) and Turborepo monorepos.
-- AI systems using validated tool-calling agent loops, Gemini 2.5, Groq, and multi-provider fallback.
-- Full-stack delivery with Next.js 15 (App Router, ISR), React, TypeScript, Tailwind CSS, and Vercel.
+- Full-stack engineering with Next.js (App Router), React, TypeScript, Node.js, Zod validation, and Prisma ORM.
+- Database architecture with PostgreSQL (Row-Level Security), Supabase, MongoDB (basic), and Upstash Redis.
+- Authentication & orchestration with Better Auth, RBAC, Inngest (durable execution), and Turborepo monorepos.
+- AI systems using multi-provider routing (OpenAI, Gemini, Groq), deterministic local fallbacks, and static-analysis-grounded PR review.
 
 Featured projects:
-- Sovereign: multi-tenant B2B SaaS for autonomous AI workflow agents in a Turborepo monorepo with PostgreSQL Row-Level Security, Inngest durable workflows, and bounded tool loops.
-- Chronicle: publishing platform with verified accounts, transactional email (Brevo), crawlable SSR/ISR reading surface, and Zod-validated Gemini writing tools.
-- DevGuard AI: GitHub App review agent using static analysis, CVE checks, test evidence, and 3-path model fallback routing.
+- Nexus AI Workspace: multi-tenant AI workspace with Smart Docs, Kanban task board, @doc/@task Copilot, Better Auth, RBAC, and credit metering.
+- DevGuard AI: GitHub App PR review agent using AST static analysis, OSV.dev CVE checks, and 3-path model fallback routing.
+- Sovereign (In Development): multi-tenant B2B SaaS for AI workflow agents in a Turborepo monorepo with PostgreSQL Row-Level Security and Inngest workflows.
 
 Canonical source for Rajendra Bist's portfolio, projects, credentials, and contact details: https://www.bistrajendra.com.np

@@ -28,8 +28,8 @@ test.describe('Portfolio Critical End-to-End User Journeys', () => {
     await expect(page.locator('h1')).toContainText('DevGuard AI')
     await expect(page.locator('article').first()).toBeVisible()
 
-    await page.goto('/projects/chronicle')
-    await expect(page.locator('h1')).toContainText('Chronicle')
+    await page.goto('/projects/nexus-ai-workspace')
+    await expect(page.locator('h1')).toContainText('Nexus AI Workspace')
     await expect(page.locator('article').first()).toBeVisible()
 
     await page.goto('/projects/sovereign')

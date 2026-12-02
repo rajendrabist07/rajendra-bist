@@ -1,7 +1,7 @@
 import React from 'react';
 import Container from '@/components/ui/Container';
 import SectionHeader from '@/components/ui/SectionHeader';
-import { Award, GraduationCap, Calendar, ExternalLink, CheckCircle } from 'lucide-react';
+import { Award, GraduationCap, Calendar, ExternalLink } from 'lucide-react';
 
 interface CredentialItem {
   title: string;
@@ -48,9 +48,8 @@ export default function Credentials() {
     <section id="credentials" className="relative py-20 md:py-28 border-b border-[--line-hair]">
       <Container>
         <SectionHeader
-          eyebrow="Credentials & Academic Foundation"
-          title="Education & Certifications"
-          description="Formal diplomas, verified certificates, and foundational mathematics and science."
+          title="Education"
+          description="Formal diploma, academic coursework, and certificate links."
         />
 
         {/* 3-Card Auto-Fit Grid: Exactly 3 items across 1 col (mobile) or 3 cols (desktop) -> 0 Orphan Cells */}
@@ -108,9 +107,8 @@ export default function Credentials() {
                       <ExternalLink size={13} />
                     </a>
                   ) : (
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[--status-live]">
-                      <CheckCircle size={12} />
-                      <span>Verified Record</span>
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[--text-tertiary]">
+                      <span>Completed{card.timeframe ? ` · ${card.timeframe}` : ''}</span>
                     </span>
                   )}
                 </div>

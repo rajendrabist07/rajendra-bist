@@ -29,7 +29,7 @@ test.describe('Phase 4A Sections & Primitives', () => {
     await expect(aboutSection.getByText('Schema & Migrations')).toBeVisible();
     await expect(aboutSection.getByText('Contract Validation')).toBeVisible();
     await expect(aboutSection.getByText('Automated CI Gates')).toBeVisible();
-    await expect(aboutSection.getByText('Resilient Deployment')).toBeVisible();
+    await expect(aboutSection.getByText('Resilient Fallbacks')).toBeVisible();
 
     // 3. Experience section: dual-lane timeline & Today marker
     const expSection = page.locator('#experience');
@@ -37,7 +37,7 @@ test.describe('Phase 4A Sections & Primitives', () => {
     await expect(expSection.getByText('Today')).toBeVisible();
     await expect(expSection.getByText('Building · Shipped Software')).toBeVisible();
     await expect(expSection.getByText('Learning · Education & Training')).toBeVisible();
-    await expect(expSection.getByText('Sovereign — Multi-Tenant B2B SaaS')).toBeVisible();
+    await expect(expSection.getByText('Nexus AI Workspace — Multi-Tenant AI Workspace')).toBeVisible();
     await expect(expSection.getByText('Diploma in IT (Full-Stack Web Dev)')).toBeVisible();
 
     // 4. Stack section: tablist keyboard navigation & SVG logos

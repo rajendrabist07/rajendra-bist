@@ -1,17 +1,17 @@
-import { SOVEREIGN_PROJECT } from './sovereign';
+import { NEXUS_PROJECT } from './nexus-ai-workspace';
 import { DEVGUARD_PROJECT } from './devguard-ai';
-import { CHRONICLE_PROJECT } from './chronicle';
+import { SOVEREIGN_PROJECT } from './sovereign';
 import { CaseFileProject } from './types';
 
 export * from './types';
-export { SOVEREIGN_PROJECT } from './sovereign';
+export { NEXUS_PROJECT } from './nexus-ai-workspace';
 export { DEVGUARD_PROJECT } from './devguard-ai';
-export { CHRONICLE_PROJECT } from './chronicle';
+export { SOVEREIGN_PROJECT } from './sovereign';
 
 export const CASE_FILES: CaseFileProject[] = [
-  SOVEREIGN_PROJECT, // Sovereign leads and is visibly larger
+  NEXUS_PROJECT,
   DEVGUARD_PROJECT,
-  CHRONICLE_PROJECT,
+  SOVEREIGN_PROJECT,
 ];
 
 export function getProjectBySlug(slug: string): CaseFileProject | undefined {

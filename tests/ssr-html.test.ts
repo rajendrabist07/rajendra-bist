@@ -19,7 +19,7 @@ describe('Server HTML Content Integrity (No-JS / Crawler Verification)', () => {
     // 2. All three project names
     expect(html).toContain('Sovereign');
     expect(html).toContain('DevGuard AI');
-    expect(html).toContain('Chronicle');
+    expect(html).toContain('Nexus AI Workspace');
 
     // 3. Experience lane labels
     expect(html).toContain('Building');

@@ -219,6 +219,21 @@ export default async function CaseStudyPage({
               </li>
             ))}
           </ul>
+          {study.knownLimitations && study.knownLimitations.length > 0 && (
+            <div className="mt-6 pt-5 border-t border-[--border-hairline]">
+              <h3 className="font-mono text-xs uppercase tracking-wider text-[--text-secondary] font-semibold mb-2">
+                Known Limitations
+              </h3>
+              <ul className="space-y-1.5 text-sm text-[--text-secondary] leading-relaxed">
+                {study.knownLimitations.map((lim, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="text-[--text-tertiary] font-mono text-xs mt-0.5">•</span>
+                    <span>{lim}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         {/* Architecture Diagram */}

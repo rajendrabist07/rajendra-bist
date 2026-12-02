@@ -5,28 +5,30 @@ import { PROJECTS } from '../content/facts.ts';
  * actually exists (returns HTTP 200, not 404).
  */
 
+const NEXUS_SHA = '50d234baed04487357dac1b843e36da35ab62f7f';
+const DEVGUARD_SHA = '7bd7b2333d3ef942fc2f3056d2e3eded322df44b';
+const SOVEREIGN_SHA = 'd3d7231c1494a1e7aec12c86004c0c189324a4f6';
+
 const STATIC_CITATIONS = [
-  'https://raw.githubusercontent.com/rajendrabist07/sovereign/main/packages/db/prisma/migrations/20261002111243_enable_rls/migration.sql',
-  'https://raw.githubusercontent.com/rajendrabist07/sovereign/main/packages/db/prisma/migrations/20261010104804_audit_log_revoke_update_delete/migration.sql',
-  'https://raw.githubusercontent.com/rajendrabist07/sovereign/main/apps/web/app/(app)/approvals/page.tsx',
-  'https://raw.githubusercontent.com/rajendrabist07/sovereign/main/apps/web/package.json',
-  'https://raw.githubusercontent.com/rajendrabist07/sovereign/main/apps/web/tsconfig.json',
-  'https://raw.githubusercontent.com/rajendrabist07/sovereign/main/apps/web/inngest/run-workflow.ts',
-  'https://raw.githubusercontent.com/rajendrabist07/sovereign/main/apps/web/inngest/client.ts',
-  'https://raw.githubusercontent.com/rajendrabist07/sovereign/main/packages/db/package.json',
-  'https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/main/package.json',
-  'https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/main/lib/agent/router.ts',
-  'https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/main/lib/validation/schemas.ts',
-  'https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/main/evals/run-eval.ts',
-  'https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/main/__tests__/github/webhook-verify.test.ts',
-  'https://raw.githubusercontent.com/rajendrabist07/chronicle/main/package.json',
-  'https://raw.githubusercontent.com/rajendrabist07/chronicle/main/__tests__/validation.test.ts',
-  'https://raw.githubusercontent.com/rajendrabist07/chronicle/main/.github/workflows/ci.yml',
-  'https://raw.githubusercontent.com/rajendrabist07/chronicle/main/app/components/reading/AskThisArticle.tsx',
-  'https://raw.githubusercontent.com/rajendrabist07/chronicle/main/app/components/editor/MarkdownEditor.tsx',
-  'https://raw.githubusercontent.com/rajendrabist07/content-platform/main/Dockerfile',
-  'https://raw.githubusercontent.com/rajendrabist07/content-platform/main/docker-compose.yml',
-  'https://raw.githubusercontent.com/rajendrabist07/content-platform/main/package.json',
+  `https://raw.githubusercontent.com/rajendrabist07/nexus-ai-workspace/${NEXUS_SHA}/package.json`,
+  `https://raw.githubusercontent.com/rajendrabist07/nexus-ai-workspace/${NEXUS_SHA}/app/api/ai/chat/route.ts`,
+  `https://raw.githubusercontent.com/rajendrabist07/nexus-ai-workspace/${NEXUS_SHA}/services/authz.service.ts`,
+  `https://raw.githubusercontent.com/rajendrabist07/nexus-ai-workspace/${NEXUS_SHA}/lib/ai/providers.ts`,
+  `https://raw.githubusercontent.com/rajendrabist07/nexus-ai-workspace/${NEXUS_SHA}/services/billing.service.ts`,
+  `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/packages/db/prisma/migrations/20261002111243_enable_rls/migration.sql`,
+  `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/packages/db/prisma/migrations/20261010104804_audit_log_revoke_update_delete/migration.sql`,
+  `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/apps/web/app/(app)/approvals/page.tsx`,
+  `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/apps/web/package.json`,
+  `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/apps/web/tsconfig.json`,
+  `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/apps/web/inngest/run-workflow.ts`,
+  `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/apps/web/inngest/client.ts`,
+  `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/packages/db/package.json`,
+  `https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/${DEVGUARD_SHA}/package.json`,
+  `https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/${DEVGUARD_SHA}/lib/agent/router.ts`,
+  `https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/${DEVGUARD_SHA}/lib/validation/schemas.ts`,
+  `https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/${DEVGUARD_SHA}/evals/run-eval.ts`,
+  `https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/${DEVGUARD_SHA}/__tests__/github/webhook-verify.test.ts`,
+  `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/package.json`,
 ];
 
 async function checkUrl(url, retries = 3) {

@@ -44,10 +44,10 @@ const PUBLIC_ROUTES: RouteSeoExpectation[] = [
     expectedTypes: ['SoftwareSourceCode', 'BreadcrumbList'],
   },
   {
-    route: '/projects/chronicle',
-    file: 'projects/chronicle.html',
-    expectedH1: 'Chronicle',
-    expectedCanonical: `${SITE_URL}/projects/chronicle`,
+    route: '/projects/nexus-ai-workspace',
+    file: 'projects/nexus-ai-workspace.html',
+    expectedH1: 'Nexus AI Workspace',
+    expectedCanonical: `${SITE_URL}/projects/nexus-ai-workspace`,
     expectedTypes: ['SoftwareSourceCode', 'BreadcrumbList'],
   },
   {
@@ -193,7 +193,7 @@ describe('Phase 7: SEO, GEO & Metadata Integrity Test Suite', () => {
       expect(urls).toContain(`${SITE_URL}/projects`);
       expect(urls).toContain(`${SITE_URL}/projects/sovereign`);
       expect(urls).toContain(`${SITE_URL}/projects/devguard-ai`);
-      expect(urls).toContain(`${SITE_URL}/projects/chronicle`);
+      expect(urls).toContain(`${SITE_URL}/projects/nexus-ai-workspace`);
       expect(urls).toContain(`${SITE_URL}/blog`);
       expect(urls).toContain(`${SITE_URL}/blog/pgvector-vs-external-vector-db`);
       expect(urls).toContain(`${SITE_URL}/blog/multi-model-llm-fallback-router`);

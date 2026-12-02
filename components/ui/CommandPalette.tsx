@@ -252,7 +252,7 @@ export default function CommandPalette() {
               <Command.Input
                 value={query}
                 onValueChange={setQuery}
-                placeholder="Type a section or command (e.g. projects, sovereign, chronicle)..."
+                placeholder="Type a section or command (e.g. projects, nexus, sovereign)..."
                 aria-label="Search sections or projects"
                 className="w-full bg-transparent text-sm text-[--text-primary] placeholder-[--text-tertiary] focus:outline-none font-sans"
                 autoFocus
@@ -277,7 +277,7 @@ export default function CommandPalette() {
                   className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[--text-secondary] hover:text-[--text-primary] hover:bg-[--accent-dim] cursor-pointer"
                 >
                   <Icon name="arrow-right" size={12} className="text-[--accent]" />
-                  <span>Projects & Case Studies (Sovereign, Chronicle, DevGuard)</span>
+                  <span>Projects & Case Studies (Nexus, DevGuard, Sovereign)</span>
                 </Command.Item>
                 <Command.Item
                   onSelect={() => navigateTo('#skills')}

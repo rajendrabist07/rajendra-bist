@@ -3,12 +3,12 @@ import { SITE_URL } from '@/lib/site-config'
 import { BLOG_POSTS } from '@/lib/blog'
 
 const PROJECT_DATES: Record<string, string> = {
-  sovereign: '2026-10-15T00:00:00Z',
-  chronicle: '2026-09-29T00:00:00Z',
+  'nexus-ai-workspace': '2026-12-02T00:00:00Z',
   'devguard-ai': '2026-08-20T00:00:00Z',
+  sovereign: '2026-10-15T00:00:00Z',
 }
 
-const PUBLIC_PROJECT_SLUGS = ['sovereign', 'devguard-ai', 'chronicle'] as const
+const PUBLIC_PROJECT_SLUGS = ['nexus-ai-workspace', 'devguard-ai', 'sovereign'] as const
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Real dates derived from verified repository milestones and publication dates

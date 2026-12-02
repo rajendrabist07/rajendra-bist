@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-21T10:33:03.226Z",
+  "generatedAt": "2026-12-02T19:06:01.995Z",
   "skills": [
     {
       "name": "TypeScript",
       "tier": "Core",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/sovereign/main/apps/web/package.json",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/sovereign/d3d7231c1494a1e7aec12c86004c0c189324a4f6/apps/web/package.json",
       "regex": "\"typescript\":\\s*\"\\^?5",
       "status": "VERIFIED",
       "matchedLine": "\"typescript\": \"^5\""
@@ -12,15 +12,15 @@
     {
       "name": "Node.js",
       "tier": "Core",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/content-platform/main/package.json",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/rajendra-bist/0c11042e545b68da67aca5ecf0c91a7874d17adb/package.json",
       "regex": "\"node\":\\s*\">=22",
       "status": "VERIFIED",
-      "matchedLine": "\"node\": \">=22.0.0\""
+      "matchedLine": "\"node\": \">=22.12.0\""
     },
     {
       "name": "PostgreSQL",
       "tier": "Core",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/sovereign/main/packages/db/prisma/migrations/20261002111243_enable_rls/migration.sql",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/sovereign/d3d7231c1494a1e7aec12c86004c0c189324a4f6/packages/db/prisma/migrations/20261002111243_enable_rls/migration.sql",
       "regex": "ENABLE ROW LEVEL SECURITY",
       "status": "VERIFIED",
       "matchedLine": "ALTER TABLE tenants        ENABLE ROW LEVEL SECURITY;"
@@ -28,47 +28,47 @@
     {
       "name": "Next.js",
       "tier": "Core",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/sovereign/main/apps/web/package.json",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/nexus-ai-workspace/50d234baed04487357dac1b843e36da35ab62f7f/package.json",
       "regex": "\"next\":\\s*\"16",
       "status": "VERIFIED",
-      "matchedLine": "\"next\": \"16.3.5\","
+      "matchedLine": "\"next\": \"16.2.11\","
     },
     {
       "name": "React",
       "tier": "Core",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/chronicle/main/package.json",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/nexus-ai-workspace/50d234baed04487357dac1b843e36da35ab62f7f/package.json",
       "regex": "\"react\":\\s*\"19",
       "status": "VERIFIED",
-      "matchedLine": "\"react\": \"19.2.8\","
+      "matchedLine": "\"react\": \"19.2.4\","
     },
     {
       "name": "Prisma ORM",
       "tier": "Core",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/content-platform/main/package.json",
-      "regex": "\"@prisma/client\":\\s*\"\\^?6",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/nexus-ai-workspace/50d234baed04487357dac1b843e36da35ab62f7f/package.json",
+      "regex": "\"@prisma/client\":\\s*\"\\^?7",
       "status": "VERIFIED",
-      "matchedLine": "\"@prisma/client\": \"^6.19.3\","
+      "matchedLine": "\"@prisma/client\": \"^7.9.0\","
     },
     {
       "name": "Zod",
       "tier": "Core",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/main/lib/validation/schemas.ts",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/7bd7b2333d3ef942fc2f3056d2e3eded322df44b/lib/validation/schemas.ts",
       "regex": "z\\.object\\(\\{",
       "status": "VERIFIED",
       "matchedLine": "export const TryApiSchema = z.object({"
     },
     {
-      "name": "Express.js",
+      "name": "Better Auth",
       "tier": "Core",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/content-platform/main/package.json",
-      "regex": "\"express\":\\s*\"\\^?5",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/nexus-ai-workspace/50d234baed04487357dac1b843e36da35ab62f7f/lib/auth/auth.ts",
+      "regex": "betterAuth\\(",
       "status": "VERIFIED",
-      "matchedLine": "\"express\": \"^5.2.1\","
+      "matchedLine": "export const auth = betterAuth({"
     },
     {
       "name": "Tailwind CSS",
       "tier": "Working",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/chronicle/main/package.json",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/nexus-ai-workspace/50d234baed04487357dac1b843e36da35ab62f7f/package.json",
       "regex": "\"tailwindcss\":\\s*\"\\^?4",
       "status": "VERIFIED",
       "matchedLine": "\"tailwindcss\": \"^4\","
@@ -76,7 +76,7 @@
     {
       "name": "Inngest",
       "tier": "Working",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/sovereign/main/apps/web/package.json",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/sovereign/d3d7231c1494a1e7aec12c86004c0c189324a4f6/apps/web/package.json",
       "regex": "\"inngest\":\\s*\"\\^?4",
       "status": "VERIFIED",
       "matchedLine": "\"inngest\": \"^4.22.0\","
@@ -84,7 +84,7 @@
     {
       "name": "Upstash Redis",
       "tier": "Working",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/main/package.json",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/7bd7b2333d3ef942fc2f3056d2e3eded322df44b/package.json",
       "regex": "\"@upstash/ratelimit\":",
       "status": "VERIFIED",
       "matchedLine": "\"@upstash/ratelimit\": \"^2.0.8\","
@@ -92,7 +92,7 @@
     {
       "name": "Supabase",
       "tier": "Working",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/main/package.json",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/7bd7b2333d3ef942fc2f3056d2e3eded322df44b/package.json",
       "regex": "\"@supabase/supabase-js\":",
       "status": "VERIFIED",
       "matchedLine": "\"@supabase/supabase-js\": \"^2.48.1\","
@@ -100,23 +100,23 @@
     {
       "name": "Vitest",
       "tier": "Working",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/chronicle/main/package.json",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/7bd7b2333d3ef942fc2f3056d2e3eded322df44b/package.json",
       "regex": "\"vitest\":",
       "status": "VERIFIED",
-      "matchedLine": "\"vitest\": \"^5.0.3\""
+      "matchedLine": "\"vitest\": \"^4.1.11\""
     },
     {
       "name": "GitHub Actions",
       "tier": "Working",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/chronicle/main/.github/workflows/ci.yml",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/rajendra-bist/0c11042e545b68da67aca5ecf0c91a7874d17adb/.github/workflows/ci.yml",
       "regex": "uses:\\s*actions/checkout@v4",
       "status": "VERIFIED",
-      "matchedLine": "uses: actions/checkout@v4"
+      "matchedLine": "- uses: actions/checkout@v4"
     },
     {
       "name": "Turborepo",
       "tier": "Working",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/sovereign/main/package.json",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/sovereign/d3d7231c1494a1e7aec12c86004c0c189324a4f6/package.json",
       "regex": "\"turbo\":\\s*\"\\^?2",
       "status": "VERIFIED",
       "matchedLine": "\"turbo\": \"^2.10.13\""
@@ -124,7 +124,7 @@
     {
       "name": "Framer Motion",
       "tier": "Working",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/rajendra-bist/main/package.json",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/rajendra-bist/0c11042e545b68da67aca5ecf0c91a7874d17adb/package.json",
       "regex": "\"framer-motion\":",
       "status": "VERIFIED",
       "matchedLine": "\"framer-motion\": \"12.40.0\","
@@ -134,7 +134,7 @@
     {
       "name": "Sovereign: Human Approval Wait",
       "claim": "Workflow execution sleeps durably awaiting manual human approval decision event with timeout",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/sovereign/main/apps/web/inngest/run-workflow.ts",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/sovereign/d3d7231c1494a1e7aec12c86004c0c189324a4f6/apps/web/inngest/run-workflow.ts",
       "regex": "step\\.waitForEvent\\(`step-\\$\\{i\\}-wait`",
       "status": "VERIFIED",
       "matchedLine": "const wake = await step.waitForEvent(`step-${i}-wait`, {"
@@ -142,7 +142,7 @@
     {
       "name": "Sovereign: Agent Tool Loop",
       "claim": "Iterative tool execution loop bounded by maximum step iterations with JSON validation",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/sovereign/main/apps/web/lib/agent/executor.ts",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/sovereign/d3d7231c1494a1e7aec12c86004c0c189324a4f6/apps/web/lib/agent/executor.ts",
       "regex": "for \\(let iteration = 1; iteration <= limits\\.maxIterations; iteration\\+\\+\\)",
       "status": "VERIFIED",
       "matchedLine": "for (let iteration = 1; iteration <= limits.maxIterations; iteration++) {"
@@ -150,7 +150,7 @@
     {
       "name": "Sovereign: Hard Timeouts / Limits",
       "claim": "Explicit bounded agent resource limits (max iterations, max total tokens, max tool calls per turn)",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/sovereign/main/apps/web/lib/agent/executor.ts",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/sovereign/d3d7231c1494a1e7aec12c86004c0c189324a4f6/apps/web/lib/agent/executor.ts",
       "regex": "export const DEFAULT_LIMITS: AgentLimits =",
       "status": "VERIFIED",
       "matchedLine": "export const DEFAULT_LIMITS: AgentLimits = {"
@@ -158,7 +158,7 @@
     {
       "name": "Sovereign: Untrusted-Input Wrapper",
       "claim": "Outside data sanitization and boundary tagging to isolate instructions from untrusted data",
-      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/sovereign/main/apps/web/lib/agent/untrusted.ts",
+      "proofUrl": "https://raw.githubusercontent.com/rajendrabist07/sovereign/d3d7231c1494a1e7aec12c86004c0c189324a4f6/apps/web/lib/agent/untrusted.ts",
       "regex": "export function wrapUntrusted\\(",
       "status": "VERIFIED",
       "matchedLine": "export function wrapUntrusted(label: string, text: string, maxChars = MAX_UNTRUSTED_CHARS): string {"

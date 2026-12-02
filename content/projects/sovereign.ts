@@ -1,38 +1,44 @@
 import { CaseFileProject } from './types';
 
+const SOVEREIGN_SHA = 'd3d7231c1494a1e7aec12c86004c0c189324a4f6';
+
 export const SOVEREIGN_PROJECT: CaseFileProject = {
   slug: 'sovereign',
   title: 'Sovereign',
   status: 'In Development',
-  timeframe: '2026',
-  isLead: true, // Leads the section and is visibly larger
+  timeframe: 'Oct 2026 – Present',
+  isLead: false,
   headline:
-    'Multi-tenant B2B workflow platform where organizations define autonomous AI agents with fail-closed database isolation.',
+    'Multi-tenant B2B workflow platform where organizations run AI workflow agents with fail-closed PostgreSQL RLS isolation.',
   summary:
-    'A multi-tenant B2B SaaS platform in a Turborepo monorepo where organizations define autonomous AI workflow agents with PostgreSQL Row-Level Security tenant isolation and Inngest durable orchestration.',
+    'A multi-tenant B2B SaaS platform in a Turborepo monorepo where organizations configure AI workflow agents with PostgreSQL Row-Level Security tenant isolation and Inngest workflow orchestration.',
   problem:
-    'Multi-tenant AI agent platforms require strict tenant isolation and durable execution to prevent cross-tenant data exposure and lost execution state during background runs.',
+    'Multi-tenant AI agent platforms require strict tenant isolation and durable execution to avoid cross-tenant data exposure and lost execution state during background runs.',
   constraints: [
-    'Tenant isolation must be mathematically guaranteed at the database layer with PostgreSQL RLS.',
-    'Agent workflows must be durable, resumable, and support human-in-the-loop approvals before high-risk actions.',
+    'Tenant isolation is enforced at the database layer with PostgreSQL FORCE ROW LEVEL SECURITY on 9 tenant-scoped tables.',
+    'Agent workflows must be resumable and support human-in-the-loop approvals before high-risk actions.',
     'LLM tool outputs must be schema-validated before modifying persistent state.',
+  ],
+  knownLimitations: [
+    'Currently in active development; audit_log is append-only for the app_user role rather than database superusers.',
+    'Live multi-step agent runs depend on configured Inngest and Groq provider keys.',
   ],
   whatNext: [
     'Fine-grained per-tool execution quotas and rate limiting per tenant tier.',
-    'Self-hosted Ollama runner fallback for zero-external-API enterprise deployments.',
-    'End-to-end cryptographic proof verification for immutable audit log entries.',
+    'Self-hosted Ollama runner fallback for local model deployments.',
+    'Automated end-to-end integration tests across all approval and quota flows.',
   ],
   builtBullets: [
-    'PostgreSQL Row-Level Security architecture enforcing fail-closed tenant isolation at the database layer across all tables.',
-    'Durable workflow execution with Inngest step functions and human-in-the-loop approvals that pause runs until authorized in the UI.',
-    'Append-only immutable audit logging enforced by database migration revoking UPDATE and DELETE capabilities.',
+    'PostgreSQL FORCE ROW LEVEL SECURITY across 9 tenant-scoped tables, failing closed when app.tenant_id is unset.',
+    'Workflow execution with Inngest step functions and human-in-the-loop approvals that pause runs until authorized in the UI.',
+    'Append-only audit_log for the app_user role enforced by database migration revoking UPDATE, DELETE, and TRUNCATE.',
   ],
   decision: {
     title: 'Database-Level Isolation Over Application-Level Filters',
     description:
-      'Enforced multi-tenant isolation directly in PostgreSQL via FORCE ROW LEVEL SECURITY and session variables rather than relying on WHERE tenant_id clauses in ORM queries.',
+      'Enforced multi-tenant isolation directly in PostgreSQL via FORCE ROW LEVEL SECURITY and session variables rather than relying solely on WHERE tenant_id clauses in ORM queries.',
     tradeoff:
-      'Guarantees zero tenant cross-talk even if application code has a bug, at the cost of managing database session context on pooled connections.',
+      'Reduces risk of cross-tenant reads if an application query omits a filter, at the cost of managing database session context on pooled connections.',
   },
   frontendNote: {
     summary:
@@ -44,29 +50,29 @@ export const SOVEREIGN_PROJECT: CaseFileProject = {
       label: 'Database Isolation (RLS)',
       value: 'PostgreSQL RLS with fail-closed tenant policies',
       source:
-        'https://raw.githubusercontent.com/rajendrabist07/sovereign/main/packages/db/prisma/migrations/20261002111243_enable_rls/migration.sql',
-      verifiedOn: '2026-11-19',
+        `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/packages/db/prisma/migrations/20261002111243_enable_rls/migration.sql`,
+      verifiedOn: '2026-12-02',
     },
     {
       label: 'Workflow Approvals UI',
       value: 'Human-in-the-loop review routes & components',
       source:
-        'https://raw.githubusercontent.com/rajendrabist07/sovereign/main/apps/web/app/(app)/approvals/page.tsx',
-      verifiedOn: '2026-11-19',
+        `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/apps/web/app/(app)/approvals/page.tsx`,
+      verifiedOn: '2026-12-02',
     },
     {
-      label: 'Audit Log Immutability',
-      value: 'Revoked UPDATE and DELETE on audit log tables',
+      label: 'Audit Log Role Restriction',
+      value: 'Revoked UPDATE/DELETE on audit_log from app_user',
       source:
-        'https://raw.githubusercontent.com/rajendrabist07/sovereign/main/packages/db/prisma/migrations/20261010104804_audit_log_revoke_update_delete/migration.sql',
-      verifiedOn: '2026-11-19',
+        `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/packages/db/prisma/migrations/20261010104804_audit_log_revoke_update_delete/migration.sql`,
+      verifiedOn: '2026-12-02',
     },
     {
       label: 'Monorepo Architecture',
       value: 'Turborepo workspace with web, db, and shared packages',
       source:
-        'https://raw.githubusercontent.com/rajendrabist07/sovereign/main/apps/web/package.json',
-      verifiedOn: '2026-11-19',
+        `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/apps/web/package.json`,
+      verifiedOn: '2026-12-02',
     },
   ],
   links: {
@@ -78,7 +84,7 @@ export const SOVEREIGN_PROJECT: CaseFileProject = {
   architecture: {
     title: 'Architecture (simplified)',
     flowDescription:
-      'Browser Client → tRPC API → Inngest Durable Execution → Prisma Client → PostgreSQL (Row-Level Security) → Immutable Audit Log',
+      'Browser Client → tRPC API → Inngest Execution → Prisma Client → PostgreSQL (Row-Level Security) → Append-Only Audit Log',
     requestPath: [
       'Browser: User triggers workflow execution via tRPC client query.',
       'Next.js 15: Validates organization session context and dispatches to Inngest.',
