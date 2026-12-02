@@ -2,8 +2,10 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Command } from 'cmdk';
+import { Check, Copy, RotateCcw } from 'lucide-react';
 import { FACTS } from '@/content/facts';
 import { Icon } from '@/components/primitives/Icon';
+import MarkdownMessage from '@/components/ui/MarkdownMessage';
 
 type PaletteMode = 'search' | 'ai';
 
@@ -19,6 +21,12 @@ const STARTER_CHIPS = [
   'Is he available?',
 ];
 
+const FOLLOWUP_CHIPS = [
+  'Explain the architecture & trade-offs',
+  'What are the known limitations?',
+  'How does he handle auth & security?',
+];
+
 export default function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<PaletteMode>('search');
@@ -27,10 +35,24 @@ export default function CommandPalette() {
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [sessionId, setSessionId] = useState<string>('');
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const previousActiveElement = useRef<HTMLElement | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Lock background page scroll (including Lenis) while modal is open
+  useEffect(() => {
+    if (!open) return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+    };
+  }, [open]);
 
   // Auto-scroll to newest message
   useEffect(() => {
@@ -183,6 +205,16 @@ export default function CommandPalette() {
     }
   };
 
+  const handleCopyMessage = async (id: string, content: string) => {
+    try {
+      await navigator.clipboard.writeText(content);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId(null), 1800);
+    } catch {
+      // Ignore clipboard errors
+    }
+  };
+
   if (!open) return null;
 
   return (
@@ -191,25 +223,27 @@ export default function CommandPalette() {
       aria-modal="true"
       aria-label="Search and AI Assistant"
       ref={dialogRef}
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 p-4 pt-[10vh] sm:pt-[12vh] backdrop-blur-md transition-all"
+      data-lenis-prevent
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[rgba(11,18,32,0.55)] dark:bg-black/75 p-3 sm:p-4 pt-[6vh] sm:pt-[10vh] backdrop-blur-sm transition-all overscroll-contain"
       onClick={handleClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
         role="document"
-        className="w-full max-w-2xl bg-[--bg-surface-1] border border-[--line-soft] rounded-[16px] shadow-2xl overflow-hidden font-sans text-sm"
+        data-lenis-prevent
+        className="w-full max-w-2xl bg-[var(--bg-surface-1)] border border-[var(--line-soft)] rounded-[16px] shadow-2xl overflow-hidden font-sans text-sm text-[var(--text-primary)]"
       >
         {/* Mode switcher tabs + Close header */}
-        <div className="flex items-center justify-between border-b border-[--line-hair] bg-[--bg-surface-2] px-3 py-2">
+        <div className="flex items-center justify-between border-b border-[var(--line-hair)] bg-[var(--bg-surface-2)] px-3 py-2">
           {/* Segmented control for Search | Ask AI (sans, 8px radius) */}
-          <div className="flex items-center bg-[--bg-surface-3] p-0.5 rounded-[--radius-control]">
+          <div className="flex items-center bg-[var(--bg-surface-3)] p-0.5 rounded-[var(--radius-control)]">
             <button
               type="button"
               onClick={() => setMode('search')}
-              className={`px-3 py-1 text-xs font-sans font-medium rounded-[--radius-control] transition-all cursor-pointer ${
+              className={`px-3 py-1 text-xs font-sans font-medium rounded-[var(--radius-control)] transition-all cursor-pointer ${
                 mode === 'search'
-                  ? 'bg-[--accent] text-[--accent-ink] shadow-sm'
-                  : 'text-[--text-secondary] hover:text-[--text-primary]'
+                  ? 'bg-[var(--accent)] text-[var(--accent-ink)] shadow-sm'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               Search
@@ -217,27 +251,27 @@ export default function CommandPalette() {
             <button
               type="button"
               onClick={() => setMode('ai')}
-              className={`px-3 py-1 text-xs font-sans font-medium rounded-[--radius-control] transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`px-3 py-1 text-xs font-sans font-medium rounded-[var(--radius-control)] transition-all cursor-pointer flex items-center gap-1.5 ${
                 mode === 'ai'
-                  ? 'bg-[--accent] text-[--accent-ink] shadow-sm'
-                  : 'text-[--text-secondary] hover:text-[--text-primary]'
+                  ? 'bg-[var(--accent)] text-[var(--accent-ink)] shadow-sm'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
-              <span className={`w-1.5 h-1.5 rounded-full ${mode === 'ai' ? 'bg-[--accent-ink]' : 'bg-[--accent] animate-pulse'}`} />
+              <span className={`w-1.5 h-1.5 rounded-full ${mode === 'ai' ? 'bg-[var(--accent-ink)]' : 'bg-[var(--accent)] animate-pulse'}`} />
               Ask AI
             </button>
           </div>
 
           {/* Close hint with Esc key and X button */}
           <div className="flex items-center gap-2">
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded border border-[--line-hair] bg-[--bg-surface-3] text-[10px] text-[--text-tertiary] font-mono">
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded border border-[var(--line-hair)] bg-[var(--bg-surface-3)] text-[11px] text-[var(--text-tertiary)] font-mono">
               Esc
             </kbd>
             <button
               type="button"
               onClick={handleClose}
               aria-label="Close dialog"
-              className="p-1 rounded-[--radius-control] text-[--text-tertiary] hover:text-[--text-primary] hover:bg-[--bg-surface-3] transition-colors cursor-pointer"
+              className="p-1.5 rounded-[var(--radius-control)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-3)] transition-colors cursor-pointer"
             >
               <Icon name="x" size={16} />
             </button>
@@ -259,7 +293,7 @@ export default function CommandPalette() {
               />
             </div>
 
-            <Command.List className="max-h-80 overflow-y-auto p-2">
+            <Command.List data-lenis-prevent className="max-h-80 overflow-y-auto overscroll-contain p-2">
               <Command.Empty className="p-4 text-center text-xs text-[--text-tertiary]">
                 No matching section or command found.
               </Command.Empty>
@@ -338,32 +372,45 @@ export default function CommandPalette() {
 
         {/* AI MODE */}
         {mode === 'ai' && (
-          <div className="flex flex-col h-[400px]">
+          <div className="flex flex-col h-[min(520px,68vh)] bg-[var(--bg-surface-1)]">
             {/* Conversation header action */}
             {messages.length > 0 && (
-              <div className="flex items-center justify-between px-4 py-1.5 border-b border-[--line-hair] bg-[--bg-surface-2]/60 text-xs text-[--text-tertiary]">
-                <span>Conversation</span>
+              <div className="flex items-center justify-between px-4 py-2 border-b border-[var(--line-hair)] bg-[var(--bg-surface-2)] text-xs text-[var(--text-secondary)]">
+                <div className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-live)]" />
+                  <span className="font-medium text-[var(--text-primary)]">Portfolio Engineering Assistant</span>
+                </div>
                 <button
                   type="button"
                   onClick={handleClearChat}
-                  className="text-[11px] text-[--text-secondary] hover:text-[--accent] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[11px] text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors cursor-pointer"
                 >
-                  Clear chat
+                  <RotateCcw size={11} />
+                  <span>Clear chat</span>
                 </button>
               </div>
             )}
 
-            {/* Messages list with aria-live */}
+            {/* Messages list with aria-live and scroll isolation */}
             <div
-              className="flex-1 overflow-y-auto p-4 space-y-3.5"
+              data-lenis-prevent
+              className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-4 bg-[var(--bg-surface-1)]"
               aria-live="polite"
               aria-relevant="additions text"
             >
               {messages.length === 0 ? (
                 <div className="py-8 text-center space-y-4">
-                  <p className="text-xs text-[--text-secondary] max-w-md mx-auto leading-relaxed">
-                    Ask any question regarding Rajendra&apos;s full-stack experience, database schema design, or project architectures:
-                  </p>
+                  <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[var(--accent-dim)] border border-[var(--line-accent)] text-xs font-bold text-[var(--accent)]">
+                    RB
+                  </div>
+                  <div className="space-y-1.5">
+                    <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                      Ask about Rajendra&apos;s systems &amp; code
+                    </h3>
+                    <p className="text-xs text-[var(--text-secondary)] max-w-md mx-auto leading-relaxed">
+                      Ask about Nexus AI Workspace, DevGuard AI, Sovereign (PostgreSQL RLS), technical trade-offs, known limitations, or availability:
+                    </p>
+                  </div>
                   {/* Three starter chips shown only before the first message */}
                   <div className="flex flex-wrap justify-center gap-2 pt-2">
                     {STARTER_CHIPS.map((chip) => (
@@ -371,7 +418,7 @@ export default function CommandPalette() {
                         key={chip}
                         type="button"
                         onClick={() => sendAiMessage(chip)}
-                        className="text-xs font-sans px-3 py-1.5 rounded-[--radius-control] border border-[--line-hair] bg-[--bg-surface-2] text-[--text-secondary] hover:text-[--text-primary] hover:border-[--line-accent] hover:bg-[--accent-dim] transition-all cursor-pointer"
+                        className="text-xs font-sans px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--line-soft)] bg-[var(--bg-surface-2)] text-[var(--text-primary)] hover:border-[var(--line-accent)] hover:bg-[var(--accent-dim)] transition-all cursor-pointer"
                       >
                         {chip}
                       </button>
@@ -379,50 +426,83 @@ export default function CommandPalette() {
                   </div>
                 </div>
               ) : (
-                messages.map((msg) => (
-                  <div
-                    key={msg.id}
-                    className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start gap-2.5 items-start'}`}
-                  >
-                    {/* Small RB avatar for assistant bubbles */}
-                    {msg.role === 'assistant' && (
-                      <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[--accent-dim] border border-[--line-accent] text-[10px] font-bold text-[--accent] shrink-0 mt-0.5">
-                        RB
-                      </div>
-                    )}
-
+                <>
+                  {messages.map((msg) => (
                     <div
-                      className={`max-w-[85%] px-3.5 py-2.5 text-xs leading-relaxed ${
-                        msg.role === 'user'
-                          ? 'bg-[--accent-dim] text-[--text-primary] border border-[--line-accent] rounded-[14px] rounded-br-[4px] font-medium'
-                          : 'bg-[--bg-surface-2] text-[--text-primary] border border-[--line-hair] rounded-[14px] rounded-bl-[4px]'
-                      }`}
+                      key={msg.id}
+                      className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start gap-2.5 items-start'}`}
                     >
-                      {msg.role === 'assistant' && msg.content.includes('rajendrabist396@gmail.com') ? (
-                        <span>
-                          {msg.content.split('rajendrabist396@gmail.com')[0]}
-                          <a
-                            href="mailto:rajendrabist396@gmail.com"
-                            className="text-[--accent] underline hover:brightness-110"
-                          >
-                            rajendrabist396@gmail.com
-                          </a>
-                          {msg.content.split('rajendrabist396@gmail.com')[1]}
-                        </span>
-                      ) : (
-                        msg.content || (
-                          isLoading ? (
-                            <span className="inline-flex items-center gap-1 py-1" aria-label="Thinking">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[--accent] animate-bounce [animation-delay:-0.3s]" />
-                              <span className="w-1.5 h-1.5 rounded-full bg-[--accent] animate-bounce [animation-delay:-0.15s]" />
-                              <span className="w-1.5 h-1.5 rounded-full bg-[--accent] animate-bounce" />
-                            </span>
-                          ) : ''
-                        )
+                      {/* Small RB avatar for assistant bubbles */}
+                      {msg.role === 'assistant' && (
+                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--accent-dim)] border border-[var(--line-accent)] text-[11px] font-bold text-[var(--accent)] shrink-0 mt-0.5">
+                          RB
+                        </div>
                       )}
+
+                      <div
+                        className={`max-w-[88%] px-3.5 py-2.5 text-[13px] leading-relaxed ${
+                          msg.role === 'user'
+                            ? 'bg-[var(--accent-dim)] text-[var(--text-primary)] border border-[var(--line-accent)] rounded-[14px] rounded-br-[4px] font-medium'
+                            : 'bg-[var(--bg-surface-2)] text-[var(--text-primary)] border border-[var(--line-soft)] rounded-[14px] rounded-bl-[4px]'
+                        }`}
+                      >
+                        {msg.role === 'user' ? (
+                          msg.content
+                        ) : msg.content ? (
+                          <div className="space-y-2">
+                            <MarkdownMessage content={msg.content} />
+                            {!isLoading && (
+                              <div className="flex justify-end pt-1 border-t border-[var(--line-hair)]">
+                                <button
+                                  type="button"
+                                  onClick={() => handleCopyMessage(msg.id, msg.content)}
+                                  className="inline-flex items-center gap-1 text-[11px] text-[var(--text-tertiary)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                                  aria-label="Copy response"
+                                >
+                                  {copiedId === msg.id ? (
+                                    <>
+                                      <Check size={11} className="text-[var(--status-live)]" />
+                                      <span className="text-[var(--status-live)]">Copied</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Copy size={11} />
+                                      <span>Copy</span>
+                                    </>
+                                  )}
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        ) : isLoading ? (
+                          <span className="inline-flex items-center gap-1.5 py-1" aria-label="Thinking">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-bounce [animation-delay:-0.3s]" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-bounce [animation-delay:-0.15s]" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-bounce" />
+                          </span>
+                        ) : (
+                          ''
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))
+                  ))}
+
+                  {/* Contextual follow-up chips when idle */}
+                  {!isLoading && messages[messages.length - 1]?.role === 'assistant' && messages[messages.length - 1]?.content && (
+                    <div className="flex flex-wrap gap-1.5 pl-8 pt-1">
+                      {FOLLOWUP_CHIPS.map((chip) => (
+                        <button
+                          key={chip}
+                          type="button"
+                          onClick={() => sendAiMessage(chip)}
+                          className="text-[11px] font-sans px-2.5 py-1 rounded-[var(--radius-pill)] border border-[var(--line-soft)] bg-[var(--bg-surface-2)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--line-accent)] hover:bg-[var(--accent-dim)] transition-all cursor-pointer"
+                        >
+                          {chip}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </>
               )}
               <div ref={messagesEndRef} />
             </div>
@@ -433,24 +513,24 @@ export default function CommandPalette() {
                 e.preventDefault();
                 sendAiMessage(inputMessage);
               }}
-              className="border-t border-[--line-hair] p-3 bg-[--bg-surface-2] space-y-1"
+              className="border-t border-[var(--line-hair)] p-3 bg-[var(--bg-surface-2)] space-y-1"
             >
               <div className="flex items-center gap-2">
                 <input
                   type="text"
                   value={inputMessage}
                   onChange={(e) => setInputMessage(e.target.value.slice(0, 600))}
-                  placeholder="Ask about PostgreSQL RLS, Next.js, or availability..."
+                  placeholder="Ask about Nexus, PostgreSQL RLS, Next.js, or availability..."
                   disabled={isLoading}
                   maxLength={600}
                   aria-label="Ask AI Assistant question"
-                  className="flex-1 bg-[--bg-surface-3] border border-[--line-hair] rounded-[--radius-control] px-3 py-2 text-xs text-[--text-primary] placeholder-[--text-tertiary] focus:outline-none focus:border-[--accent] disabled:opacity-50"
+                  className="flex-1 bg-[var(--bg-surface-1)] border border-[var(--line-soft)] rounded-[var(--radius-control)] px-3 py-2 text-xs text-[var(--text-primary)] placeholder-[var(--text-tertiary)] focus:outline-none focus:border-[var(--accent)] disabled:opacity-50"
                   autoFocus
                 />
                 <button
                   type="submit"
                   disabled={isLoading || !inputMessage.trim()}
-                  className="px-3.5 py-2 bg-[--accent] text-[--accent-ink] font-medium text-xs rounded-[--radius-control] disabled:opacity-50 cursor-pointer hover:brightness-105 active:scale-95 transition-all"
+                  className="px-3.5 py-2 bg-[var(--accent)] text-[var(--accent-ink)] font-medium text-xs rounded-[var(--radius-control)] disabled:opacity-50 cursor-pointer hover:brightness-105 active:scale-95 transition-all"
                 >
                   Send
                 </button>
@@ -458,7 +538,7 @@ export default function CommandPalette() {
 
               {/* Character counter shown near the 600 limit */}
               {inputMessage.length > 300 && (
-                <div className="text-right text-[10px] text-[--text-tertiary] pr-1">
+                <div className="text-right text-[11px] text-[var(--text-tertiary)] pr-1">
                   <span>{inputMessage.length}</span>/600
                 </div>
               )}
