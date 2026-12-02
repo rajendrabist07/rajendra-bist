@@ -17,7 +17,7 @@ export default defineConfig({
   webServer: {
     command: 'npx next start -p 3005 -H 127.0.0.1',
     url: 'http://127.0.0.1:3005',
-    timeout: 30 * 1000,
+    timeout: 60 * 1000,
     reuseExistingServer: !process.env.CI,
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],

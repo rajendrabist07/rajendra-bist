@@ -48,6 +48,14 @@ jobs:
         run: npm run typecheck
       - name: Build Next.js application
         run: npm run build
+      - name: Upload Next.js build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: next-build
+          path: |
+            .next
+            !.next/cache
+          retention-days: 1
       - name: Check contrast
         run: npm run check:contrast
       - name: Check placeholders
@@ -102,8 +110,11 @@ jobs:
             echo "::error::EBADENGINE warnings detected in npm ci"
             exit 1
           fi
-      - name: Build Next.js application
-        run: npm run build
+      - name: Download Next.js build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: next-build
+          path: .next
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
       - name: Run Playwright E2E tests
@@ -157,8 +168,11 @@ jobs:
             echo "::error::EBADENGINE warnings detected in npm ci"
             exit 1
           fi
-      - name: Build Next.js application
-        run: npm run build
+      - name: Download Next.js build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: next-build
+          path: .next
       - name: Run Lighthouse CI Audit
         run: npm run lighthouse
       - name: Generate Lighthouse Step Summary

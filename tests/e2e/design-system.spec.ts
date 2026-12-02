@@ -26,11 +26,11 @@ test.describe('Blueprint Design System & Primitives (/dev/design)', () => {
     // Verify font computation on display and mono elements
     const headingFont = await page.locator('h1').evaluate((el) => window.getComputedStyle(el).fontFamily);
     console.log('Heading computed font:', headingFont);
-    expect(headingFont.toLowerCase()).toContain('space grotesk');
+    expect(headingFont.toLowerCase()).toMatch(/(space grotesk|displayfont)/);
 
     const codeFont = await page.locator('pre code').evaluate((el) => window.getComputedStyle(el).fontFamily);
     console.log('Code computed font:', codeFont);
-    expect(codeFont.toLowerCase()).toContain('jetbrains mono');
+    expect(codeFont.toLowerCase()).toMatch(/(jetbrains mono|monofont)/);
 
     // Ensure dark theme is active
     const darkTheme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));

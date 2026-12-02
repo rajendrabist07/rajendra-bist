@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "../styles/globals.css";
 import { Providers } from "./providers";
 import { PERSONAL, PROJECTS, SKILLS } from "@/lib/portfolio-data";
@@ -10,17 +10,17 @@ import {
   SITE_URL,
 } from "@/lib/site-config";
 
-const displayFont = Space_Grotesk({
-  subsets: ["latin"],
+const displayFont = localFont({
+  src: "./fonts/space-grotesk-latin.woff2",
   variable: "--font-display",
-  weight: ["500", "600", "700"],
+  weight: "500 700",
   display: "swap",
 });
 
-const monoFont = JetBrains_Mono({
-  subsets: ["latin"],
+const monoFont = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
   variable: "--font-mono",
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
   display: "swap",
 });
 
