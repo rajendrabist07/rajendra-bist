@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execSync } from 'node:child_process';
+import { PDFParse } from 'pdf-parse';
 
 const resumePath = path.resolve(process.cwd(), 'public/resume/Rajendra_Bist_Full_Stack_Developer.pdf');
 
@@ -9,15 +9,14 @@ if (!fs.existsSync(resumePath)) {
   process.exit(1);
 }
 
-// Extract text using pypdf
 let text = '';
-const pythonBin = fs.existsSync('/tmp/pdfenv/bin/python') ? '/tmp/pdfenv/bin/python' : 'python3';
-const cmd = `${pythonBin} -c "import pypdf; reader = pypdf.PdfReader('${resumePath}'); print(''.join(p.extract_text() or '' for p in reader.pages))"`;
-
 try {
-  text = execSync(cmd, { encoding: 'utf-8' });
+  const buffer = fs.readFileSync(resumePath);
+  const parser = new PDFParse({ data: buffer });
+  const result = await parser.getText();
+  text = result.text || '';
 } catch (err) {
-  console.error('❌ Error executing PDF text extraction:', err.message);
+  console.error('❌ Error parsing resume PDF:', err.message);
   process.exit(1);
 }
 
@@ -28,6 +27,7 @@ const FORBIDDEN_PATTERNS = [
   { pattern: '15 days', label: 'Contradicts "Available immediately" (found "15 days")' },
   { pattern: 'notice period', label: 'Notice period clause found' },
   { pattern: 'next.js 15', label: 'Outdated version specifier (found "Next.js 15")' },
+  { pattern: 'chronicle', label: 'Removed project reference (found "Chronicle")' },
 ];
 
 const failures = [];
@@ -49,7 +49,7 @@ if (failures.length > 0) {
   for (const f of failures) {
     console.error(`  - [FAIL] ${f.label}`);
   }
-  console.error('\nAction Required: Replace public/resume/Rajendra_Bist_Full_Stack_Developer.pdf with the compiled resume-v3.pdf before release.');
+  console.error('\nAction Required: Re-run `node scripts/build-resume.mjs` before release.');
   process.exit(1);
 }
 
