@@ -12,8 +12,8 @@ const PUBLIC_PROJECT_SLUGS = ['nexus-ai-workspace', 'devguard-ai', 'sovereign'] 
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Real dates derived from verified repository milestones and publication dates
-  const homeLastModified = new Date('2026-11-19T12:00:00Z')
-  const projectsIndexLastModified = new Date('2026-10-15T00:00:00Z')
+  const homeLastModified = new Date('2026-12-03T00:00:00Z')
+  const projectsIndexLastModified = new Date('2026-12-03T00:00:00Z')
   const blogIndexLastModified = new Date('2026-09-29T00:00:00Z')
 
   return [

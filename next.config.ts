@@ -61,6 +61,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/projects/chronicle',
+        destination: '/projects/nexus-ai-workspace',
+        permanent: true,
+      },
+      {
         source: '/blog/rss.xml',
         destination: '/rss.xml',
         permanent: true,
