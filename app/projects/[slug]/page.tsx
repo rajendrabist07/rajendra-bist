@@ -84,6 +84,20 @@ export default async function CaseStudyPage({
     },
     {
       '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: study.title,
+      description: study.headline,
+      url: study.links.live || undefined,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Web',
+      author: {
+        '@type': 'Person',
+        name: 'Rajendra Bist',
+        url: 'https://www.bistrajendra.com.np',
+      },
+    },
+    {
+      '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
         {

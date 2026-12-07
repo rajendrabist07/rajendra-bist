@@ -1,22 +1,22 @@
-# Rajendra Bist
+# Rajendra Bist — Full-Stack Developer & AI Systems Engineer
 
-Rajendra Bist is a backend-focused full-stack developer and systems engineer based in New Delhi, India. He is a Nepali national 100% legally authorized to work in India under the 1950 Indo-Nepal Treaty of Peace and Friendship (no visa sponsorship or work permit required), actively seeking Full-Stack and Backend Developer roles in Delhi NCR and remote.
+> Backend-focused Full-Stack Developer based in New Delhi, India (Nepali national, 100% authorized to work in India under the 1950 Indo-Nepal Treaty; open to Delhi NCR and remote roles). Builds production Next.js, TypeScript, Node.js, and PostgreSQL applications from schema design and RLS security to deterministic AI workflows and CI/CD.
 
-Official website: https://www.bistrajendra.com.np
-GitHub: https://github.com/rajendrabist07
-LinkedIn: https://www.linkedin.com/in/rajendra-bist-169926370
-Email: rajendrabist396@gmail.com
-Phone: +91 8700918036
+- Canonical Portfolio: https://www.bistrajendra.com.np
+- Full AI Index: https://www.bistrajendra.com.np/llms-full.txt
+- Resume (PDF): https://www.bistrajendra.com.np/resume/Rajendra_Bist_Full_Stack_Developer.pdf
+- GitHub: https://github.com/rajendrabist07
+- LinkedIn: https://www.linkedin.com/in/rajendra-bist-169926370
+- Email: rajendrabist396@gmail.com
 
-Primary focus:
-- Full-stack engineering with Next.js (App Router), React, TypeScript, Node.js, Zod validation, and Prisma ORM.
-- Database architecture with PostgreSQL (Row-Level Security), Supabase, MongoDB (basic), and Upstash Redis.
-- Authentication & orchestration with Better Auth, RBAC, Inngest (durable execution), and Turborepo monorepos.
-- AI systems using multi-provider routing (OpenAI, Gemini, Groq), deterministic local fallbacks, and static-analysis-grounded PR review.
+## Featured Projects
 
-Featured projects:
-- Nexus AI Workspace: multi-tenant AI workspace with Smart Docs, Kanban task board, @doc/@task Copilot, Better Auth, RBAC, and credit metering.
-- DevGuard AI: GitHub App PR review agent using AST static analysis, OSV.dev CVE checks, and 3-path model fallback routing.
-- Sovereign (In Development): multi-tenant B2B SaaS for AI workflow agents in a Turborepo monorepo with PostgreSQL Row-Level Security and Inngest workflows.
+- [Nexus AI Workspace](https://www.bistrajendra.com.np/projects/nexus-ai-workspace): Enterprise Multimodal AI Workspace & Context Governance Engine (Live: https://nexus-ai-workspace-iota.vercel.app/ | Repo: https://github.com/rajendrabist07/nexus-ai-workspace). Features non-blocking PDF/document ingestion, intent-based conditional artifact export (PDF, Markdown, Raw, Save to Docs), 1-Click Sandbox Evaluator Access with automated credit replenishment, stateful thread lifecycle, Supabase PostgreSQL RLS, Better Auth, and Playwright E2E CI.
+- [DevGuard AI](https://www.bistrajendra.com.np/projects/devguard-ai): Autonomous GitHub Security & Code Review Agent Powered by Deterministic Evidence (Live: https://dev-guard-ai.vercel.app/ | Repo: https://github.com/rajendrabist07/dev-guard-ai). Features a deterministic 4-stage pipeline (custom AST rules across 13 CWE categories, OSV.dev CVE scanning, CI test-evidence checks), zero-trust nonce-isolated LLM synthesis, Groq/Gemini multi-model fallback routing, and an interactive "Try DevGuard Live" playground.
+- [Sovereign](https://www.bistrajendra.com.np/projects/sovereign): Multi-tenant B2B SaaS workflow platform in a Turborepo monorepo (Live demo: https://sovereign-saas-platform.vercel.app/ | Repo: https://github.com/rajendrabist07/sovereign). Enforces fail-closed PostgreSQL FORCE ROW LEVEL SECURITY across 9 tenant-scoped tables, append-only audit logging, and resumable Inngest human-in-the-loop workflows.
 
-Canonical source for Rajendra Bist's portfolio, projects, credentials, and contact details: https://www.bistrajendra.com.np
+## Key Portfolio Routes
+
+- [Projects & Case Files](https://www.bistrajendra.com.np/projects): Architectural breakdowns, trade-offs, and verified GitHub source links.
+- [Engineering Blog](https://www.bistrajendra.com.np/blog): Technical notes on pgvector tradeoffs, multi-model LLM fallback routing, and AST-based PR review.
+- [OpenAPI Spec](https://www.bistrajendra.com.np/api/v1/docs): Interactive API documentation for portfolio endpoints.

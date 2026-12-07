@@ -261,12 +261,12 @@ const jsonLdGraph = {
         "@type": "ListItem",
         position: index + 1,
         item: {
-          "@type": "SoftwareSourceCode",
+          "@type": "SoftwareApplication",
           name: project.title,
           description: project.description,
           url: project.liveUrl,
-          codeRepository: project.githubUrl,
-          programmingLanguage: "TypeScript",
+          applicationCategory: "DeveloperApplication",
+          operatingSystem: "Web",
           author: {
             "@id": personId,
           },

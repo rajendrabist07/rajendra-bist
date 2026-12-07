@@ -1,0 +1,60 @@
+# Rajendra Bist — Complete Engineering & Project Reference
+
+> Canonical source: https://www.bistrajendra.com.np | Short summary: https://www.bistrajendra.com.np/llms.txt
+
+## Profile
+
+- Name: Rajendra Bist
+- Role: Full-Stack Developer & Backend Systems Engineer
+- Location: New Delhi, India (IST, UTC+5:30)
+- Work Authorization: Nepali national legally authorized to work across India without a work permit or visa sponsorship under the 1950 Indo-Nepal Treaty of Peace and Friendship; open to Delhi NCR (onsite/hybrid) and remote roles globally.
+- Core Stack: TypeScript, Next.js (App Router), React, Node.js, PostgreSQL (Row-Level Security), Prisma ORM, Supabase, Zod, Better Auth, Clerk, Inngest, Upstash Redis, Tailwind CSS, Vitest, Playwright, GitHub Actions.
+- Contact: rajendrabist396@gmail.com | +91 8700918036 | https://github.com/rajendrabist07 | https://www.linkedin.com/in/rajendra-bist-169926370
+
+---
+
+## 1. Nexus AI Workspace (Live / Production-Ready)
+
+- Tagline: Enterprise Multimodal AI Workspace & Context Governance Engine
+- Live Demo: https://nexus-ai-workspace-iota.vercel.app/
+- Source Repository: https://github.com/rajendrabist07/nexus-ai-workspace
+- Case Study URL: https://www.bistrajendra.com.np/projects/nexus-ai-workspace
+- Tech Stack: Next.js, TypeScript, Supabase (PostgreSQL & RLS), Better Auth, Gemini / Multi-LLM Routing, Tailwind CSS, Playwright E2E, GitHub Actions CI/CD
+
+### Architectural Highlights
+1. Universal Context & Multimodal Ingestion Pipeline: Asynchronous, non-blocking PDF and document parsing with chunked pre-processing and semantic indexing, eliminating UI latency on multi-page technical specifications and resumes.
+2. Intent-Based Conditional Artifact Engine: Intelligent LLM output classification that dynamically renders structured export deliverables (PDF, Markdown, Raw, Save to Docs) only when analytically warranted.
+3. Enterprise Resource Governance & Sandbox Metering: Real-time AI credit telemetry, deterministic quota enforcement, automated replenishment cycles ("Sandbox Evaluator Pass"), model-aware token consumption routing (Gemini 2.5 Flash, Nexus Reasoner, GPT-4o Mini), and 1-Click Sandbox Evaluator Access for hiring managers.
+4. Stateful Persistence & Multi-Tenant Security: Server-backed conversational thread lifecycle management (create, rename, archive, purge) with optimistic UI hydration, Supabase Row-Level Security (RLS), and Better Auth session management.
+5. Production CI/CD & Automated E2E Verification: GitHub Actions pipelines running TypeScript checks, ESLint, production builds, and Playwright E2E verification.
+
+---
+
+## 2. DevGuard AI (Live / Production-Ready)
+
+- Tagline: Autonomous GitHub Security & Code Review Agent Powered by Deterministic Evidence
+- Live Demo: https://dev-guard-ai.vercel.app/
+- Source Repository: https://github.com/rajendrabist07/dev-guard-ai
+- Case Study URL: https://www.bistrajendra.com.np/projects/devguard-ai
+- Tech Stack: Next.js, TypeScript, Supabase, GitHub Apps API, AST Static Analysis, OSV.dev, Groq, Gemini AI
+
+### Architectural Highlights
+1. Deterministic 4-Stage Pipeline: Inspects incoming GitHub Pull Requests using custom AST rules (13 CWE categories including SQL injection and hardcoded secrets), real-time CVE dependency scanning via OSV.dev, and CI test-evidence invariant checks before any AI synthesis occurs.
+2. Zero-Trust LLM Synthesis: Isolates every code diff chunk with cryptographic nonces before passing context to the LLM, preventing malicious PR descriptions or code comments from hijacking or bypassing security checks.
+3. Multi-Model Fallback Routing: Fails over automatically across Groq and Gemini to guarantee zero-downtime PR reviews.
+4. Interactive Live Sandbox ("Try DevGuard Live"): Public interactive playground where developers test sample vulnerable files or paste custom code snippets for instant deterministic security audits and actionable fix recommendations.
+
+---
+
+## 3. Sovereign (In Development)
+
+- Tagline: Multi-Tenant B2B SaaS for AI Workflow Agents
+- Live Demo: https://sovereign-saas-platform.vercel.app/
+- Source Repository: https://github.com/rajendrabist07/sovereign
+- Case Study URL: https://www.bistrajendra.com.np/projects/sovereign
+- Tech Stack: TypeScript, Next.js 16, React 19, tRPC, Prisma, PostgreSQL (RLS), Inngest, Clerk, Turborepo
+
+### Architectural Highlights
+1. Fail-Closed Database Isolation: PostgreSQL FORCE ROW LEVEL SECURITY across 9 tenant-scoped tables fails closed when app.tenant_id is unset, paired with an append-only audit_log table.
+2. Durable Human-in-the-Loop Workflows: Resumable Inngest executions that pause via step.waitForEvent for operator approval before high-risk actions.
+3. Bounded Agent Execution: Hard iteration, token, and tool-call limits with <untrusted> input wrapping and Zod schema validation.
