@@ -9,18 +9,18 @@ export const DEVGUARD_PROJECT: CaseFileProject = {
   timeframe: 'Jul 2026 – Aug 2026',
   isLead: false,
   headline:
-    'Automated GitHub PR review agent combining AST security checks, CVE scans, and a 3-tier resilient model router.',
+    'Autonomous GitHub Security & Code Review Agent Powered by Deterministic Evidence — 4-stage AST/CVE pipeline, zero-trust nonces, and live sandbox.',
   summary:
-    'A GitHub review agent combining deterministic AST security linting, OSV.dev CVE database checks, and a 3-tier model router to produce pull request feedback.',
+    'An autonomous GitHub App and interactive "Try DevGuard Live" playground that replaces probabilistic LLM guesswork with a deterministic 4-stage verification pipeline—custom AST rules across 13 CWE categories, OSV.dev CVE scanning, CI test-evidence checks, and zero-trust nonce-isolated synthesis.',
   problem:
-    'Automated code review relying solely on single-shot LLM prompts on raw diffs produces unverified comments. Collecting deterministic static analysis, AST linting, and dependency vulnerability scans prior to inference grounds findings in concrete repository evidence.',
+    'Traditional AI code reviewers rely purely on probabilistic LLM guesses, causing false positives, hallucinated bugs, and vulnerability to prompt injection inside Pull Requests. DevGuard AI runs a strict, deterministic 4-stage verification pipeline before any AI synthesis occurs—ensuring every flagged vulnerability is backed by verifiable, reproducible evidence.',
   constraints: [
-    'GitHub webhook delivery must be verified with HMAC SHA-256 signatures.',
-    'External model providers can rate-limit or fail, requiring resilient multi-provider fallback.',
-    'Review output must remain strictly tied to collected repository evidence.',
+    'Every incoming GitHub Pull Request must pass deterministic AST (13 CWE categories), OSV.dev CVE, and CI test-evidence checks before LLM synthesis.',
+    'Code diff chunks must be isolated with cryptographic nonces so malicious PR descriptions or comments cannot hijack security checks.',
+    'External model providers can rate-limit or fail, requiring zero-downtime failover across Groq and Gemini.',
   ],
   knownLimitations: [
-    'The rule-based fallback detects patterns covered by maintained static rules rather than semantic logic bugs.',
+    'The deterministic AST engine detects patterns covered by its 13 CWE rule categories rather than arbitrary cross-module business logic bugs.',
     'Live GitHub PR comment posting requires configured GitHub App installation credentials.',
   ],
   whatNext: [
@@ -29,20 +29,20 @@ export const DEVGUARD_PROJECT: CaseFileProject = {
     'Local tree-sitter AST parser compiled to WebAssembly for faster local developer reviews.',
   ],
   builtBullets: [
-    'GitHub App webhook service validating HMAC-SHA256 signatures with replay protection before queuing review execution.',
-    'Three-path model fallback router (Groq Llama 3.3 → Gemini 2.5 Flash → AST rule engine) with strict timeout budgets.',
-    'AST security linting and OSV.dev CVE scanning engine posting inline comments and annotations via GitHub Checks API.',
+    'Deterministic 4-Stage Pipeline: Inspects incoming GitHub Pull Requests with custom AST rules (13 CWE categories including SQL injection and hardcoded secrets), real-time OSV.dev CVE scanning, and CI test-evidence invariant checks.',
+    'Zero-Trust LLM Synthesis & Multi-Model Fallback: Isolates every code diff chunk with cryptographic nonces to block PR prompt injection, and fails over automatically across Groq and Gemini for zero-downtime PR reviews.',
+    'Interactive Live Sandbox ("Try DevGuard Live"): Public interactive playground where developers test sample vulnerable files or paste custom code snippets for instant deterministic security audits and actionable fix recommendations.',
   ],
   decision: {
-    title: 'Static Analysis Before LLM Generation',
+    title: 'Deterministic 4-Stage Pipeline & Nonce-Isolated Zero-Trust Synthesis',
     description:
-      'Structured the analysis so static AST and CVE checks run first; the LLM is only invoked to explain and contextualize findings rather than detect them from raw text.',
+      'Runs custom AST rules (13 CWE categories), OSV.dev CVE scans, and CI test-evidence checks before wrapping code diffs in cryptographic nonces for Groq and Gemini synthesis—blocking PR prompt injection and guaranteeing reproducible evidence.',
     tradeoff:
-      'Ensures deterministic AST and CVE findings still surface during provider outages, at the cost of maintaining static security rules.',
+      'Eliminates hallucinated vulnerabilities and prompt-injection bypasses even during LLM provider outages, at the cost of maintaining deterministic AST rules and nonce boundaries.',
   },
   frontendNote: {
     summary:
-      'Agent telemetry dashboard displaying live tool-calling steps, PR review simulation, and security findings.',
+      'Interactive "Try DevGuard Live" security playground for testing vulnerable samples or custom snippets, alongside live agent telemetry and inline PR review evidence.',
     filePath: 'app/dashboard/page.tsx',
   },
   evidence: [
@@ -80,7 +80,7 @@ export const DEVGUARD_PROJECT: CaseFileProject = {
     code: 'https://github.com/rajendrabist07/dev-guard-ai',
     caseStudy: '/projects/devguard-ai',
   },
-  stack: ['Next.js 15', 'TypeScript', 'Groq', 'Gemini Flash', 'Upstash Redis', 'Supabase', 'GitHub API'],
+  stack: ['Next.js', 'TypeScript', 'Supabase', 'GitHub Apps API', 'AST Static Analysis', 'OSV.dev', 'Groq', 'Gemini AI'],
   screenshot: {
     desktopWebp: '/images/projects/devguard-ai/desktop.webp',
     desktopAvif: '/images/projects/devguard-ai/desktop.avif',

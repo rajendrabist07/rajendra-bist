@@ -364,22 +364,22 @@ export const PROJECTS: Project[] = [
     status: 'Live',
     timeframe: 'Jul 2026 – Dec 2026',
     description:
-      'Multi-tenant AI workspace with Smart Docs, Kanban task board, context-aware @doc/@task Copilot, Better Auth, RBAC, and credit metering.',
+      'Enterprise Multimodal AI Workspace & Context Governance Engine with non-blocking ingestion, conditional artifacts, RLS, and 1-Click Sandbox Access.',
     stack: [
-      'Next.js 16',
-      'React 19',
+      'Next.js',
       'TypeScript',
-      'Prisma',
-      'PostgreSQL',
+      'Supabase (PostgreSQL & RLS)',
       'Better Auth',
-      'Tailwind CSS v4',
-      'Zod',
+      'Gemini / Multi-LLM Routing',
+      'Tailwind CSS',
+      'Playwright E2E',
+      'GitHub Actions CI/CD',
     ],
     imageUrl: '/images/projects/nexus-ai-workspace/desktop.webp',
     liveUrl: 'https://nexus-ai-workspace-iota.vercel.app/',
     githubUrl: 'https://github.com/rajendrabist07/nexus-ai-workspace',
     frontendImplementation:
-      'Built the streaming Copilot UI with @doc/@task mention attachment, Smart Docs Markdown editor, Kanban task board, and Workflow Studio.',
+      'Built 1-Click Sandbox Evaluator Access, optimistic thread lifecycle UI (create, rename, archive, purge), non-blocking PDF ingestion, and conditional artifact export (PDF, Markdown, Raw, Save to Docs).',
     evidence: [
       {
         label: 'Copilot & @doc/@task Citations',
@@ -418,22 +418,22 @@ export const PROJECTS: Project[] = [
     status: 'Live',
     timeframe: 'Jul 2026 – Aug 2026',
     description:
-      'GitHub PR review agent combining AST security checks, OSV.dev CVE scans, test evidence, and a 3-tier model fallback router.',
+      'Autonomous GitHub Security & Code Review Agent powered by a 4-stage AST/CVE pipeline, zero-trust nonces, multi-LLM failover, and live sandbox.',
     stack: [
-      'Next.js 15',
-      'React 19',
+      'Next.js',
       'TypeScript',
-      'Tailwind CSS v4',
       'Supabase',
-      'Groq Llama 3.3',
-      'Gemini 2.5 Flash',
-      'GitHub App API',
+      'GitHub Apps API',
+      'AST Static Analysis',
+      'OSV.dev',
+      'Groq',
+      'Gemini AI',
     ],
     imageUrl: '/images/devguard-ai-card.svg',
     liveUrl: 'https://dev-guard-ai.vercel.app/',
     githubUrl: 'https://github.com/rajendrabist07/dev-guard-ai',
     frontendImplementation:
-      'Designed the dashboard experience around traceable review states, exposing agent steps, PR simulation, and review evidence without hiding the backend verification flow.',
+      'Built the interactive "Try DevGuard Live" playground for testing vulnerable samples or custom snippets alongside traceable agent telemetry and PR review evidence.',
     evidence: [
       {
         label: 'Model Failover Router',

@@ -9,40 +9,40 @@ export const NEXUS_PROJECT: CaseFileProject = {
   timeframe: 'Jul 2026 – Dec 2026',
   isLead: true,
   headline:
-    'Multi-tenant AI workspace with versioned Markdown docs, Kanban task board, context-aware Copilot, and role-based access control.',
+    'Enterprise Multimodal AI Workspace & Context Governance Engine with deterministic ingestion, stateful persistence, and 1-click sandbox access.',
   summary:
-    'A multi-tenant collaborative workspace built with Next.js App Router, TypeScript, Prisma, PostgreSQL, and Better Auth, combining Smart Docs, Kanban task orchestration, a context-aware Copilot with @doc/@task citations, and credit metering.',
+    'A unified, multi-tenant AI operating workspace that replaces tool fatigue with deterministic multimodal context ingestion, intent-based conditional artifact generation, stateful thread persistence, and enterprise resource governance—including 1-Click Sandbox Evaluator Access.',
   problem:
-    'Team knowledge, tasks, and AI prompts often live in separate tools without shared workspace permissions or usage limits. Centralizing them behind server-side role checks and credit metering keeps AI actions scoped to each organization.',
+    'Generic AI chat wrappers suffer from tool fatigue, blocking document uploads, unstructured output clutter, and zero multi-tenant resource governance. Teams need a unified workspace where multimodal ingestion, conditional deliverables, thread lifecycle management, and credit quotas are enforced on the server.',
   constraints: [
-    'Every workspace query and mutation must check membership and role permissions (OWNER, ADMIN, MEMBER, VIEWER) on the server.',
-    'AI endpoints must stream responses cleanly and fall back to a deterministic local engine when external provider keys are unset.',
-    'AI credit usage must be tracked atomically alongside subscription quotas in PostgreSQL.',
+    'PDF and document ingestion must run asynchronously with chunked pre-processing so multi-page technical specs and resumes never block the UI.',
+    'AI credit telemetry, model-aware token routing (Gemini 2.5 Flash, Nexus Reasoner, GPT-4o Mini), and Sandbox Evaluator Pass replenishment must enforce deterministic quotas.',
+    'Every workspace query, thread lifecycle action, and artifact export must be isolated by Supabase Row-Level Security (RLS) and Better Auth sessions.',
   ],
   knownLimitations: [
-    'Copilot grounding resolves explicit @doc and @task mentions directly in PostgreSQL rather than using vector embeddings.',
-    'Goal-to-task breakdown inserts deterministic subtasks in a transaction; Workflow Studio runs a single compiled prompt rather than a multi-step agent loop.',
+    'Copilot grounding resolves explicit @doc and @task mentions and ingested chunks directly in PostgreSQL rather than using external vector databases.',
+    'Deterministic fallback heuristics power 1-Click Sandbox Evaluator Access when live provider keys are unset or rate-limited.',
   ],
   whatNext: [
-    'Add pgvector semantic search over workspace documents for automatic context retrieval beyond explicit @mentions.',
+    'Expand multimodal ingestion pipelines with pgvector hybrid retrieval across workspace knowledge bases.',
     'Execute multi-step Workflow Studio chains sequentially with per-step outputs and retry handling.',
-    'Wire Stripe webhook signature verification for live subscription tier upgrades.',
+    'Wire Stripe webhook signature verification for live enterprise subscription tier upgrades.',
   ],
   builtBullets: [
-    'Multi-tenant workspaces with Better Auth sessions, Prisma ORM on PostgreSQL, and server-side RBAC (OWNER, ADMIN, MEMBER, VIEWER).',
-    'Smart Docs (versioned Markdown with AI rewrite, summarize, translate, and task extraction), Kanban task board, and Prompt Workflow Studio.',
-    'Context-aware Copilot with @doc/@task workspace citations, OpenAI/Gemini routing with deterministic fallback, and atomic credit metering.',
+    'Universal Context & Multimodal Ingestion + Intent-Based Artifacts: Non-blocking PDF/document parsing with chunked pre-processing and semantic indexing, plus dynamic export deliverables (PDF, Markdown, Raw, Save to Docs) rendered only when analytically warranted.',
+    'Enterprise Resource Governance & Sandbox Metering: Real-time AI credit telemetry, deterministic quota enforcement, automated Sandbox Evaluator Pass replenishment, model-aware routing (Gemini 2.5 Flash, Nexus Reasoner, GPT-4o Mini), and 1-Click Sandbox Evaluator Access.',
+    'Stateful Persistence & Multi-Tenant Security: Server-backed thread lifecycle (create, rename, archive, purge) with optimistic UI hydration, Supabase Row-Level Security (RLS), Better Auth sessions, and GitHub Actions CI with Playwright E2E verification.',
   ],
   decision: {
-    title: 'Deterministic Local Fallback Alongside Live AI Providers',
+    title: 'Intent-Based Artifacts & Model-Aware Sandbox Governance',
     description:
-      'Built generateAiCompletion to route gpt-* models to OpenAI and gemini-* models to Gemini 2.5 Flash when API keys are set, falling back to a deterministic local engine wrapped in createTextStream when keys are absent or providers fail.',
+      'Paired asynchronous multimodal ingestion with intent classification that renders export deliverables (PDF, Markdown, Raw, Save to Docs) only when analytically warranted, backed by model-aware token routing (Gemini 2.5 Flash, Nexus Reasoner, GPT-4o Mini), Sandbox Evaluator Pass replenishment, and atomic Prisma credit transactions.',
     tradeoff:
-      'Keeps local development, demos, and automated tests working without paid API keys, though fallback outputs are structured heuristics rather than live neural completions.',
+      'Keeps conversational workflows clean and prevents runaway API spend with deterministic quotas, while deterministic fallback heuristics keep 1-Click Sandbox Evaluator Access working reliably without external provider keys.',
   },
   frontendNote: {
     summary:
-      'Streaming Copilot chat UI with @doc and @task mention attachment, thread persistence, and Markdown rendering.',
+      '1-Click Sandbox Evaluator Access, optimistic thread lifecycle UI (create, rename, archive, purge), non-blocking PDF ingestion, and conditional artifact export (PDF, Markdown, Raw, Save to Docs).',
     filePath: 'components/ai/copilot-chat.tsx',
   },
   evidence: [
@@ -76,7 +76,16 @@ export const NEXUS_PROJECT: CaseFileProject = {
     code: 'https://github.com/rajendrabist07/nexus-ai-workspace',
     caseStudy: '/projects/nexus-ai-workspace',
   },
-  stack: ['Next.js 16', 'React 19', 'TypeScript', 'Prisma', 'PostgreSQL', 'Better Auth', 'Tailwind CSS v4', 'Zod'],
+  stack: [
+    'Next.js',
+    'TypeScript',
+    'Supabase (PostgreSQL & RLS)',
+    'Better Auth',
+    'Gemini / Multi-LLM Routing',
+    'Tailwind CSS',
+    'Playwright E2E',
+    'GitHub Actions CI/CD',
+  ],
   screenshot: {
     desktopWebp: '/images/projects/nexus-ai-workspace/desktop.webp',
     desktopAvif: '/images/projects/nexus-ai-workspace/desktop.avif',
