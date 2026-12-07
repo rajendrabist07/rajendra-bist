@@ -91,7 +91,7 @@ export const NEXUS_PROJECT: CaseFileProject = {
     desktopAvif: '/images/projects/nexus-ai-workspace/desktop.avif',
     mobileWebp: '/images/projects/nexus-ai-workspace/mobile.webp',
     mobileAvif: '/images/projects/nexus-ai-workspace/mobile.avif',
-    alt: 'Nexus AI Workspace multi-tenant docs, tasks, and copilot interface',
+    alt: 'Nexus AI Workspace enterprise multimodal AI workspace in light mode',
   },
   architecture: {
     title: 'Architecture (simplified)',

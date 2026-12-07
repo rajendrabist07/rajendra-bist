@@ -86,7 +86,7 @@ export const DEVGUARD_PROJECT: CaseFileProject = {
     desktopAvif: '/images/projects/devguard-ai/desktop.avif',
     mobileWebp: '/images/projects/devguard-ai/mobile.webp',
     mobileAvif: '/images/projects/devguard-ai/mobile.avif',
-    alt: 'DevGuard AI automated pull request review and security intelligence platform',
+    alt: 'DevGuard AI autonomous PR security and code review platform in light mode',
   },
   architecture: {
     title: 'Architecture (simplified)',

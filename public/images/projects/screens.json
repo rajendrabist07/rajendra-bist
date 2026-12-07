@@ -6,12 +6,12 @@
     "height": 900,
     "dpr": 2,
     "url": "https://nexus-ai-workspace-iota.vercel.app/",
-    "capturedAt": "2026-12-02T13:48:01.740Z",
+    "capturedAt": "2026-12-07T14:02:19.151Z",
     "webp": "/images/projects/nexus-ai-workspace/desktop.webp",
     "avif": "/images/projects/nexus-ai-workspace/desktop.avif",
-    "webpBytes": 43082,
-    "avifBytes": 37085,
-    "alt": "Nexus AI Workspace multi-tenant docs, tasks, and copilot interface"
+    "webpBytes": 47116,
+    "avifBytes": 35085,
+    "alt": "Nexus AI Workspace enterprise multimodal AI workspace in light mode"
   },
   {
     "project": "nexus-ai-workspace",
@@ -20,12 +20,12 @@
     "height": 844,
     "dpr": 3,
     "url": "https://nexus-ai-workspace-iota.vercel.app/",
-    "capturedAt": "2026-12-02T13:48:05.533Z",
+    "capturedAt": "2026-12-07T14:02:23.528Z",
     "webp": "/images/projects/nexus-ai-workspace/mobile.webp",
     "avif": "/images/projects/nexus-ai-workspace/mobile.avif",
-    "webpBytes": 54722,
-    "avifBytes": 46055,
-    "alt": "Nexus AI Workspace multi-tenant docs, tasks, and copilot interface"
+    "webpBytes": 63584,
+    "avifBytes": 48318,
+    "alt": "Nexus AI Workspace enterprise multimodal AI workspace in light mode"
   },
   {
     "project": "devguard-ai",
@@ -34,12 +34,12 @@
     "height": 900,
     "dpr": 2,
     "url": "https://dev-guard-ai.vercel.app/",
-    "capturedAt": "2026-12-02T13:48:12.939Z",
+    "capturedAt": "2026-12-07T14:02:28.250Z",
     "webp": "/images/projects/devguard-ai/desktop.webp",
     "avif": "/images/projects/devguard-ai/desktop.avif",
-    "webpBytes": 53726,
-    "avifBytes": 44681,
-    "alt": "DevGuard AI automated pull request review and security intelligence platform"
+    "webpBytes": 56146,
+    "avifBytes": 45074,
+    "alt": "DevGuard AI autonomous PR security and code review platform in light mode"
   },
   {
     "project": "devguard-ai",
@@ -48,12 +48,12 @@
     "height": 844,
     "dpr": 3,
     "url": "https://dev-guard-ai.vercel.app/",
-    "capturedAt": "2026-12-02T13:48:18.713Z",
+    "capturedAt": "2026-12-07T14:02:32.450Z",
     "webp": "/images/projects/devguard-ai/mobile.webp",
     "avif": "/images/projects/devguard-ai/mobile.avif",
-    "webpBytes": 61430,
-    "avifBytes": 48082,
-    "alt": "DevGuard AI automated pull request review and security intelligence platform"
+    "webpBytes": 57928,
+    "avifBytes": 50470,
+    "alt": "DevGuard AI autonomous PR security and code review platform in light mode"
   },
   {
     "project": "sovereign",
