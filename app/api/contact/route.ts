@@ -29,8 +29,16 @@ function escapeHtml(value: string): string {
   })[character] as string);
 }
 
+interface EmailDispatchResult {
+  ok: boolean;
+  messageId?: string;
+  statusCode?: number;
+  error?: string;
+}
+
 async function sendEmailWithRetry(
   apiKey: string,
+  requestId: string,
   payload: {
     from: string;
     to: string[];
@@ -39,7 +47,10 @@ async function sendEmailWithRetry(
     html: string;
   },
   maxAttempts = 3,
-): Promise<boolean> {
+): Promise<EmailDispatchResult> {
+  let lastStatus: number | undefined;
+  let lastError = 'Unknown email dispatch failure';
+
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       const res = await fetch('https://api.resend.com/emails', {
@@ -49,25 +60,49 @@ async function sendEmailWithRetry(
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(8000),
       });
 
-      if (res.ok) {
-        return true;
+      const rawText = await res.text().catch(() => '');
+      let parsedBody: Record<string, unknown> | null = null;
+      try {
+        parsedBody = rawText ? (JSON.parse(rawText) as Record<string, unknown>) : null;
+      } catch {
+        parsedBody = null;
       }
 
-      // If client-side error (e.g. 401 unauth, 403, 422), do not retry
-      if (res.status >= 400 && res.status < 500) {
-        break;
+      if (res.ok) {
+        const messageId = typeof parsedBody?.id === 'string' ? parsedBody.id : undefined;
+        return { ok: true, messageId, statusCode: res.status };
       }
-    } catch {
-      // Network failure; retry on subsequent iteration
+
+      lastStatus = res.status;
+      lastError =
+        (typeof parsedBody?.message === 'string' && parsedBody.message) ||
+        rawText ||
+        `HTTP ${res.status}`;
+
+      console.error(
+        `[CONTACT_RESEND_ERROR] requestId=${requestId} attempt=${attempt}/${maxAttempts} status=${res.status} error=${lastError}`,
+      );
+
+      // Do not retry non-rate-limit 4xx errors (e.g. 401 auth, 403 domain verification, 422 invalid recipient)
+      if (res.status >= 400 && res.status < 500 && res.status !== 429) {
+        return { ok: false, statusCode: lastStatus, error: lastError };
+      }
+    } catch (err: unknown) {
+      lastError = err instanceof Error ? err.message : String(err);
+      console.error(
+        `[CONTACT_RESEND_EXCEPTION] requestId=${requestId} attempt=${attempt}/${maxAttempts} error=${lastError}`,
+      );
     }
 
     if (attempt < maxAttempts) {
       await new Promise((resolve) => setTimeout(resolve, attempt * 150));
     }
   }
-  return false;
+
+  return { ok: false, statusCode: lastStatus, error: lastError };
 }
 
 export async function POST(req: NextRequest) {
@@ -206,7 +241,7 @@ export async function POST(req: NextRequest) {
     }
     const env = getServerEnv();
 
-    let emailSent = false;
+    let emailResult: EmailDispatchResult = { ok: false };
     let dbSaved = false;
 
     // 7. Email Dispatch via Resend
@@ -221,7 +256,7 @@ export async function POST(req: NextRequest) {
       'Portfolio Contact <contact@bistrajendra.com.np>';
 
     if (resendApiKey) {
-      emailSent = await sendEmailWithRetry(resendApiKey, {
+      emailResult = await sendEmailWithRetry(resendApiKey, requestId, {
         from: senderFrom,
         to: [notificationRecipient],
         reply_to: email,
@@ -247,14 +282,24 @@ ${escapeHtml(message)}
           </div>
         `,
       });
+    } else {
+      console.warn(`[CONTACT_WARN] RESEND_API_KEY is not configured requestId=${requestId}`);
     }
 
-    // 8. Best-effort non-blocking database write with 2-second timeout
+    // 8. Best-effort non-blocking database telemetry & message persistence (2-second timeout)
     if (env.MONGODB_URI) {
       try {
         const dbPromise = async () => {
           await connectToDatabase();
-          await ContactMessage.create({ name, email, message });
+          await ContactMessage.create({
+            name,
+            email,
+            message,
+            requestId,
+            emailSent: emailResult.ok,
+            resendMessageId: emailResult.messageId,
+            emailError: emailResult.error ? emailResult.error.slice(0, 500) : undefined,
+          });
         };
 
         await Promise.race([
@@ -262,14 +307,18 @@ ${escapeHtml(message)}
           new Promise((_, reject) => setTimeout(() => reject(new Error('DB_TIMEOUT')), 2000)),
         ]);
         dbSaved = true;
-      } catch (dbErr: any) {
-        console.warn(`[CONTACT_WARN] Non-blocking DB write failed:`, dbErr?.message || dbErr);
+      } catch (dbErr: unknown) {
+        const msg = dbErr instanceof Error ? dbErr.message : String(dbErr);
+        console.warn(`[CONTACT_WARN] Non-blocking DB write failed requestId=${requestId}:`, msg);
       }
     }
 
-    // 9. Delivery Verification
-    if (!emailSent && !dbSaved) {
-      console.error(`[CONTACT_ERROR] code=SERVICE_UNAVAILABLE status=503 requestId=${requestId}`);
+    // 9. Strict Delivery Verification (never mask a failed Resend dispatch as delivered)
+    const emailFailedWhenConfigured = Boolean(resendApiKey) && !emailResult.ok;
+    if (emailFailedWhenConfigured || (!emailResult.ok && !dbSaved)) {
+      console.error(
+        `[CONTACT_ERROR] code=SERVICE_UNAVAILABLE status=503 requestId=${requestId} emailOk=${emailResult.ok} dbSaved=${dbSaved} resendStatus=${emailResult.statusCode ?? 'none'}`,
+      );
       return Response.json(
         {
           ok: false,

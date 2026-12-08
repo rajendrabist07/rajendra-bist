@@ -207,4 +207,27 @@ describe('Contact API Hardening & Verification', () => {
     expect(json.code).toBe('DELIVERED')
     expect(fetchSpy).toHaveBeenCalledTimes(2)
   })
+
+  it('11. Silent-Failure Guard: 403 domain/auth error logs details and returns 503 without retrying', async () => {
+    vi.stubEnv('RESEND_API_KEY', 're_test_dummy_key')
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(JSON.stringify({ statusCode: 403, message: 'Domain bistrajendra.com.np is not verified' }), { status: 403 }),
+    )
+
+    const req = makeRequest({
+      name: 'Domain Failure Tester',
+      email: 'sender@example.com',
+      message: 'This is a genuine inquiry reaching the twenty character mark.',
+    })
+
+    const res = await POST(req)
+    const json = await res.json()
+    expect(res.status).toBe(503)
+    expect(json.ok).toBe(false)
+    expect(json.code).toBe('SERVICE_UNAVAILABLE')
+    expect(fetchSpy).toHaveBeenCalledTimes(1)
+    expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining('[CONTACT_RESEND_ERROR]'))
+    expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining('status=403'))
+  })
 })

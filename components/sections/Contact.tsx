@@ -59,19 +59,36 @@ export default function Contact() {
 
   const validateForm = () => {
     const errs: { name?: string; email?: string; message?: string } = {};
-    if (!form.name.trim()) {
+    const trimmedName = form.name.trim();
+    const trimmedEmail = form.email.trim();
+    const trimmedMessage = form.message.trim();
+
+    if (!trimmedName) {
       errs.name = 'Full name is required.';
+    } else if (trimmedName.length < 2) {
+      errs.name = 'Name must be at least 2 characters.';
+    } else if (trimmedName.length > 80) {
+      errs.name = 'Name cannot exceed 80 characters.';
+    } else if (/[\x00-\x1F\x7F]/.test(trimmedName)) {
+      errs.name = 'Name must not contain control characters.';
     }
-    if (!form.email.trim()) {
+
+    if (!trimmedEmail) {
       errs.email = 'Email address is required.';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+    } else if (trimmedEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       errs.email = 'Please provide a valid email address.';
     }
-    if (!form.message.trim()) {
+
+    if (!trimmedMessage) {
       errs.message = 'Message content cannot be blank.';
-    } else if (form.message.trim().length < 10) {
-      errs.message = 'Message must be at least 10 characters.';
+    } else if (trimmedMessage.length < 20) {
+      errs.message = 'Message must be at least 20 characters.';
+    } else if (trimmedMessage.length > 2000) {
+      errs.message = 'Message cannot exceed 2000 characters.';
+    } else if (/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/.test(trimmedMessage)) {
+      errs.message = 'Message must not contain control characters.';
     }
+
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
@@ -94,15 +111,19 @@ export default function Contact() {
     setStatus('sending');
     setFeedback('');
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
+
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
+        signal: controller.signal,
       });
       const data = await response.json().catch(() => null);
 
-      if (!response.ok) {
+      if (!response.ok || data?.ok !== true) {
         const code = data?.code;
         let msg = 'Could not send message right now. Please email rajendrabist396@gmail.com directly.';
         if (code === 'RATE_LIMITED') {
@@ -125,11 +146,17 @@ export default function Contact() {
       setErrors({});
     } catch (error) {
       setStatus('error');
-      setFeedback(
-        error instanceof Error
-          ? error.message
-          : 'Could not send message right now.'
-      );
+      if (error instanceof DOMException && error.name === 'AbortError') {
+        setFeedback('Request timed out while contacting the mail server. Please email rajendrabist396@gmail.com directly.');
+      } else {
+        setFeedback(
+          error instanceof Error
+            ? error.message
+            : 'Could not send message right now. Please email rajendrabist396@gmail.com directly.'
+        );
+      }
+    } finally {
+      clearTimeout(timeoutId);
     }
   };
 

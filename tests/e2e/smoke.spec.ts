@@ -65,6 +65,38 @@ test.describe('Phase 9 Smoke Test Suite', () => {
     await expect(page.locator('text=Message delivered')).toBeVisible({ timeout: 5000 });
   });
 
+  test('2b. Contact form mocked failure flow surfaces error without false positive', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+
+    await page.route('/api/contact', async (route) => {
+      return route.fulfill({
+        status: 503,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          ok: false,
+          code: 'SERVICE_UNAVAILABLE',
+          message: 'Message forwarding is currently unavailable.',
+          contactEmail: 'rajendrabist396@gmail.com',
+        }),
+      });
+    });
+
+    const contactSection = page.locator('#contact');
+    await contactSection.scrollIntoViewIfNeeded();
+
+    await page.fill('#contact-name', 'Failure Flow User');
+    await page.fill('#contact-email', 'failtest@example.com');
+    await page.fill('#contact-message', 'Testing that a 503 backend failure never shows a false positive delivered banner.');
+
+    const submitBtn = page.locator('button[type="submit"]:has-text("Send Message")');
+    await submitBtn.click();
+
+    await expect(page.locator('#contact [role="alert"]')).toContainText('Email delivery service temporarily unavailable', { timeout: 5000 });
+    await expect(page.locator('text=Message delivered')).toHaveCount(0);
+    await expect(page.locator('#contact-name')).toHaveValue('Failure Flow User');
+  });
+
   test('3. Theme toggle persists selection across page reloads via cookie', async ({ page, context }) => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');

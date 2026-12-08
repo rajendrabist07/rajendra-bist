@@ -5,6 +5,10 @@ export interface IContactMessage extends Document {
   email: string
   message: string
   source: string
+  requestId?: string
+  emailSent?: boolean
+  resendMessageId?: string
+  emailError?: string
   timestamp: Date
 }
 
@@ -13,6 +17,10 @@ const ContactMessageSchema = new Schema<IContactMessage>({
   email: { type: String, required: true, trim: true, lowercase: true, maxlength: 180 },
   message: { type: String, required: true, trim: true, maxlength: 3000 },
   source: { type: String, default: 'portfolio-contact' },
+  requestId: { type: String, maxlength: 64 },
+  emailSent: { type: Boolean, default: false },
+  resendMessageId: { type: String, maxlength: 120 },
+  emailError: { type: String, maxlength: 500 },
   timestamp: { type: Date, default: Date.now },
 })
 
