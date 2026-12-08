@@ -71,12 +71,14 @@ test.describe('Phase 9 Smoke Test Suite', () => {
 
     await page.route('/api/contact', async (route) => {
       return route.fulfill({
-        status: 503,
+        status: 502,
         contentType: 'application/json',
         body: JSON.stringify({
           ok: false,
-          code: 'SERVICE_UNAVAILABLE',
-          message: 'Message forwarding is currently unavailable.',
+          success: false,
+          code: 'PROVIDER_ERROR',
+          error: 'Email delivery failed: Resend (403): Domain not verified',
+          message: 'Email delivery failed: Resend (403): Domain not verified',
           contactEmail: 'rajendrabist396@gmail.com',
         }),
       });
@@ -87,12 +89,12 @@ test.describe('Phase 9 Smoke Test Suite', () => {
 
     await page.fill('#contact-name', 'Failure Flow User');
     await page.fill('#contact-email', 'failtest@example.com');
-    await page.fill('#contact-message', 'Testing that a 503 backend failure never shows a false positive delivered banner.');
+    await page.fill('#contact-message', 'Testing that a 502 backend failure never shows a false positive delivered banner.');
 
     const submitBtn = page.locator('button[type="submit"]:has-text("Send Message")');
     await submitBtn.click();
 
-    await expect(page.locator('#contact [role="alert"]')).toContainText('Email delivery service temporarily unavailable', { timeout: 5000 });
+    await expect(page.locator('#contact [role="alert"]')).toContainText('Email delivery failed:', { timeout: 5000 });
     await expect(page.locator('text=Message delivered')).toHaveCount(0);
     await expect(page.locator('#contact-name')).toHaveValue('Failure Flow User');
   });

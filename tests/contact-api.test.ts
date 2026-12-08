@@ -1,5 +1,6 @@
 import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest'
 import { NextRequest } from 'next/server'
+import nodemailer from 'nodemailer'
 import { POST } from '../app/api/contact/route'
 import { resetLocalRateLimits } from '../lib/rate-limit'
 
@@ -167,10 +168,10 @@ describe('Contact API Hardening & Verification', () => {
     expect(fetchSpy).toHaveBeenCalledTimes(1)
   })
 
-  it('9. Provider Failure: retries 3 times then returns uniform error without leaking details', async () => {
+  it('9. Provider Failure: retries 3 times then returns 502 with descriptive error', async () => {
     vi.stubEnv('RESEND_API_KEY', 're_test_dummy_key')
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
-      new Response(JSON.stringify({ error: 'Internal Resend Outage', code: 500 }), { status: 500 }),
+      new Response(JSON.stringify({ message: 'Upstream Resend Outage', statusCode: 500 }), { status: 500 }),
     )
 
     const req = makeRequest({
@@ -181,10 +182,11 @@ describe('Contact API Hardening & Verification', () => {
 
     const res = await POST(req)
     const json = await res.json()
-    expect(res.status).toBe(503)
+    expect(res.status).toBe(502)
     expect(json.ok).toBe(false)
-    expect(json.code).toBe('SERVICE_UNAVAILABLE')
-    expect(json.message).not.toContain('Internal Resend Outage')
+    expect(json.success).toBe(false)
+    expect(json.code).toBe('PROVIDER_ERROR')
+    expect(json.error).toContain('Email delivery failed:')
     expect(fetchSpy).toHaveBeenCalledTimes(3)
   })
 
@@ -204,11 +206,12 @@ describe('Contact API Hardening & Verification', () => {
     const json = await res.json()
     expect(res.status).toBe(200)
     expect(json.ok).toBe(true)
+    expect(json.success).toBe(true)
     expect(json.code).toBe('DELIVERED')
     expect(fetchSpy).toHaveBeenCalledTimes(2)
   })
 
-  it('11. Silent-Failure Guard: 403 domain/auth error logs details and returns 503 without retrying', async () => {
+  it('11. Silent-Failure Guard: 403 domain/auth error logs details and returns 502 without retrying', async () => {
     vi.stubEnv('RESEND_API_KEY', 're_test_dummy_key')
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
@@ -223,11 +226,47 @@ describe('Contact API Hardening & Verification', () => {
 
     const res = await POST(req)
     const json = await res.json()
-    expect(res.status).toBe(503)
+    expect(res.status).toBe(502)
     expect(json.ok).toBe(false)
-    expect(json.code).toBe('SERVICE_UNAVAILABLE')
+    expect(json.success).toBe(false)
+    expect(json.code).toBe('PROVIDER_ERROR')
+    expect(json.error).toContain('Email delivery failed:')
     expect(fetchSpy).toHaveBeenCalledTimes(1)
     expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining('[CONTACT_RESEND_ERROR]'))
     expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining('status=403'))
+  })
+
+  it('12. SMTP Fallback: falls back to Gmail SMTP when Resend fails and SMTP credentials are set', async () => {
+    vi.stubEnv('RESEND_API_KEY', 're_test_dummy_key')
+    vi.stubEnv('SMTP_USER', 'rajendrabist396@gmail.com')
+    vi.stubEnv('SMTP_PASS', 'dummy-app-password')
+
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(JSON.stringify({ statusCode: 403, message: 'Resend rejected sender' }), { status: 403 }),
+    )
+    const sendMailMock = vi.fn().mockResolvedValueOnce({ messageId: '<smtp-123@gmail.com>' })
+    const transportSpy = vi.spyOn(nodemailer, 'createTransport').mockReturnValueOnce({
+      sendMail: sendMailMock,
+    } as any)
+
+    const req = makeRequest({
+      name: 'SMTP Fallback Tester',
+      email: 'visitor@example.com',
+      message: 'This is a genuine inquiry reaching the twenty character mark.',
+    })
+
+    const res = await POST(req)
+    const json = await res.json()
+    expect(res.status).toBe(200)
+    expect(json.ok).toBe(true)
+    expect(json.success).toBe(true)
+    expect(json.provider).toBe('smtp')
+    expect(transportSpy).toHaveBeenCalledTimes(1)
+    expect(sendMailMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        to: 'rajendrabist396@gmail.com',
+        replyTo: 'visitor@example.com',
+      }),
+    )
   })
 })

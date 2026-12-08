@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import type { MouseEvent } from 'react';
 import { FACTS } from '@/content/facts';
 import { ThemeToggle } from '@/components/primitives/ThemeToggle';
@@ -20,7 +21,12 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
   const [platformKey, setPlatformKey] = useState<string>('⌘K');
+  const [mounted, setMounted] = useState(false);
   const drawerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Track scroll position for header height and glass blur
   useEffect(() => {
@@ -200,65 +206,66 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Navigation Backdrop */}
-      {isOpen && (
-        <div
-          aria-hidden="true"
-          onClick={() => setIsOpen(false)}
-          className="lg:hidden fixed inset-x-0 top-[60px] bottom-0 z-40 bg-black/50 backdrop-blur-sm"
-        />
-      )}
-
-      {/* Mobile Navigation Sheet Menu */}
-      {isOpen && (
-        <div
-          id="mobile-nav-menu"
-          ref={drawerRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile Navigation"
-          data-lenis-prevent
-          className="lg:hidden relative z-50 max-h-[calc(100dvh-60px)] overflow-y-auto overscroll-contain border-t border-[var(--line-hair)] border-b border-[var(--line-soft)] bg-[var(--bg-surface-1)]/95 backdrop-blur-xl px-5 py-5 font-sans text-sm space-y-4 shadow-2xl"
-        >
-          <div className="flex flex-col space-y-1.5">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={handleAnchorClick(item.href)}
-                className="flex items-center justify-between px-3.5 py-2.5 rounded-[var(--radius-control)] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] transition-colors"
-              >
-                <span>{item.label}</span>
-                <span className="text-[var(--accent)]">→</span>
-              </a>
-            ))}
-          </div>
-
-          <div className="pt-4 border-t border-[var(--line-hair)] flex flex-col gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                setIsOpen(false);
-                openCommandPalette('search');
-              }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 bg-[var(--bg-surface-2)] border border-[var(--line-soft)] rounded-[var(--radius-control)] text-xs font-sans font-medium text-[var(--text-primary)] cursor-pointer hover:border-[var(--line-accent)] transition-colors"
-            >
-              <Icon name="search" size={14} className="text-[var(--accent)]" />
-              Command Palette ({platformKey})
-            </button>
-
-            <a
-              href={FACTS.resume.url}
-              target="_blank"
-              rel="noopener noreferrer"
+      {/* Portal Mobile Navigation Overlay outside header backdrop-filter containing block */}
+      {mounted &&
+        isOpen &&
+        createPortal(
+          <div className="lg:hidden fixed inset-0 z-50 flex flex-col">
+            <div
+              aria-hidden="true"
               onClick={() => setIsOpen(false)}
-              className="w-full flex items-center justify-center gap-2 py-2.5 bg-[var(--accent)] text-[var(--accent-ink)] font-semibold rounded-[var(--radius-control)] text-xs font-sans cursor-pointer hover:brightness-105 active:scale-95 transition-all"
+              className="fixed inset-0 bg-black/55 backdrop-blur-sm"
+            />
+            <div
+              id="mobile-nav-menu"
+              ref={drawerRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile Navigation"
+              data-lenis-prevent
+              className="relative z-10 mt-[60px] max-h-[calc(100dvh-60px)] overflow-y-auto overscroll-contain border-t border-[var(--line-hair)] border-b border-[var(--line-soft)] bg-[var(--bg-page)]/92 backdrop-blur-xl px-5 py-5 font-sans text-sm space-y-4 shadow-2xl"
             >
-              Download Resume (PDF)
-            </a>
-          </div>
-        </div>
-      )}
+              <div className="flex flex-col space-y-1.5">
+                {NAV_ITEMS.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={handleAnchorClick(item.href)}
+                    className="flex min-h-[44px] items-center justify-between px-3.5 py-2.5 rounded-[var(--radius-control)] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] transition-colors"
+                  >
+                    <span>{item.label}</span>
+                    <span className="text-[var(--accent)]">→</span>
+                  </a>
+                ))}
+              </div>
+
+              <div className="pt-4 border-t border-[var(--line-hair)] flex flex-col gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsOpen(false);
+                    openCommandPalette('search');
+                  }}
+                  className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5 bg-[var(--bg-surface-2)] border border-[var(--line-soft)] rounded-[var(--radius-control)] text-xs font-sans font-medium text-[var(--text-primary)] cursor-pointer hover:border-[var(--line-accent)] transition-colors"
+                >
+                  <Icon name="search" size={14} className="text-[var(--accent)]" />
+                  Command Palette ({platformKey})
+                </button>
+
+                <a
+                  href={FACTS.resume.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpen(false)}
+                  className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5 bg-[var(--accent)] text-[var(--accent-ink)] font-semibold rounded-[var(--radius-control)] text-xs font-sans cursor-pointer hover:brightness-105 active:scale-95 transition-all"
+                >
+                  Download Resume (PDF)
+                </a>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
     </header>
   );
 }
