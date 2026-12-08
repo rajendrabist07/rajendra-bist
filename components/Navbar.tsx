@@ -66,9 +66,14 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  // Focus trap for mobile drawer
+  // Focus trap & body scroll lock for mobile drawer
   useEffect(() => {
     if (!isOpen) return;
+
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -77,7 +82,11 @@ export default function Navbar() {
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+    };
   }, [isOpen]);
 
   const handleAnchorClick = (href: string) => (event: MouseEvent<HTMLAnchorElement>) => {
@@ -99,8 +108,8 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-        scrolled
-          ? 'h-[60px] border-b border-[--line-hair] bg-[--bg-page]/85 backdrop-blur-md supports-[backdrop-filter:none]:bg-[--bg-page]'
+        scrolled || isOpen
+          ? 'h-[60px] border-b border-[var(--line-hair)] bg-[var(--bg-page)]/90 backdrop-blur-md'
           : 'h-[72px] border-b border-transparent bg-transparent'
       }`}
     >
@@ -184,12 +193,21 @@ export default function Navbar() {
             aria-label="Toggle navigation menu"
             aria-expanded={isOpen}
             aria-controls="mobile-nav-menu"
-            className="lg:hidden p-2 text-[--text-secondary] hover:text-[--text-primary] border border-[--line-soft] bg-[--bg-surface-2] rounded-[--radius-control] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring] cursor-pointer"
+            className="lg:hidden flex h-[36px] w-[36px] items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--line-soft)] bg-[var(--bg-surface-2)] rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer transition-colors"
           >
-            <span aria-hidden="true">{isOpen ? '✕' : '☰'}</span>
+            <span aria-hidden="true" className="text-base leading-none">{isOpen ? '✕' : '☰'}</span>
           </button>
         </div>
       </div>
+
+      {/* Mobile Navigation Backdrop */}
+      {isOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setIsOpen(false)}
+          className="lg:hidden fixed inset-x-0 top-[60px] bottom-0 z-40 bg-black/50 backdrop-blur-sm"
+        />
+      )}
 
       {/* Mobile Navigation Sheet Menu */}
       {isOpen && (
@@ -199,32 +217,33 @@ export default function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
-          className="lg:hidden border-t border-[--line-hair] bg-[--bg-page] px-6 py-6 font-sans text-sm space-y-4"
+          data-lenis-prevent
+          className="lg:hidden relative z-50 max-h-[calc(100dvh-60px)] overflow-y-auto overscroll-contain border-t border-[var(--line-hair)] border-b border-[var(--line-soft)] bg-[var(--bg-surface-1)]/95 backdrop-blur-xl px-5 py-5 font-sans text-sm space-y-4 shadow-2xl"
         >
-          <div className="flex flex-col space-y-2">
+          <div className="flex flex-col space-y-1.5">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={handleAnchorClick(item.href)}
-                className="flex items-center justify-between px-3 py-2.5 rounded-[--radius-control] font-medium text-[--text-secondary] hover:text-[--text-primary] hover:bg-[--accent-dim] transition-colors"
+                className="flex items-center justify-between px-3.5 py-2.5 rounded-[var(--radius-control)] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] transition-colors"
               >
                 <span>{item.label}</span>
-                <span className="text-[--accent]">→</span>
+                <span className="text-[var(--accent)]">→</span>
               </a>
             ))}
           </div>
 
-          <div className="pt-4 border-t border-[--line-hair] flex flex-col gap-3">
+          <div className="pt-4 border-t border-[var(--line-hair)] flex flex-col gap-3">
             <button
               type="button"
               onClick={() => {
                 setIsOpen(false);
                 openCommandPalette('search');
               }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 bg-[--bg-surface-2] border border-[--line-soft] rounded-[--radius-control] text-xs font-sans font-medium text-[--text-primary] cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 py-2.5 bg-[var(--bg-surface-2)] border border-[var(--line-soft)] rounded-[var(--radius-control)] text-xs font-sans font-medium text-[var(--text-primary)] cursor-pointer hover:border-[var(--line-accent)] transition-colors"
             >
-              <Icon name="search" size={14} className="text-[--accent]" />
+              <Icon name="search" size={14} className="text-[var(--accent)]" />
               Command Palette ({platformKey})
             </button>
 
@@ -233,7 +252,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsOpen(false)}
-              className="w-full flex items-center justify-center gap-2 py-2.5 bg-[--accent] text-[--accent-ink] font-medium rounded-[--radius-control] text-xs font-sans cursor-pointer hover:brightness-105 active:scale-95 transition-all"
+              className="w-full flex items-center justify-center gap-2 py-2.5 bg-[var(--accent)] text-[var(--accent-ink)] font-semibold rounded-[var(--radius-control)] text-xs font-sans cursor-pointer hover:brightness-105 active:scale-95 transition-all"
             >
               Download Resume (PDF)
             </a>

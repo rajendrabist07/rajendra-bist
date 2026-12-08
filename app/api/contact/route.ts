@@ -60,7 +60,7 @@ async function sendEmailWithRetry(
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(6000),
       });
 
       const rawText = await res.text().catch(() => '');
@@ -247,11 +247,12 @@ export async function POST(req: NextRequest) {
     // 7. Email Dispatch via Resend
     const resendApiKey = env.RESEND_API_KEY;
     const notificationRecipient =
-      process.env.CONTACT_TO_EMAIL ||
+      env.CONTACT_EMAIL ||
+      env.CONTACT_TO_EMAIL ||
       env.CONTACT_NOTIFICATION_EMAIL ||
-      'bistrajendra07@gmail.com';
+      'rajendrabist396@gmail.com';
     const senderFrom =
-      process.env.CONTACT_FROM ||
+      env.CONTACT_FROM ||
       env.RESEND_FROM_EMAIL ||
       'Portfolio Contact <contact@bistrajendra.com.np>';
 
@@ -304,7 +305,7 @@ ${escapeHtml(message)}
 
         await Promise.race([
           dbPromise(),
-          new Promise((_, reject) => setTimeout(() => reject(new Error('DB_TIMEOUT')), 2000)),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('DB_TIMEOUT')), 4500)),
         ]);
         dbSaved = true;
       } catch (dbErr: unknown) {

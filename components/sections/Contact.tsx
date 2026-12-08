@@ -112,7 +112,7 @@ export default function Contact() {
     setFeedback('');
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 15000);
+    const timeoutId = setTimeout(() => controller.abort(), 22000);
 
     try {
       const response = await fetch('/api/contact', {
