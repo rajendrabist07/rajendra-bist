@@ -90,6 +90,11 @@ export default async function CaseStudyPage({
       url: study.links.live || undefined,
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Web',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
       author: {
         '@type': 'Person',
         name: 'Rajendra Bist',
@@ -399,6 +404,41 @@ export default async function CaseStudyPage({
             </ul>
           </section>
         )}
+
+        {/* Contextual Internal Cross-Links to Engineering Notes */}
+        <section className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[--radius-card] border border-[--border-hairline] bg-[--bg-surface-1] px-6 py-4 font-mono text-xs">
+          <span className="text-[--text-tertiary]">
+            Deep-Dive Engineering Notes &amp; Related Architecture:
+          </span>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href={
+                slug === 'devguard-ai'
+                  ? '/blog/ast-based-pr-review'
+                  : slug === 'nexus-ai-workspace'
+                    ? '/blog/multi-model-llm-fallback-router'
+                    : '/blog/pgvector-vs-external-vector-db'
+              }
+              className="inline-flex items-center gap-1.5 text-[--accent] hover:underline"
+            >
+              <span>
+                {slug === 'devguard-ai'
+                  ? 'AST Evidence in AI Code Review'
+                  : slug === 'nexus-ai-workspace'
+                    ? 'Multi-Model LLM Fallback Router'
+                    : 'pgvector vs External Vector DB'}
+              </span>
+              <ArrowRight size={13} />
+            </Link>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-1.5 text-[--text-secondary] hover:text-[--accent] hover:underline"
+            >
+              <span>All Case Files</span>
+              <ArrowRight size={13} />
+            </Link>
+          </div>
+        </section>
       </Container>
     </main>
   );

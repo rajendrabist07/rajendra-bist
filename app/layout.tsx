@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "../styles/globals.css";
 import { Providers } from "./providers";
 import { PERSONAL, PROJECTS, SKILLS } from "@/lib/portfolio-data";
+import { PORTFOLIO_FAQS } from "@/content/faq";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -34,7 +35,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
     languages: {
-      "en-US": "/",
+      "en-IN": "/",
+      en: "/",
+      "x-default": "/",
     },
   },
   applicationName: SITE_NAME,
@@ -80,14 +83,16 @@ export const metadata: Metadata = {
     : undefined,
   icons: {
     icon: [
+      { url: "/favicon.ico", sizes: "any" },
       { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
     ],
     apple: [
       { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
-    shortcut: "/favicon.svg",
+    shortcut: "/favicon.ico",
   },
   authors: [{ name: PERSONAL.name, url: PERSONAL.github }],
   creator: PERSONAL.name,
@@ -136,7 +141,7 @@ const jsonLdGraph = {
       ],
       url: SITE_URL,
       mainEntityOfPage: webPageId,
-      image: `${SITE_URL}/images/Rajendra-Bist.png`,
+      image: `${SITE_URL}/images/rajendra-bist-portrait.webp`,
       jobTitle: PERSONAL.role,
       description: SITE_DESCRIPTION,
       telephone: "+91-8700918036",
@@ -163,31 +168,27 @@ const jsonLdGraph = {
       email: `mailto:${PERSONAL.email}`,
       sameAs: [PERSONAL.github, PERSONAL.linkedin],
       knowsAbout: [
-        "React",
-        "Next.js",
         "TypeScript",
         "JavaScript",
+        "Next.js",
+        "React",
         "Tailwind CSS v4",
         "Node.js",
-        "Express.js",
         "REST APIs",
         "PostgreSQL",
         "PostgreSQL Row-Level Security (RLS)",
         "Prisma",
         "Better Auth",
         "Supabase",
-        "pgvector",
         "Inngest Durable Workflows",
         "Turborepo Monorepos",
-        "MongoDB Atlas",
         "Upstash Redis",
-        "RAG Pipelines",
-        "LLM Agent Tool Calling",
         "OpenAI API",
-        "Groq API",
         "Gemini API",
-        "System Design",
-        "WebSockets",
+        "Groq API",
+        "AST Static Analysis",
+        "Playwright",
+        "GitHub Actions",
       ],
       alumniOf: [
         {
@@ -235,7 +236,7 @@ const jsonLdGraph = {
       },
       primaryImageOfPage: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/images/Rajendra-Bist.png`,
+        url: `${SITE_URL}/images/rajendra-bist-portrait.webp`,
       },
       breadcrumb: {
         "@id": `${SITE_URL}/#breadcrumb`,
@@ -267,10 +268,27 @@ const jsonLdGraph = {
           url: project.liveUrl,
           applicationCategory: "DeveloperApplication",
           operatingSystem: "Web",
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD",
+          },
           author: {
             "@id": personId,
           },
           keywords: project.stack.join(", "),
+        },
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      mainEntity: PORTFOLIO_FAQS.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
         },
       })),
     },

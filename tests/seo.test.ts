@@ -20,7 +20,7 @@ const PUBLIC_ROUTES: RouteSeoExpectation[] = [
     file: 'index.html',
     expectedH1: 'Rajendra Bist',
     expectedCanonical: SITE_URL,
-    expectedTypes: ['Person', 'WebSite', 'ProfilePage'],
+    expectedTypes: ['Person', 'WebSite', 'ProfilePage', 'FAQPage'],
   },
   {
     route: '/projects',
