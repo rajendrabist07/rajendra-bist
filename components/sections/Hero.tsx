@@ -139,7 +139,7 @@ export default function Hero() {
               style={tiltStyle}
             >
               <CropMarks size={18}>
-                <div className="relative aspect-[4/5] w-full rounded-[--radius-control] overflow-hidden border border-[--border-hairline] bg-[--bg-surface-2] shadow-[0_0_32px_var(--accent-dim)]">
+                <div className="relative aspect-[4/5] w-full rounded-[--radius-control] overflow-hidden border border-[--border-hairline] bg-[--bg-surface-2]">
                   <picture>
                     <source
                       media="(max-width: 640px)"
@@ -166,7 +166,7 @@ export default function Hero() {
                       height={500}
                       loading="eager"
                       fetchPriority="high"
-                      decoding="async"
+                      decoding="sync"
                       className="w-full h-full object-cover object-top"
                     />
                   </picture>

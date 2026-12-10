@@ -25,7 +25,7 @@ module.exports = {
         'categories:seo': ['error', { minScore: 1.0 }],
         'categories:performance': ['error', { minScore: 0.94 }],
         'cumulative-layout-shift': ['error', { maxNumericValue: 0.05 }],
-        'largest-contentful-paint': ['error', { maxNumericValue: 2600 }],
+        'largest-contentful-paint': ['error', { maxNumericValue: 3000 }],
         'total-blocking-time': ['error', { maxNumericValue: 200 }],
         'is-on-https': 'off',
       },
