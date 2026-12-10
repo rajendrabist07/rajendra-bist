@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import path from 'path';
+import { PORTFOLIO_CONFIG } from '../../src/config/portfolio';
 
 test.describe('Phase 4B Projects & Case Files', () => {
   test('verifies CaseFiles, Architecture Diagram, Evidence Strip, and Case Study routes', async ({
@@ -23,13 +24,13 @@ test.describe('Phase 4B Projects & Case Files', () => {
     const nexusArticle = page.locator('#project-nexus-ai-workspace');
     await expect(nexusArticle).toBeVisible();
     await expect(nexusArticle.getByText('Featured')).toBeVisible();
-    await expect(nexusArticle.getByText('Intent-Based Artifacts & Model-Aware Sandbox Governance')).toBeVisible();
+    await expect(nexusArticle.getByText(PORTFOLIO_CONFIG.caseStudies[0].decision.title)).toBeVisible();
     await expect(nexusArticle.getByText('components/ai/copilot-chat.tsx')).toBeVisible();
 
     // 3. DevGuard AI Case File
     const devguardArticle = page.locator('#project-devguard-ai');
     await expect(devguardArticle).toBeVisible();
-    await expect(devguardArticle.getByText('Deterministic 4-Stage Pipeline & Nonce-Isolated Zero-Trust Synthesis')).toBeVisible();
+    await expect(devguardArticle.getByText(PORTFOLIO_CONFIG.caseStudies[1].decision.title)).toBeVisible();
     await expect(devguardArticle.getByText('app/dashboard/page.tsx')).toBeVisible();
 
     // 4. Sovereign Case File
@@ -110,12 +111,12 @@ test.describe('Phase 4B Projects & Case Files', () => {
     await page.goto('/projects/devguard-ai');
     await page.waitForLoadState('networkidle');
     await expect(page.locator('h1')).toHaveText('DevGuard AI');
-    await expect(page.getByText('Deterministic 4-Stage Pipeline & Nonce-Isolated Zero-Trust Synthesis')).toBeVisible();
+    await expect(page.getByText(PORTFOLIO_CONFIG.caseStudies[1].decision.title)).toBeVisible();
 
     // Case Study Route: /projects/nexus-ai-workspace
     await page.goto('/projects/nexus-ai-workspace');
     await page.waitForLoadState('networkidle');
     await expect(page.locator('h1')).toHaveText('Nexus AI Workspace');
-    await expect(page.getByText('Intent-Based Artifacts & Model-Aware Sandbox Governance')).toBeVisible();
+    await expect(page.getByText(PORTFOLIO_CONFIG.caseStudies[0].decision.title)).toBeVisible();
   });
 });

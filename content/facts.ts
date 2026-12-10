@@ -1,3 +1,5 @@
+import { PORTFOLIO_CONFIG } from '../src/config/portfolio.ts';
+
 // ---------------------------------------------------------------------------
 // TypeScript Type Interfaces
 // ---------------------------------------------------------------------------
@@ -108,25 +110,24 @@ export interface SiteConfig {
 // ---------------------------------------------------------------------------
 
 export const PERSONAL: Personal = {
-  name: 'Rajendra Bist',
-  role: 'Full-Stack Developer & Backend Engineer',
-  tagline:
-    'Backend-focused full-stack developer (Node.js, TypeScript, PostgreSQL) who designs and ships complete applications end to end: schema design, REST APIs, authentication, tenant isolation, and deployment.',
-  location: 'New Delhi, India',
+  name: PORTFOLIO_CONFIG.identity.name,
+  role: PORTFOLIO_CONFIG.roleLabel,
+  tagline: PORTFOLIO_CONFIG.bio.heroPitch,
+  location: PORTFOLIO_CONFIG.identity.location,
   phone: '+91 8700918036',
-  email: 'rajendrabist396@gmail.com',
-  github: 'https://github.com/rajendrabist07',
-  linkedin: 'https://www.linkedin.com/in/rajendra-bist-169926370',
-  website: 'https://www.bistrajendra.com.np',
-  resumeUrl: '/resume/Rajendra_Bist_Full_Stack_Developer.pdf',
+  email: PORTFOLIO_CONFIG.identity.email,
+  github: PORTFOLIO_CONFIG.identity.github,
+  linkedin: PORTFOLIO_CONFIG.identity.linkedin,
+  website: PORTFOLIO_CONFIG.identity.domain,
+  resumeUrl: PORTFOLIO_CONFIG.identity.resumeUrl,
   workAuthorization:
     'Nepali national; eligible to work in India without sponsorship under the 1950 Indo-Nepal Treaty.',
   availability: {
     status: 'Open to work · Available immediately',
     noticePeriodDays: 0,
-    formatted: 'Open to work · Available immediately · Delhi NCR / remote',
+    formatted: PORTFOLIO_CONFIG.identity.availability.formatted,
   },
-  noticePeriod: 'Available immediately',
+  noticePeriod: PORTFOLIO_CONFIG.identity.availability.noticePeriod,
   languages: ['English', 'Hindi (Proficient)', 'Nepali (Native)'],
 }
 
@@ -353,176 +354,32 @@ export const SKILLS: SkillCategory[] = [
 // PROJECTS — 3 canonical projects with real package.json stacks & evidence
 // ---------------------------------------------------------------------------
 
-const NEXUS_SHA = '50d234baed04487357dac1b843e36da35ab62f7f';
-const DEVGUARD_SHA = '7bd7b2333d3ef942fc2f3056d2e3eded322df44b';
-const SOVEREIGN_SHA = 'd3d7231c1494a1e7aec12c86004c0c189324a4f6';
+const PROJECT_IMAGE_URLS: Record<string, string> = {
+  'nexus-ai-workspace': '/images/projects/nexus-ai-workspace/desktop.webp',
+  'devguard-ai': '/images/devguard-ai-card.svg',
+  sovereign: '/images/sovereign-card.svg',
+};
 
-export const PROJECTS: Project[] = [
-  {
-    slug: 'nexus-ai-workspace',
-    title: 'Nexus AI Workspace',
-    status: 'Live',
-    timeframe: 'Jul 2026 – Dec 2026',
-    description:
-      'Enterprise Multimodal AI Workspace & Context Governance Engine with non-blocking ingestion, conditional artifacts, RLS, and 1-Click Sandbox Access.',
-    stack: [
-      'Next.js',
-      'TypeScript',
-      'Supabase (PostgreSQL & RLS)',
-      'Better Auth',
-      'Gemini / Multi-LLM Routing',
-      'Tailwind CSS',
-      'Playwright E2E',
-      'GitHub Actions CI/CD',
-    ],
-    imageUrl: '/images/projects/nexus-ai-workspace/desktop.webp',
-    liveUrl: 'https://nexus-ai-workspace-iota.vercel.app/',
-    githubUrl: 'https://github.com/rajendrabist07/nexus-ai-workspace',
-    frontendImplementation:
-      'Built 1-Click Sandbox Evaluator Access, optimistic thread lifecycle UI (create, rename, archive, purge), non-blocking PDF ingestion, and conditional artifact export (PDF, Markdown, Raw, Save to Docs).',
-    evidence: [
-      {
-        label: 'Copilot & @doc/@task Citations',
-        value: 'Workspace-scoped mention lookup and streaming route',
-        source: `https://raw.githubusercontent.com/rajendrabist07/nexus-ai-workspace/${NEXUS_SHA}/app/api/ai/chat/route.ts`,
-        verifiedOn: '2026-12-02',
-        draft: false,
-      },
-      {
-        label: 'Workspace RBAC Guards',
-        value: 'Server-side role checks (OWNER/ADMIN/MEMBER/VIEWER)',
-        source: `https://raw.githubusercontent.com/rajendrabist07/nexus-ai-workspace/${NEXUS_SHA}/services/authz.service.ts`,
-        verifiedOn: '2026-12-02',
-        draft: false,
-      },
-      {
-        label: 'Provider Routing & Fallback',
-        value: 'OpenAI / Gemini routing + deterministic stream fallback',
-        source: `https://raw.githubusercontent.com/rajendrabist07/nexus-ai-workspace/${NEXUS_SHA}/lib/ai/providers.ts`,
-        verifiedOn: '2026-12-02',
-        draft: false,
-      },
-      {
-        label: 'Atomic Credit Metering',
-        value: 'Transactional credit deduction and UsageLog audit',
-        source: `https://raw.githubusercontent.com/rajendrabist07/nexus-ai-workspace/${NEXUS_SHA}/services/billing.service.ts`,
-        verifiedOn: '2026-12-02',
-        draft: false,
-      },
-    ],
+export const PROJECTS: Project[] = PORTFOLIO_CONFIG.caseStudies.map((cs) => ({
+  slug: cs.slug,
+  title: cs.title,
+  status: cs.status as Project['status'],
+  timeframe: cs.timeframe,
+  description: cs.headline,
+  stack: [...cs.stack],
+  imageUrl: PROJECT_IMAGE_URLS[cs.slug] ?? `/images/projects/${cs.slug}/desktop.webp`,
+  liveUrl: cs.links.live,
+  githubUrl: cs.links.code,
+  frontendImplementation: cs.frontendNote.summary,
+  evidence: cs.evidence.map((ev) => ({
+    label: ev.label,
+    value: ev.value,
+    source: ev.source,
+    verifiedOn: ev.verifiedOn,
     draft: false,
-  },
-  {
-    slug: 'devguard-ai',
-    title: 'DevGuard AI',
-    status: 'Live',
-    timeframe: 'Jul 2026 – Aug 2026',
-    description:
-      'Autonomous GitHub Security & Code Review Agent powered by a 4-stage AST/CVE pipeline, zero-trust nonces, multi-LLM failover, and live sandbox.',
-    stack: [
-      'Next.js',
-      'TypeScript',
-      'Supabase',
-      'GitHub Apps API',
-      'AST Static Analysis',
-      'OSV.dev',
-      'Groq',
-      'Gemini AI',
-    ],
-    imageUrl: '/images/devguard-ai-card.svg',
-    liveUrl: 'https://dev-guard-ai.vercel.app/',
-    githubUrl: 'https://github.com/rajendrabist07/dev-guard-ai',
-    frontendImplementation:
-      'Built the interactive "Try DevGuard Live" playground for testing vulnerable samples or custom snippets alongside traceable agent telemetry and PR review evidence.',
-    evidence: [
-      {
-        label: 'Model Failover Router',
-        value: '3-tier router (Groq -> Gemini -> AST rules)',
-        source: `https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/${DEVGUARD_SHA}/lib/agent/router.ts`,
-        verifiedOn: '2026-12-02',
-        draft: false,
-      },
-      {
-        label: 'Runtime Schema Validation',
-        value: 'Zod schemas for webhook payloads and findings',
-        source: `https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/${DEVGUARD_SHA}/lib/validation/schemas.ts`,
-        verifiedOn: '2026-12-02',
-        draft: false,
-      },
-      {
-        label: 'Automated Eval Runner',
-        value: 'Offline evaluation benchmark suite',
-        source: `https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/${DEVGUARD_SHA}/evals/run-eval.ts`,
-        verifiedOn: '2026-12-02',
-        draft: false,
-      },
-      {
-        label: 'Webhook Signature Auth',
-        value: 'HMAC verification suite with replay defense',
-        source: `https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/${DEVGUARD_SHA}/__tests__/github/webhook-verify.test.ts`,
-        verifiedOn: '2026-12-02',
-        draft: false,
-      },
-    ],
-    draft: false,
-  },
-  {
-    slug: 'sovereign',
-    title: 'Sovereign',
-    status: 'In Development',
-    timeframe: 'Oct 2026 – Present',
-    description:
-      'Multi-tenant B2B SaaS platform for AI workflow agents, isolating tenant data with PostgreSQL Row-Level Security (RLS) and executing durable workflows via Inngest.',
-    stack: [
-      'TypeScript',
-      'Turborepo',
-      'PostgreSQL (RLS)',
-      'Inngest',
-      'Zod',
-      'Node.js',
-      'Next.js 16',
-      'React 19',
-      'tRPC',
-      'Prisma',
-    ],
-    imageUrl: '/images/sovereign-card.svg',
-    liveUrl: 'https://sovereign-saas-platform.vercel.app/',
-    githubUrl: 'https://github.com/rajendrabist07/sovereign',
-    frontendImplementation:
-      'Built organizational workspace with tRPC client queries, workflow run list views, approval dialogs, and tenant-scoped dashboard components.',
-    evidence: [
-      {
-        label: 'Database Isolation (RLS)',
-        value: 'PostgreSQL RLS with fail-closed tenant policies',
-        source: `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/packages/db/prisma/migrations/20261002111243_enable_rls/migration.sql`,
-        verifiedOn: '2026-12-02',
-        draft: false,
-      },
-      {
-        label: 'Durable Workflows',
-        value: 'Inngest step orchestrator',
-        source: `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/apps/web/package.json`,
-        verifiedOn: '2026-12-02',
-        draft: false,
-      },
-      {
-        label: 'Monorepo Stack',
-        value: 'Turborepo with Next.js 16 & React 19',
-        source: `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/package.json`,
-        verifiedOn: '2026-12-02',
-        draft: false,
-      },
-      {
-        label: 'Workflow Approvals UI',
-        value: 'Dedicated approval route & components',
-        source: `https://raw.githubusercontent.com/rajendrabist07/sovereign/${SOVEREIGN_SHA}/apps/web/app/(app)/approvals/page.tsx`,
-        verifiedOn: '2026-12-02',
-        draft: false,
-      },
-    ],
-    draft: false,
-  },
-]
+  })),
+  draft: false,
+}));
 
 // ---------------------------------------------------------------------------
 // DRAFT PROJECTS — Kept in facts for non-rendered tracking
@@ -550,11 +407,10 @@ export const DRAFT_PROJECTS: Project[] = [
 // ---------------------------------------------------------------------------
 
 export const SITE_CONFIG: SiteConfig = {
-  SITE_URL: 'https://www.bistrajendra.com.np',
-  SITE_NAME: 'Rajendra Bist Portfolio',
-  SITE_TITLE: 'Full-Stack Developer & Backend Engineer | Rajendra Bist',
-  SITE_DESCRIPTION:
-    'Full-stack developer shipping complete apps: Next.js, Node.js, PostgreSQL — schema design to deployment. Open to SDE-1 roles in Delhi NCR and remote.',
+  SITE_URL: PORTFOLIO_CONFIG.site.url,
+  SITE_NAME: PORTFOLIO_CONFIG.site.name,
+  SITE_TITLE: PORTFOLIO_CONFIG.site.title,
+  SITE_DESCRIPTION: PORTFOLIO_CONFIG.site.description,
 };
 
 // Unified FACTS export aggregating verified facts

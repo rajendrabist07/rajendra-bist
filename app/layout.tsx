@@ -322,7 +322,6 @@ export default function RootLayout({
         />
         <meta name="author" content={PERSONAL.name} />
         <meta name="format-detection" content="telephone=no" />
-        <link rel="manifest" href="/manifest.json" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph).replace(/</g, '\\u003c') }}

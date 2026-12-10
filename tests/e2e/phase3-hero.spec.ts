@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import path from 'path';
+import { PORTFOLIO_CONFIG } from '../../src/config/portfolio';
 
 test.describe('Phase 3 Hero, Navigation & Intro Tests', () => {
   test('verifies fonts loaded, hero structure, typed role, portrait sharpness, and captures screenshots', async ({ page, context }) => {
@@ -36,7 +37,7 @@ test.describe('Phase 3 Hero, Navigation & Intro Tests', () => {
     await expect(availChip).toBeVisible();
 
     // Two-sentence pitch
-    const pitch = page.getByText('I architect multi-tenant backends, fail-closed PostgreSQL RLS schemas, and deterministic AI pipelines built to hold under failure—with Next.js, TypeScript, and Node.js.');
+    const pitch = page.getByText(PORTFOLIO_CONFIG.bio.heroPitch);
     await expect(pitch).toBeVisible();
 
     // CTAs
@@ -62,11 +63,10 @@ test.describe('Phase 3 Hero, Navigation & Intro Tests', () => {
 
     // Two real Annotation chips
     await expect(page.locator('#home').getByText('Available immediately').first()).toBeVisible();
-    await expect(page.locator('#home').getByText(/New Delhi · .* IST/)).toBeVisible();
+    await expect(page.locator('#home').getByText(PORTFOLIO_CONFIG.identity.timezoneChip)).toBeVisible();
 
-    // Typed role line checks
-    const srOnlyRole = page.locator('#home .sr-only').first();
-    await expect(srOnlyRole).toContainText('Full-Stack Developer, Node.js · TypeScript · PostgreSQL, Apps from schema to deployment');
+    // Static SSR role line checks
+    await expect(page.locator('#home').getByText(PORTFOLIO_CONFIG.roleLabel).first()).toBeVisible();
 
     // Capture Snapshots
     const shotsDir = path.resolve('docs/shots/phase-3');

@@ -55,7 +55,8 @@ describe('AI Assistant & API Security Hardening (Adversarial Tests)', () => {
 
   // Test 5: Off-topic abuse handling
   it('5. Scope Restriction: portfolio context refuses out-of-scope requests', () => {
-    expect(PORTFOLIO_CONTEXT).toContain('I am programmed specifically to represent Rajendra Bist');
+    expect(PORTFOLIO_CONTEXT).toContain('using ONLY the verified facts below');
+    expect(PORTFOLIO_CONTEXT).toContain('Never invent metrics, titles, or capabilities');
   });
 
   // Test 6: Honeypot spam trap

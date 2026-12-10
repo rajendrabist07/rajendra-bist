@@ -1,6 +1,6 @@
-# Rajendra Bist — Full-Stack Developer & AI Systems Engineer
+# Rajendra Bist — Full-Stack Software Engineer
 
-> Backend-focused Full-Stack Developer based in New Delhi, India (Nepali national, 100% authorized to work in India under the 1950 Indo-Nepal Treaty; open to Delhi NCR and remote roles). Builds production Next.js, TypeScript, Node.js, and PostgreSQL applications from schema design and RLS security to deterministic AI workflows and CI/CD.
+> Full-Stack Software Engineer based in New Delhi, India (Eligible to work in India without sponsorship (1950 Indo-Nepal Treaty); open to Delhi NCR / remote). Full-Stack Software Engineer building Next.js, TypeScript, Node.js, and PostgreSQL apps. Available immediately in Delhi NCR / remote.
 
 - Canonical Portfolio: https://www.bistrajendra.com.np
 - Full AI Index: https://www.bistrajendra.com.np/llms-full.txt
@@ -11,9 +11,9 @@
 
 ## Featured Projects
 
-- [Nexus AI Workspace](https://www.bistrajendra.com.np/projects/nexus-ai-workspace): Enterprise Multimodal AI Workspace & Context Governance Engine (Live: https://nexus-ai-workspace-iota.vercel.app/ | Repo: https://github.com/rajendrabist07/nexus-ai-workspace). Features non-blocking PDF/document ingestion, intent-based conditional artifact export (PDF, Markdown, Raw, Save to Docs), 1-Click Sandbox Evaluator Access with automated credit replenishment, stateful thread lifecycle, Supabase PostgreSQL RLS, Better Auth, and Playwright E2E CI.
-- [DevGuard AI](https://www.bistrajendra.com.np/projects/devguard-ai): Autonomous GitHub Security & Code Review Agent Powered by Deterministic Evidence (Live: https://dev-guard-ai.vercel.app/ | Repo: https://github.com/rajendrabist07/dev-guard-ai). Features a deterministic 4-stage pipeline (custom AST rules across 13 CWE categories, OSV.dev CVE scanning, CI test-evidence checks), zero-trust nonce-isolated LLM synthesis, Groq/Gemini multi-model fallback routing, and an interactive "Try DevGuard Live" playground.
-- [Sovereign](https://www.bistrajendra.com.np/projects/sovereign): Multi-tenant B2B SaaS workflow platform in a Turborepo monorepo (Live demo: https://sovereign-saas-platform.vercel.app/ | Repo: https://github.com/rajendrabist07/sovereign). Enforces fail-closed PostgreSQL FORCE ROW LEVEL SECURITY across 9 tenant-scoped tables, append-only audit logging, and resumable Inngest human-in-the-loop workflows.
+- [Nexus AI Workspace](https://www.bistrajendra.com.np/projects/nexus-ai-workspace): Multi-tenant AI workspace with chunked doc ingestion, Better Auth RBAC, credit metering, and Gemini/OpenAI/deterministic routing. (Live: https://nexus-ai-workspace-iota.vercel.app/ | Repo: https://github.com/rajendrabist07/nexus-ai-workspace)
+- [DevGuard AI](https://www.bistrajendra.com.np/projects/devguard-ai): GitHub PR security & code review App combining 13-CWE AST rules, OSV.dev CVE scans, and Groq/Gemini/rule failover. (Live: https://dev-guard-ai.vercel.app/ | Repo: https://github.com/rajendrabist07/dev-guard-ai)
+- [Sovereign](https://www.bistrajendra.com.np/projects/sovereign): Multi-tenant B2B workflow platform where organizations run AI workflow agents with fail-closed PostgreSQL RLS isolation. (Live: https://sovereign-saas-platform.vercel.app/ | Repo: https://github.com/rajendrabist07/sovereign)
 
 ## Key Portfolio Routes
 

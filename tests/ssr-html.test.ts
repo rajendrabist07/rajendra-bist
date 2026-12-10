@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import { PORTFOLIO_CONFIG } from '../src/config/portfolio';
 
 describe('Server HTML Content Integrity (No-JS / Crawler Verification)', () => {
   it('verifies that prerendered server HTML contains all critical content sections', () => {
@@ -12,8 +13,9 @@ describe('Server HTML Content Integrity (No-JS / Crawler Verification)', () => {
 
     const html = fs.readFileSync(htmlPath, 'utf8');
 
-    // 1. About section paragraphs
-    expect(html).toContain('backend-focused full-stack systems engineer in New Delhi');
+    // 1. Role label & About section paragraphs
+    expect(html).toContain(PORTFOLIO_CONFIG.roleLabel);
+    expect(html).toContain(PORTFOLIO_CONFIG.bio.aboutParagraphs[0]);
     expect(html).toContain('rajendra.identity.ts');
 
     // 2. All three project names
@@ -21,9 +23,8 @@ describe('Server HTML Content Integrity (No-JS / Crawler Verification)', () => {
     expect(html).toContain('DevGuard AI');
     expect(html).toContain('Nexus AI Workspace');
 
-    // 3. Experience lane labels
+    // 3. Experience lane label
     expect(html).toContain('Building');
-    expect(html).toContain('Learning');
 
     // 4. Credentials titles
     expect(html).toContain('Full-Stack Web Development');
