@@ -60,6 +60,8 @@ const FILES_TO_SCAN = [
   'public/llms.txt',
   'public/llms-full.txt',
   'lib/portfolio-context.ts',
+  'lib/case-studies.ts',
+  'app/docs/openapi.ts',
   'app/docs/features/chat.docs.ts',
   'app/docs/features/contact.docs.ts',
   'README.md',

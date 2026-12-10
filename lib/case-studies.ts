@@ -1,51 +1,21 @@
-export const CASE_STUDIES = [
-  {
-    slug: 'devguard-ai',
-    title: 'DevGuard AI',
-    summary: 'Autonomous GitHub Security & Code Review Agent powered by a deterministic 4-stage AST/CVE pipeline, zero-trust nonce isolation, and an interactive "Try DevGuard Live" sandbox.',
-    problem: 'Traditional AI code reviewers rely purely on probabilistic LLM guesses, causing false positives, hallucinated bugs, and vulnerability to prompt injection inside Pull Requests.',
-    constraints: ['Deterministic AST (13 CWE categories), OSV.dev CVE, and CI test-evidence checks run before LLM synthesis.', 'Code diffs are isolated with cryptographic nonces to prevent PR prompt injection.', 'Multi-model fallback routing across Groq and Gemini ensures zero-downtime reviews.'],
-    architecture: 'GitHub Webhook -> HMAC Verification -> 4-Stage AST/CVE/Test Pipeline -> Nonce-Isolated Zero-Trust Router (Groq/Gemini) -> Checks API',
-    dataModel: 'Repository events are associated with review runs; each run records collected CWE/CVE evidence, nonce boundaries, provider attempts, and the resulting review output.',
-    decisions: ['Run deterministic 4-stage static/CVE/test verification before any LLM synthesis.', 'Isolate diff chunks with cryptographic nonces to block malicious PR prompt injection.', 'Fail over automatically across Groq and Gemini while exposing a public "Try DevGuard Live" sandbox.'],
-    failureModes: ['Invalid webhook signatures are rejected.', 'Provider outages fail over across Groq and Gemini without dropping deterministic findings.', 'Malicious PR prompt-injection payloads are neutralized inside cryptographic nonce boundaries.'],
-    result: 'A live GitHub App and interactive "Try DevGuard Live" security playground backed by reproducible deterministic evidence.',
-    lessons: 'AI code review becomes trustworthy when deterministic AST/CVE evidence and nonce isolation are enforced before model synthesis.',
-    liveUrl: 'https://dev-guard-ai.vercel.app/',
-    githubUrl: 'https://github.com/rajendrabist07/dev-guard-ai',
-  },
-  {
-    slug: 'nexus-ai-workspace',
-    title: 'Nexus AI Workspace',
-    summary: 'Enterprise Multimodal AI Workspace & Context Governance Engine with non-blocking ingestion, conditional artifact generation, stateful thread persistence, Supabase RLS, Better Auth, and 1-Click Sandbox Evaluator Access.',
-    problem: 'Generic AI chat wrappers suffer from tool fatigue, blocking document uploads, unstructured output clutter, and zero multi-tenant resource governance.',
-    constraints: ['Asynchronous, non-blocking PDF/document ingestion with chunked pre-processing and semantic indexing.', 'Model-aware token routing (Gemini 2.5 Flash, Nexus Reasoner, GPT-4o Mini) with Sandbox Evaluator Pass replenishment.', 'Stateful thread lifecycle (create, rename, archive, purge) protected by Supabase RLS and Better Auth.'],
-    architecture: 'Next.js App Router -> Better Auth + Supabase RLS -> Async Multimodal Ingestion -> Intent Artifact Engine & Multi-LLM Router -> Prisma Transactions',
-    dataModel: 'Multi-tenant PostgreSQL schema with Supabase RLS, Better Auth sessions, chunked document indexes, stateful AI threads, conditional artifacts, and atomic credit metering.',
-    decisions: ['Process PDFs and technical specs asynchronously with chunked pre-processing to eliminate UI latency.', 'Classify LLM intent to render export deliverables (PDF, Markdown, Raw, Save to Docs) only when analytically warranted.', 'Provide 1-Click Sandbox Evaluator Access backed by automated Sandbox Evaluator Pass credit replenishment.'],
-    failureModes: ['Unauthorized workspace access fails closed under Supabase RLS and Better Auth checks.', 'Large multi-page PDFs ingest asynchronously without blocking conversational UI.', 'Exceeded credit quotas trigger deterministic metering or Sandbox Evaluator Pass replenishment.'],
-    result: 'A production-ready multi-tenant AI workspace with 1-Click Sandbox Evaluator Access and GitHub Actions Playwright E2E verification.',
-    lessons: 'Replacing tool fatigue requires deterministic context ingestion, intent-gated deliverables, and server-enforced resource governance.',
-    liveUrl: 'https://nexus-ai-workspace-iota.vercel.app/',
-    githubUrl: 'https://github.com/rajendrabist07/nexus-ai-workspace',
-  },
-  {
-    slug: 'sovereign',
-    title: 'Sovereign',
-    summary: 'A multi-tenant B2B SaaS in a Turborepo monorepo where organizations configure AI workflow agents with PostgreSQL Row-Level Security and Inngest.',
-    problem: 'Multi-tenant AI SaaS platforms risk cross-tenant leaks if they rely only on application-level tenant filters.',
-    constraints: ['Tenant isolation is enforced at the database layer with PostgreSQL FORCE ROW LEVEL SECURITY.', 'Agent workflows must be resumable and support human-in-the-loop approvals before high-risk actions.', 'LLM tool outputs must be schema-validated before modifying persistent state.'],
-    architecture: 'Next.js Client -> Turborepo Monorepo -> Inngest Workflow Engine -> PostgreSQL (RLS) -> Zod Schema Guard -> Tool-Calling Agent Loop',
-    dataModel: 'Organizations, tenant memberships, agent configurations, workflow runs, step logs, tool invocations, and audit_log isolated via tenantId and PostgreSQL Row-Level Security policies.',
-    decisions: ['Enforce tenant isolation via PostgreSQL Row-Level Security (RLS) at the database layer rather than relying solely on application queries.', 'Orchestrate agent workflows with Inngest for resumable multi-step executions with human-in-the-loop approvals.', 'Enforce schema validation and bounded tool execution for AI agent workflows with JSON mode, Zod schemas, hard timeouts, and untrusted-input wrapping.'],
-    failureModes: ['Cross-tenant queries are blocked at the database engine level by active RLS session policies.', 'Malformed LLM responses fail fast via Zod schemas and trigger fallback paths.', 'High-risk agent actions pause execution until explicitly approved by an organization operator.'],
-    result: 'A multi-tenant architecture (in development) with database-level tenant isolation, resumable execution, and bounded tool calls.',
-    lessons: 'True multi-tenancy belongs at the database schema layer, not in application WHERE clauses where an engineer slip creates a catastrophic data leak.',
-    liveUrl: 'https://sovereign-saas-platform.vercel.app/',
-    githubUrl: 'https://github.com/rajendrabist07/sovereign',
-  },
-] as const
+import { PORTFOLIO_CONFIG } from '../src/config/portfolio';
+
+export const CASE_STUDIES = PORTFOLIO_CONFIG.caseStudies.map((cs) => ({
+  slug: cs.slug,
+  title: cs.title,
+  summary: cs.headline,
+  problem: cs.problem,
+  constraints: cs.constraints,
+  architecture: cs.architecture.nodes.map((n) => n.label).join(' -> '),
+  dataModel: cs.summary,
+  decisions: [cs.decision.title, cs.decision.description, cs.decision.tradeoff],
+  failureModes: cs.knownLimitations,
+  result: cs.proofPoints.outcome,
+  lessons: cs.decision.tradeoff,
+  liveUrl: cs.links.live,
+  githubUrl: cs.links.code,
+}));
 
 export function getCaseStudy(slug: string) {
-  return CASE_STUDIES.find((study) => study.slug === slug)
+  return CASE_STUDIES.find((study) => study.slug === slug);
 }

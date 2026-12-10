@@ -29,7 +29,7 @@ Production API platform supporting the engineering portfolio of **Rajendra Bist*
 1. **Modular "Code-as-Spec" Architecture:** Pure, type-safe feature modules bound directly to runtime validation schemas without noisy inline controller annotations.
 2. **Defensive Validation Boundaries:** Every mutating route (\`/api/contact\`, \`/api/chat\`) enforces strict runtime input sanitization, control-character rejection, and payload size bounds (maximum 10 KB).
 3. **Resilient Provider Chains:** AI endpoints execute an automated multi-model failover ladder (\`gemini-2.5-flash\` ➡️ fallback models) with strict upstream timeouts and untrusted prompt bounding.
-4. **Zero-Trust Telemetry:** Background audit logging to MongoDB Atlas utilizes non-blocking promises with 2-second timeouts and native TTL indices (30–90 days).
+4. **Non-Blocking Telemetry:** Background audit logging to MongoDB Atlas utilizes non-blocking promises with 2-second timeouts and native TTL indices (30–90 days).
 
 ---
 
@@ -59,7 +59,7 @@ All error responses adhere to the uniform \`ErrorResponse\` contract:
 
 ### 🔐 Security & Access Control
 - **Same-Origin Verification:** Browser fetch requests must originate from trusted domains (\`bistrajendra.com.np\`, \`www.bistrajendra.com.np\`, \`localhost\`). Non-browser scripts (curl, automated monitors) without origin headers are evaluated cleanly.
-- **Distributed Rate Limiting:** Enforced via Upstash Redis REST with cryptographic IP hashing (\`IP_HASH_SECRET\`) and seamless in-memory fallback.
+- **Distributed Rate Limiting:** Enforced via Upstash Redis REST with HMAC-SHA256 IP hashing (\`IP_HASH_SECRET\`) and seamless in-memory fallback.
 - **Content Security Policy (CSP):** All responses are emitted alongside strict CSP Report-Only headers preventing unauthorized framing and object execution.
     `,
     contact: {
