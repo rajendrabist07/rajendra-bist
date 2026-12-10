@@ -88,7 +88,7 @@ export default function Hero() {
 
             {/* Two-sentence plain-language engineering pitch */}
             <p className="text-base sm:text-lg text-[--text-secondary] leading-relaxed max-w-[62ch]">
-              I build complete web apps, from the database schema to the deployed site, with Next.js, Node.js and PostgreSQL.
+              I architect multi-tenant backends, fail-closed PostgreSQL RLS schemas, and deterministic AI pipelines built to hold under failure—with Next.js, TypeScript, and Node.js.
             </p>
 
             {/* CTAs */}

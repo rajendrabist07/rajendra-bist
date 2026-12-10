@@ -36,7 +36,7 @@ test.describe('Phase 3 Hero, Navigation & Intro Tests', () => {
     await expect(availChip).toBeVisible();
 
     // Two-sentence pitch
-    const pitch = page.getByText('I build complete web apps, from the database schema to the deployed site, with Next.js, Node.js and PostgreSQL.');
+    const pitch = page.getByText('I architect multi-tenant backends, fail-closed PostgreSQL RLS schemas, and deterministic AI pipelines built to hold under failure—with Next.js, TypeScript, and Node.js.');
     await expect(pitch).toBeVisible();
 
     // CTAs

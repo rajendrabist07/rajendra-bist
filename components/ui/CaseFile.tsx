@@ -92,6 +92,36 @@ export default function CaseFile({ project }: CaseFileProps) {
         {project.headline}
       </p>
 
+      {/* Problem -> Failure Mode & Resilience -> Verified Outcome */}
+      {project.proofPoints && (
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="rounded-[--radius-card] border border-[--line-hair] bg-[--bg-surface-2] p-4">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[--text-tertiary] block mb-1.5">
+              01 · Problem
+            </span>
+            <p className="text-xs text-[--text-secondary] leading-relaxed font-sans">
+              {project.proofPoints.problem}
+            </p>
+          </div>
+          <div className="rounded-[--radius-card] border border-[--line-hair] bg-[--bg-surface-2] p-4">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[--accent] block mb-1.5">
+              02 · Failure Mode &amp; Resilience
+            </span>
+            <p className="text-xs text-[--text-secondary] leading-relaxed font-sans">
+              {project.proofPoints.resilience}
+            </p>
+          </div>
+          <div className="rounded-[--radius-card] border border-[--line-hair] bg-[--bg-surface-2] p-4">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[--status-live] block mb-1.5">
+              03 · Verified Outcome
+            </span>
+            <p className="text-xs text-[--text-secondary] leading-relaxed font-sans">
+              {project.proofPoints.outcome}
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Grid: What I Built & Key Decision */}
       <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: What I Built (3 bullets) */}

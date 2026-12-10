@@ -18,7 +18,7 @@ test.describe('Phase 4A Sections & Primitives', () => {
     // 1. About section checks
     const aboutSection = page.locator('#about');
     await expect(aboutSection).toBeVisible();
-    await expect(aboutSection.getByText('I\'m a full-stack developer in New Delhi')).toBeVisible();
+    await expect(aboutSection.getByText('I\'m a backend-focused full-stack systems engineer in New Delhi')).toBeVisible();
     await expect(aboutSection.getByText('rajendra.identity.ts')).toBeVisible();
 
     // Verify Copy button in IdentityBlock

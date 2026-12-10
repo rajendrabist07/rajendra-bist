@@ -13,7 +13,7 @@ describe('Server HTML Content Integrity (No-JS / Crawler Verification)', () => {
     const html = fs.readFileSync(htmlPath, 'utf8');
 
     // 1. About section paragraphs
-    expect(html).toContain('full-stack developer in New Delhi');
+    expect(html).toContain('backend-focused full-stack systems engineer in New Delhi');
     expect(html).toContain('rajendra.identity.ts');
 
     // 2. All three project names

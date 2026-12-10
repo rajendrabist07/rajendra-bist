@@ -14,6 +14,14 @@ export const NEXUS_PROJECT: CaseFileProject = {
     'A unified, multi-tenant AI operating workspace that replaces tool fatigue with deterministic multimodal context ingestion, intent-based conditional artifact generation, stateful thread persistence, and enterprise resource governance—including 1-Click Sandbox Evaluator Access.',
   problem:
     'Generic AI chat wrappers suffer from tool fatigue, blocking document uploads, unstructured output clutter, and zero multi-tenant resource governance. Teams need a unified workspace where multimodal ingestion, conditional deliverables, thread lifecycle management, and credit quotas are enforced on the server.',
+  proofPoints: {
+    problem:
+      'Generic AI chat wrappers block the UI on multi-page PDFs, lack tenant isolation, and fail silently when external LLM providers throttle.',
+    resilience:
+      'Non-blocking chunked ingestion, Supabase RLS + Better Auth guards, atomic Prisma credit metering, and deterministic fallback streams.',
+    outcome:
+      'Live multi-tenant workspace with 1-Click Sandbox Evaluator Access, conditional artifact exports, and automated Playwright E2E CI.',
+  },
   constraints: [
     'PDF and document ingestion must run asynchronously with chunked pre-processing so multi-page technical specs and resumes never block the UI.',
     'AI credit telemetry, model-aware token routing (Gemini 2.5 Flash, Nexus Reasoner, GPT-4o Mini), and Sandbox Evaluator Pass replenishment must enforce deterministic quotas.',

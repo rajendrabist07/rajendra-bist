@@ -14,6 +14,14 @@ export const DEVGUARD_PROJECT: CaseFileProject = {
     'An autonomous GitHub App and interactive "Try DevGuard Live" playground that replaces probabilistic LLM guesswork with a deterministic 4-stage verification pipeline—custom AST rules across 13 CWE categories, OSV.dev CVE scanning, CI test-evidence checks, and zero-trust nonce-isolated synthesis.',
   problem:
     'Traditional AI code reviewers rely purely on probabilistic LLM guesses, causing false positives, hallucinated bugs, and vulnerability to prompt injection inside Pull Requests. DevGuard AI runs a strict, deterministic 4-stage verification pipeline before any AI synthesis occurs—ensuring every flagged vulnerability is backed by verifiable, reproducible evidence.',
+  proofPoints: {
+    problem:
+      'LLM-only PR reviewers hallucinate findings, miss real CVEs, and are vulnerable to prompt injection inside untrusted PR descriptions or diffs.',
+    resilience:
+      'Runs 4-stage deterministic AST (13 CWEs), OSV.dev CVE, and CI invariant checks first, isolates diffs with nonces, and fails over Groq → Gemini → AST rules.',
+    outcome:
+      'Live GitHub App + "Try DevGuard Live" playground delivering zero-downtime, reproducible security audits backed by Vitest evals.',
+  },
   constraints: [
     'Every incoming GitHub Pull Request must pass deterministic AST (13 CWE categories), OSV.dev CVE, and CI test-evidence checks before LLM synthesis.',
     'Code diff chunks must be isolated with cryptographic nonces so malicious PR descriptions or comments cannot hijack security checks.',

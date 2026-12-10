@@ -52,8 +52,7 @@ export default async function About() {
           {/* Left Column: 3 Narrative Paragraphs (<= 68ch) */}
           <div className="lg:col-span-6 space-y-6 max-w-[68ch] text-[--text-secondary] text-base sm:text-lg leading-relaxed font-sans">
             <p>
-              I&apos;m a full-stack developer in New Delhi who builds complete web applications:
-              database schema, API, authentication, interface and deployment. My daily stack is{' '}
+              I&apos;m a backend-focused full-stack systems engineer in New Delhi architecting multi-tenant web platforms from database schema and row-level security to resilient API boundaries, authentication, and CI/CD—centered on{' '}
               <strong className="text-[--text-primary] font-semibold">
                 Node.js, TypeScript, PostgreSQL, Next.js and React
               </strong>
@@ -61,19 +60,21 @@ export default async function About() {
             </p>
 
             <p>
-              I learn by building, alongside a Diploma in IT. Since July 2026 I have shipped{' '}
-              <strong className="text-[--text-primary] font-semibold">Nexus AI Workspace</strong>, a
-              multi-tenant workspace for docs, tasks, and AI workflows, and{' '}
-              <strong className="text-[--text-primary] font-semibold">DevGuard AI</strong>, a GitHub
-              App that reviews pull requests.{' '}
-              <strong className="text-[--text-primary] font-semibold">Sovereign</strong>, a
-              multi-tenant SaaS for AI workflow agents, is in active development.
+              I have shipped{' '}
+              <strong className="text-[--text-primary] font-semibold">Nexus AI Workspace</strong> (a
+              multi-tenant AI workspace with non-blocking multimodal ingestion, RBAC, and credit metering) and{' '}
+              <strong className="text-[--text-primary] font-semibold">DevGuard AI</strong> (a deterministic
+              4-stage GitHub security &amp; PR review App), while engineering{' '}
+              <strong className="text-[--text-primary] font-semibold">Sovereign</strong> (a multi-tenant
+              SaaS workflow platform with fail-closed PostgreSQL RLS and Inngest durable execution).
             </p>
 
             <p>
-              I care about the parts that break: input validation, safe database migrations, and what an
-              app does when a service fails. I&apos;m available immediately in Delhi NCR or remote, and I can
-              work in India without sponsorship under the 1950 Indo-Nepal Treaty.
+              I design for the parts that break in production: runtime Zod schema validation, zero-downtime
+              database migrations, cryptographic prompt isolation, and deterministic fallbacks when upstream
+              LLM or mail providers fail. Backed by a Diploma in IT (2026), I&apos;m available immediately in
+              Delhi NCR or remote, with full legal eligibility to work in India without sponsorship under the
+              1950 Indo-Nepal Treaty.
             </p>
           </div>
 

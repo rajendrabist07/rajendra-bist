@@ -14,6 +14,14 @@ export const SOVEREIGN_PROJECT: CaseFileProject = {
     'A multi-tenant B2B SaaS platform in a Turborepo monorepo where organizations configure AI workflow agents with PostgreSQL Row-Level Security tenant isolation and Inngest workflow orchestration.',
   problem:
     'Multi-tenant AI agent platforms require strict tenant isolation and durable execution to avoid cross-tenant data exposure and lost execution state during background runs.',
+  proofPoints: {
+    problem:
+      'Application-level WHERE tenant_id filters risk cross-tenant leaks if one query slips, and long-running AI agents lose state on serverless timeouts.',
+    resilience:
+      'PostgreSQL FORCE ROW LEVEL SECURITY across 9 tables fails closed when app.tenant_id is unset; append-only audit_log + Inngest step.waitForEvent approvals.',
+    outcome:
+      'Verifiable database-layer tenant isolation and resumable human-in-the-loop workflow orchestration in a Turborepo monorepo (In Development).',
+  },
   constraints: [
     'Tenant isolation is enforced at the database layer with PostgreSQL FORCE ROW LEVEL SECURITY on 9 tenant-scoped tables.',
     'Agent workflows must be resumable and support human-in-the-loop approvals before high-risk actions.',

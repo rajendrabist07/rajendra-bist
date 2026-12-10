@@ -50,6 +50,11 @@ export interface CaseFileProject {
   stack: string[];
   summary?: string;
   problem?: string;
+  proofPoints?: {
+    problem: string;
+    resilience: string;
+    outcome: string;
+  };
   constraints?: string[];
   knownLimitations?: string[];
   whatNext?: string[];
