@@ -79,8 +79,49 @@ export default function ArchitectureDiagram({
         </span>
       </div>
 
-      {/* SVG Diagram Canvas */}
-      <div className="relative w-full overflow-x-auto pb-1 select-none">
+      {/* Mobile Vertical Flow (< 768px) — zero clipping or horizontal scroll */}
+      <div className="md:hidden flex flex-col gap-2">
+        {nodes.map((node, idx) => {
+          const isActive = activeNodeId === node.id;
+          const outEdge = edges.find((e) => e.from === node.id);
+          return (
+            <div key={node.id} className="flex flex-col items-stretch">
+              <button
+                type="button"
+                onClick={() => setActiveNodeId(isActive ? null : node.id)}
+                aria-expanded={isActive}
+                className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-[--radius-control] border text-left transition-colors cursor-pointer ${
+                  isActive
+                    ? 'border-[--accent] bg-[--bg-surface-3]'
+                    : 'border-[--border-hairline] bg-[--bg-surface-2]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-sans font-semibold text-sm text-[--text-primary]">
+                    {node.label}
+                  </span>
+                  <span className="font-mono text-xs text-[--accent]">
+                    {node.sublabel}
+                  </span>
+                </div>
+                {isActive && (
+                  <p className="mt-1.5 font-mono text-xs text-[--text-secondary] leading-relaxed">
+                    {node.tooltip}
+                  </p>
+                )}
+              </button>
+              {idx < nodes.length - 1 && (
+                <div className="flex items-center justify-center py-1 font-mono text-xs text-[--text-tertiary]" aria-hidden="true">
+                  ↓ {outEdge?.label || ''}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Desktop SVG Diagram Canvas (>= 768px) */}
+      <div className="hidden md:block relative w-full overflow-x-auto pb-1 select-none">
         <div className={`relative w-full min-w-[680px] ${hasLowerRow ? 'aspect-[102/21]' : 'aspect-[102/14]'}`}>
         <svg
           viewBox={`0 0 ${W} ${H}`}

@@ -593,3 +593,35 @@ html[data-theme="light"] .shiki span {
     animation: none !important;
   }
 }
+
+/* Mobile-First Touch & Readability Floors (< 768px, Amendment E) */
+@media (max-width: 767px) {
+  button,
+  [role="button"],
+  nav a,
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  p,
+  li,
+  button,
+  label,
+  input,
+  textarea,
+  select,
+  a:not(.font-mono) {
+    font-size: max(14px, 0.875rem);
+  }
+
+  .font-mono,
+  code,
+  kbd,
+  [class*="text-\[10px\]"],
+  [class*="text-\[11px\]"] {
+    font-size: max(12px, 0.75rem);
+  }
+}

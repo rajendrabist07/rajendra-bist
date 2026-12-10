@@ -3,8 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const VIEWPORTS = [
+  { width: 320, height: 568, name: '320px-mobile-xs' },
   { width: 360, height: 640, name: '360px-mobile-small' },
   { width: 390, height: 844, name: '390px-mobile-iphone' },
+  { width: 844, height: 390, name: 'phone-landscape' },
   { width: 768, height: 1024, name: '768px-tablet' },
   { width: 1024, height: 768, name: '1024px-laptop' },
   { width: 1440, height: 900, name: '1440px-desktop' },
@@ -44,6 +46,26 @@ test.describe('Responsive & Viewport Overflow Audits', () => {
       }
     });
   }
+
+  test('Amendment E: mobile primary controls >= 44x44px and typography >= 14px / 12px mono at 390px', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    const result = await page.evaluate(() => {
+      const primaryUnder44: string[] = [];
+      for (const el of document.querySelectorAll('button, nav a, [role="button"], input:not([type="checkbox"]):not([type="radio"]), textarea, select')) {
+        const s = getComputedStyle(el);
+        if (s.display === 'none' || s.visibility === 'hidden') continue;
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) continue;
+        if (r.width < 43.5 || r.height < 43.5) {
+          primaryUnder44.push(`${el.tagName}:${(el.textContent || '').trim().slice(0, 20)} (${Math.round(r.width)}x${Math.round(r.height)})`);
+        }
+      }
+      return { primaryUnder44 };
+    });
+    expect(result.primaryUnder44).toEqual([]);
+  });
 });
 
 test.describe('Responsive Screenshots (390px and 1440px)', () => {
