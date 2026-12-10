@@ -141,88 +141,6 @@ html.lenis body {
   background: var(--accent);
 }
 
-/* Background Noise Overlay (SVG Turbulence - Tiled, GPU Cheap) */
-.terminal-noise-overlay {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
-
-/* Ambient Drifting Glow Orbs */
-@keyframes ambient-drift-1 {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(45px, 30px, 0) scale(1.06);
-  }
-  100% {
-    transform: translate3d(-25px, 60px, 0) scale(0.96);
-  }
-}
-
-@keyframes ambient-drift-2 {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-40px, -45px, 0) scale(1.08);
-  }
-  100% {
-    transform: translate3d(30px, -25px, 0) scale(0.94);
-  }
-}
-
-.ambient-orb-1 {
-  position: absolute;
-  top: 4%;
-  left: 6%;
-  width: 650px;
-  height: 650px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--accent-dim) 0%, transparent 70%);
-  filter: blur(80px);
-  will-change: transform;
-  animation: ambient-drift-1 26s cubic-bezier(0.4, 0, 0.6, 1) infinite alternate;
-  pointer-events: none;
-}
-
-.ambient-orb-2 {
-  position: absolute;
-  top: 50%;
-  right: 5%;
-  width: 700px;
-  height: 700px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(52, 216, 176, 0.05) 0%, rgba(56, 189, 248, 0.015) 50%, transparent 70%);
-  filter: blur(90px);
-  will-change: transform;
-  animation: ambient-drift-2 30s cubic-bezier(0.4, 0, 0.6, 1) infinite alternate;
-  pointer-events: none;
-}
-
-@media (max-width: 768px) {
-  .ambient-orb-1 {
-    width: 320px;
-    height: 320px;
-    filter: blur(45px);
-    opacity: 0.55;
-    animation: none;
-  }
-  .ambient-orb-2 {
-    width: 340px;
-    height: 340px;
-    filter: blur(45px);
-    opacity: 0.55;
-    animation: none;
-  }
-}
-
 /* Fixed Radial Gradient Mesh */
 .terminal-gradient-mesh {
   position: fixed;
@@ -673,5 +591,37 @@ html[data-theme="light"] .shiki span {
 @media (prefers-reduced-motion: reduce) {
   .shiki .line {
     animation: none !important;
+  }
+}
+
+/* Mobile-First Touch & Readability Floors (< 768px, Amendment E) */
+@media (max-width: 767px) {
+  button,
+  [role="button"],
+  nav a,
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  p,
+  li,
+  button,
+  label,
+  input,
+  textarea,
+  select,
+  a:not(.font-mono) {
+    font-size: max(14px, 0.875rem);
+  }
+
+  .font-mono,
+  code,
+  kbd,
+  [class*="text-\[10px\]"],
+  [class*="text-\[11px\]"] {
+    font-size: max(12px, 0.75rem);
   }
 }

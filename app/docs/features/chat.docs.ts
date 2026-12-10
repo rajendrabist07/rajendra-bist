@@ -96,7 +96,7 @@ export const chatPaths = {
         '- **Prompt Injection Defenses:** Wraps dynamic user prompts inside strict `<untrusted>` XML delimiter envelopes with explicit model grounding rules.\n' +
         '- **Multi-Model Failover:** Automatically switches to secondary models on 404/502 provider errors.\n' +
         '- **Telemetry Persistence:** Asynchronously logs completed conversational turns to MongoDB Atlas with a 30-day TTL index without blocking stream completion.\n' +
-        '- **Rate Limiting:** Enforces a token-bucket rate limit of 30 queries per hour per cryptographic IP hash.',
+        '- **Rate Limiting:** Enforces a token-bucket rate limit of 30 queries per hour per HMAC-SHA256 IP hash.',
       operationId: 'streamChatResponse',
       security: [],
       parameters: [

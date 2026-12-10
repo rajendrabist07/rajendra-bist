@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { PDFParse } from 'pdf-parse';
+import { PORTFOLIO_CONFIG } from '../src/config/portfolio.ts';
 
 const resumePath = path.resolve(process.cwd(), 'public/resume/Rajendra_Bist_Full_Stack_Developer.pdf');
 
@@ -35,6 +36,31 @@ const failures = [];
 for (const { pattern, label } of FORBIDDEN_PATTERNS) {
   if (lowerText.includes(pattern)) {
     failures.push({ pattern, label });
+  }
+}
+
+const texPath = path.resolve(process.cwd(), 'resume-v4.tex');
+if (fs.existsSync(texPath)) {
+  const tex = fs.readFileSync(texPath, 'utf8');
+  if (!tex.includes(PORTFOLIO_CONFIG.roleLabel)) {
+    failures.push({
+      pattern: PORTFOLIO_CONFIG.roleLabel,
+      label: `resume-v4.tex does not match PORTFOLIO_CONFIG.roleLabel ("${PORTFOLIO_CONFIG.roleLabel}")`,
+    });
+  }
+  const requiredLinks = [
+    PORTFOLIO_CONFIG.identity.email,
+    PORTFOLIO_CONFIG.identity.github,
+    PORTFOLIO_CONFIG.identity.linkedin,
+    'bistrajendra.com.np',
+  ];
+  for (const link of requiredLinks) {
+    if (!tex.includes(link)) {
+      failures.push({
+        pattern: link,
+        label: `resume-v4.tex is missing canonical contact/link "${link}"`,
+      });
+    }
   }
 }
 

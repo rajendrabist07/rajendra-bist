@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import { FACTS } from '@/content/facts';
+import { PORTFOLIO_CONFIG } from '@/src/config/portfolio';
 import {
   Container,
   Chip,
@@ -16,26 +17,7 @@ import TypedRole from '@/components/ui/TypedRole';
 import HeroSvgTrace from '@/components/ui/HeroSvgTrace';
 
 export default function Hero() {
-  const [istTime, setIstTime] = useState<string>('');
   const [tiltStyle, setTiltStyle] = useState<React.CSSProperties>({});
-
-  // Clock: Rendered after mount to avoid hydration mismatch
-  useEffect(() => {
-    const formatter = new Intl.DateTimeFormat('en-IN', {
-      timeZone: 'Asia/Kolkata',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    });
-
-    const updateClock = () => {
-      setIstTime(`New Delhi · ${formatter.format(new Date())} IST`);
-    };
-
-    updateClock();
-    const interval = setInterval(updateClock, 10_000);
-    return () => clearInterval(interval);
-  }, []);
 
   // Hover tilt of at most 4° on pointer devices only; none under reduced motion
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -88,7 +70,7 @@ export default function Hero() {
 
             {/* Two-sentence plain-language engineering pitch */}
             <p className="text-base sm:text-lg text-[--text-secondary] leading-relaxed max-w-[62ch]">
-              I architect multi-tenant backends, fail-closed PostgreSQL RLS schemas, and deterministic AI pipelines built to hold under failure—with Next.js, TypeScript, and Node.js.
+              {PORTFOLIO_CONFIG.bio.heroPitch}
             </p>
 
             {/* CTAs */}
@@ -157,7 +139,7 @@ export default function Hero() {
               style={tiltStyle}
             >
               <CropMarks size={18}>
-                <div className="relative aspect-[4/5] w-full rounded-[--radius-control] overflow-hidden border border-[--border-hairline] bg-[--bg-surface-2] shadow-[0_0_32px_var(--accent-dim)]">
+                <div className="relative aspect-[4/5] w-full rounded-[--radius-control] overflow-hidden border border-[--border-hairline] bg-[--bg-surface-2]">
                   <picture>
                     <source
                       media="(max-width: 640px)"
@@ -178,24 +160,22 @@ export default function Hero() {
                       type="image/avif"
                     />
                     <img
-                      src="/images/rajendra-bist-portrait.webp"
-                      alt="Rajendra Bist - Full-Stack Developer & Backend Engineer"
+                      src={PORTFOLIO_CONFIG.identity.portraitPath}
+                      alt={`${PORTFOLIO_CONFIG.identity.name} — ${PORTFOLIO_CONFIG.roleLabel}`}
                       width={400}
                       height={500}
                       loading="eager"
                       fetchPriority="high"
-                      decoding="async"
+                      decoding="sync"
                       className="w-full h-full object-cover object-top"
                     />
                   </picture>
 
-                  {/* Live clock annotation */}
+                  {/* Static solid location chip */}
                   <div className="absolute bottom-3 right-3 pointer-events-none">
-                    {istTime ? (
-                      <Annotation className="bg-[--bg-surface-1]/95 backdrop-blur-sm shadow-sm">{istTime}</Annotation>
-                    ) : (
-                      <Annotation className="bg-[--bg-surface-1]/95 backdrop-blur-sm shadow-sm">New Delhi · IST</Annotation>
-                    )}
+                    <Annotation className="!bg-[var(--bg-surface-1)] !text-[var(--text-primary)] !border-[var(--line-soft)] shadow-sm">
+                      {PORTFOLIO_CONFIG.identity.timezoneChip}
+                    </Annotation>
                   </div>
                 </div>
               </CropMarks>

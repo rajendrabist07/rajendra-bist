@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, redesign/v4]
+    branches: [main, redesign/v4, brand-design-sync]
   pull_request:
     branches: [main]
 
@@ -58,6 +58,10 @@ jobs:
         run: npm run check:citations
       - name: Check links
         run: npm run check:links
+      - name: Check single source of truth sync
+        run: npm run check:sync
+      - name: Check resume alignment
+        run: npm run check:resume
       - name: Run unit & integration tests
         run: npm test -- --reporter=json --outputFile=vitest-report.json
       - name: Generate Validate Step Summary

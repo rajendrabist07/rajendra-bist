@@ -1,5 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { BLOG_POSTS } from '@/lib/blog';
+import { PORTFOLIO_CONFIG } from '@/src/config/portfolio';
+import { getOgFonts } from '@/lib/og-fonts';
 
 export const size = {
   width: 1200,
@@ -20,7 +22,7 @@ export default async function Image({
   const { slug } = await params;
   const post = BLOG_POSTS.find((p) => p.slug === slug) || {
     title: 'Engineering Note',
-    description: 'Technical deep-dive on backend systems and architecture by Rajendra Bist.',
+    description: `Technical note on backend systems by ${PORTFOLIO_CONFIG.identity.name}.`,
     date: '2026',
     readingTime: '4 min read',
   };
@@ -34,72 +36,79 @@ export default async function Image({
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#0B1220',
-          backgroundImage:
-            'radial-gradient(circle at 18% 12%, rgba(56, 208, 240, 0.15), transparent 45%), radial-gradient(circle at 86% 92%, rgba(56, 208, 240, 0.12), transparent 45%)',
-          padding: '64px',
-          fontFamily: 'system-ui, -apple-system, sans-serif',
+          backgroundColor: '#0A0D12',
+          padding: '64px 72px',
+          fontFamily: '"Space Grotesk", sans-serif',
+          border: '1px solid #1E293B',
         }}
       >
-        {/* Top Header */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
-              background: '#101A2E',
-              border: '1.5px solid rgba(56, 208, 240, 0.4)',
+              gap: '10px',
+              backgroundColor: '#111622',
+              border: '1px solid #1E293B',
               borderRadius: '8px',
-              padding: '6px 16px',
+              padding: '8px 16px',
             }}
           >
-            <span style={{ fontSize: '14px', fontWeight: 800, color: '#38D0F0', letterSpacing: '1px' }}>
-              ENGINEERING NOTE // ARCHITECTURE
+            <div style={{ width: '8px', height: '8px', borderRadius: '2px', backgroundColor: '#38BDF8' }} />
+            <span style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '18px', color: '#E2E8F0' }}>
+              ENGINEERING NOTE // {post.readingTime.toUpperCase()}
             </span>
           </div>
-          <span style={{ fontSize: '16px', fontWeight: 600, color: '#A9B6D3', letterSpacing: '1px' }}>
-            RB // bistrajendra.com.np
+          <span style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '18px', color: '#94A3B8' }}>
+            {PORTFOLIO_CONFIG.identity.monogram} // bistrajendra.com.np
           </span>
         </div>
 
-        {/* Center: Title & Description */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div
             style={{
-              fontSize: '56px',
-              fontWeight: 900,
-              color: '#E8EEFB',
-              letterSpacing: '-1.2px',
-              lineHeight: 1.15,
+              fontSize: '60px',
+              fontWeight: 700,
+              color: '#F8FAFC',
+              letterSpacing: '-1.5px',
+              lineHeight: 1.12,
             }}
           >
             {post.title}
           </div>
           <div
             style={{
-              fontSize: '24px',
-              color: '#A9B6D3',
-              lineHeight: 1.45,
-              maxWidth: '960px',
+              fontSize: '26px',
+              color: '#CBD5E1',
+              lineHeight: 1.38,
+              maxWidth: '980px',
             }}
           >
             {post.description}
           </div>
         </div>
 
-        {/* Bottom: Date & Author */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <span style={{ fontSize: '16px', color: '#8A98B8', letterSpacing: '0.5px' }}>
-            {post.date} • {post.readingTime}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            borderTop: '1px solid #1E293B',
+            paddingTop: '24px',
+          }}
+        >
+          <span style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '18px', color: '#38BDF8' }}>
+            {PORTFOLIO_CONFIG.identity.name} · {PORTFOLIO_CONFIG.roleLabel}
           </span>
-          <span style={{ fontSize: '18px', fontWeight: 700, color: '#38D0F0' }}>
-            Rajendra Bist
+          <span style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '18px', color: '#94A3B8' }}>
+            {post.date}
           </span>
         </div>
       </div>
     ),
     {
       ...size,
+      fonts: getOgFonts(),
     }
   );
 }

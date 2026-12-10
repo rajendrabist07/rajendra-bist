@@ -1,4 +1,5 @@
 import { codeToHtml } from 'shiki';
+import { PORTFOLIO_CONFIG } from '../src/config/portfolio.ts';
 
 export interface Engineer {
   role: string;
@@ -11,23 +12,23 @@ export interface Engineer {
 }
 
 export const IDENTITY_SPEC = {
-  role: 'Full-Stack Developer',
-  location: 'New Delhi, India',
-  timezone: 'Asia/Kolkata (IST)',
+  role: PORTFOLIO_CONFIG.identity.roleLabel,
+  location: PORTFOLIO_CONFIG.identity.location,
+  timezone: PORTFOLIO_CONFIG.identity.timezone,
   open: true,
-  availability: 'Available immediately',
-  focus: ['Node.js', 'TypeScript', 'PostgreSQL', 'Next.js'],
+  availability: PORTFOLIO_CONFIG.identity.availability.noticePeriod,
+  focus: PORTFOLIO_CONFIG.bio.identityFocus,
   workAuth: 'India (1950 Indo-Nepal Treaty)',
 } satisfies Engineer;
 
 export const IDENTITY_CODE = `const rajendra = {
-  role: "Full-Stack Developer",
-  location: "New Delhi, India",
-  timezone: "Asia/Kolkata (IST)",
-  open: true,
-  availability: "Available immediately",
-  focus: ["Node.js", "TypeScript", "PostgreSQL", "Next.js"],
-  workAuth: "India (1950 Indo-Nepal Treaty)",
+  role: "${IDENTITY_SPEC.role}",
+  location: "${IDENTITY_SPEC.location}",
+  timezone: "${IDENTITY_SPEC.timezone}",
+  open: ${IDENTITY_SPEC.open},
+  availability: "${IDENTITY_SPEC.availability}",
+  focus: ${JSON.stringify(IDENTITY_SPEC.focus)},
+  workAuth: "${IDENTITY_SPEC.workAuth}",
 } satisfies Engineer;`;
 
 /**

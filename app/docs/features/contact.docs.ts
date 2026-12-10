@@ -35,7 +35,7 @@ export const contactSchemas: Record<string, OpenAPISchema> = {
         pattern: '^[^\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F]+$',
         description: 'Inquiry details, architectural questions, or job proposal description (minimum 20 characters)',
         example:
-          'Hi Rajendra, we reviewed your Sovereign multi-tenant SaaS architecture and would love to discuss a Senior Backend / Systems Engineer opportunity with our team.',
+          'Hi Rajendra, we reviewed your Sovereign multi-tenant SaaS architecture and would love to discuss a Full-Stack Software Engineer opportunity with our team.',
       },
       _hp: {
         type: 'string',
@@ -89,7 +89,7 @@ export const contactPaths = {
         'Validates client input, mitigates spam using dual-layer honeypot fields (`_hp`, `company_url`), dispatches a transactional HTML notification email via the Resend API with exponential retry backoff, and writes telemetry logs to MongoDB Atlas with a 90-day TTL retention index.\n\n' +
         '**Security Policies:**\n' +
         '- **Same-Origin Enforcement:** Requires origin/referer matching authorized hostnames or non-browser script signatures.\n' +
-        '- **Rate Limiting:** Capped at 5 submissions per hour per cryptographic IP hash using Upstash Redis token bucket with in-memory fallback.\n' +
+        '- **Rate Limiting:** Capped at 5 submissions per hour per HMAC-SHA256 IP hash using Upstash Redis token bucket with in-memory fallback.\n' +
         '- **Payload Size:** Enforces strict 10 KB (10,240 bytes) request body limit.\n' +
         '- **Spam Mitigation:** Silent failure mode for honeypot triggers to prevent bot fingerprinting.',
       operationId: 'submitContactForm',
@@ -100,7 +100,7 @@ export const contactPaths = {
           name: 'Sarah Chen',
           email: 'sarah.chen@innovate-ai.io',
           message:
-            'Hi Rajendra, we reviewed your Sovereign multi-tenant SaaS architecture and would love to discuss a Senior Backend / Systems Engineer opportunity with our team.',
+            'Hi Rajendra, we reviewed your Sovereign multi-tenant SaaS architecture and would love to discuss a Full-Stack Software Engineer opportunity with our team.',
           _hp: '',
           company_url: '',
           isTest: false,

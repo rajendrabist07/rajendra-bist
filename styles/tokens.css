@@ -7,65 +7,65 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Surfaces */
-  --bg-page: #0B1220;
-  --bg-surface-1: #101A2E;
-  --bg-surface-2: #16233B;
-  --bg-surface-3: #1D2D49;
+  /* Surfaces (Crisp Architectural Slate-Graphite) */
+  --bg-page: #0A0D12;
+  --bg-surface-1: #111622;
+  --bg-surface-2: #161D2B;
+  --bg-surface-3: #1E2738;
 
   /* Borders & Hairlines */
-  --border-hairline: rgba(148, 178, 255, 0.14);
-  --border-strong: rgba(148, 178, 255, 0.28);
-  --border-ui: #5B79AD;
+  --border-hairline: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --border-ui: #64748B;
 
-  /* Soft Blueprint Lines & Elevation (Message 9B) */
-  --line-hair: rgba(232, 238, 251, 0.08);
-  --line-soft: rgba(232, 238, 251, 0.16);
-  --line-accent: rgba(56, 208, 240, 0.45);
+  /* Soft Blueprint Lines & Elevation */
+  --line-hair: rgba(244, 247, 250, 0.08);
+  --line-soft: rgba(244, 247, 250, 0.16);
+  --line-accent: rgba(56, 189, 248, 0.45);
   --inner-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
 
   /* Typography Colors */
-  --text-primary: #E8EEFB;
-  --text-secondary: #A9B6D3;
-  --text-tertiary: #8A98B8;
+  --text-primary: #F4F7FA;
+  --text-secondary: #B4C0D4;
+  --text-tertiary: #93A3BD;
 
   /* Accent & Interactive */
-  --accent: #38D0F0;
-  --accent-ink: #051A24;
-  --accent-dim: rgba(56, 208, 240, 0.12);
-  --focus-ring: #38D0F0;
+  --accent: #38BDF8;
+  --accent-ink: #041523;
+  --accent-dim: rgba(56, 189, 248, 0.12);
+  --focus-ring: #38BDF8;
 
   /* Live & Status */
-  --status-live: #3DDC97;
-  --status-live-dim: rgba(61, 220, 151, 0.12);
+  --status-live: #34D399;
+  --status-live-dim: rgba(52, 211, 153, 0.12);
 
   /* Blueprint Grid */
-  --grid-line: rgba(148, 178, 255, 0.05);
-  --grid-major: rgba(148, 178, 255, 0.10);
+  --grid-line: rgba(148, 163, 184, 0.05);
+  --grid-major: rgba(148, 163, 184, 0.10);
 }
 
 [data-theme="light"] {
   color-scheme: light;
 
   /* Surfaces */
-  --bg-page: #F4F7FB;
+  --bg-page: #F8FAFC;
   --bg-surface-1: #FFFFFF;
-  --bg-surface-2: #EAF0F8;
-  --bg-surface-3: #DCE5F2;
+  --bg-surface-2: #F1F5F9;
+  --bg-surface-3: #E2E8F0;
 
   /* Borders & Hairlines */
-  --border-hairline: rgba(15, 34, 64, 0.12);
-  --border-strong: rgba(15, 34, 64, 0.25);
+  --border-hairline: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.24);
   --border-ui: #64748B;
 
-  /* Soft Blueprint Lines & Elevation (Message 9B) */
-  --line-hair: rgba(11, 18, 32, 0.08);
-  --line-soft: rgba(11, 18, 32, 0.16);
+  /* Soft Blueprint Lines & Elevation */
+  --line-hair: rgba(15, 23, 42, 0.08);
+  --line-soft: rgba(15, 23, 42, 0.16);
   --line-accent: rgba(3, 105, 161, 0.45);
   --inner-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
 
   /* Typography Colors */
-  --text-primary: #0B1220;
+  --text-primary: #0F172A;
   --text-secondary: #334155;
   --text-tertiary: #475569;
 
@@ -80,8 +80,8 @@
   --status-live-dim: rgba(6, 95, 70, 0.10);
 
   /* Blueprint Grid */
-  --grid-line: rgba(15, 34, 64, 0.04);
-  --grid-major: rgba(15, 34, 64, 0.08);
+  --grid-line: rgba(15, 23, 42, 0.04);
+  --grid-major: rgba(15, 23, 42, 0.08);
 }
 
 :root {

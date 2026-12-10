@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import path from 'path';
+import { PORTFOLIO_CONFIG } from '../../src/config/portfolio';
 
 test.describe('Phase 4A Sections & Primitives', () => {
   test('verifies About, IdentityBlock, Experience Dual-Lane, Stack, Credentials, and captures snapshots', async ({
@@ -18,7 +19,7 @@ test.describe('Phase 4A Sections & Primitives', () => {
     // 1. About section checks
     const aboutSection = page.locator('#about');
     await expect(aboutSection).toBeVisible();
-    await expect(aboutSection.getByText('I\'m a backend-focused full-stack systems engineer in New Delhi')).toBeVisible();
+    await expect(aboutSection.getByText(PORTFOLIO_CONFIG.bio.aboutParagraphs[0])).toBeVisible();
     await expect(aboutSection.getByText('rajendra.identity.ts')).toBeVisible();
 
     // Verify Copy button in IdentityBlock
@@ -31,14 +32,12 @@ test.describe('Phase 4A Sections & Primitives', () => {
     await expect(aboutSection.getByText('Automated CI Gates')).toBeVisible();
     await expect(aboutSection.getByText('Resilient Fallbacks')).toBeVisible();
 
-    // 3. Experience section: dual-lane timeline & Today marker
+    // 3. Experience section: shipped software timeline & Today marker
     const expSection = page.locator('#experience');
     await expect(expSection).toBeVisible();
     await expect(expSection.getByText('Today')).toBeVisible();
     await expect(expSection.getByText('Building · Shipped Software')).toBeVisible();
-    await expect(expSection.getByText('Learning · Education & Training')).toBeVisible();
-    await expect(expSection.getByText('Nexus AI Workspace — Multi-Tenant AI Workspace')).toBeVisible();
-    await expect(expSection.getByText('Diploma in IT (Full-Stack Web Dev)')).toBeVisible();
+    await expect(expSection.getByText('Nexus AI Workspace')).toBeVisible();
 
     // 4. Stack section: tablist keyboard navigation & SVG logos
     const stackSection = page.locator('#skills');

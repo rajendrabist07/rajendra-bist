@@ -172,7 +172,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => openCommandPalette('search')}
-            className="flex items-center gap-2 px-2.5 py-1.5 font-sans text-xs text-[--text-secondary] bg-[--bg-surface-2] border border-[--line-soft] hover:border-[--accent] hover:text-[--text-primary] rounded-[--radius-control] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring]"
+            className="flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 px-2.5 py-1.5 font-sans text-sm md:text-xs text-[--text-secondary] bg-[--bg-surface-2] border border-[--line-soft] hover:border-[--accent] hover:text-[--text-primary] rounded-[--radius-control] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring]"
           >
             <Icon name="search" size={13} className="text-[--accent]" />
             <span className="hidden md:inline text-[11px] font-medium">Search</span>
@@ -199,7 +199,7 @@ export default function Navbar() {
             aria-label="Toggle navigation menu"
             aria-expanded={isOpen}
             aria-controls="mobile-nav-menu"
-            className="lg:hidden flex h-[36px] w-[36px] items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--line-soft)] bg-[var(--bg-surface-2)] rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer transition-colors"
+            className="lg:hidden flex min-h-[44px] min-w-[44px] items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--line-soft)] bg-[var(--bg-surface-2)] rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer transition-colors"
           >
             <span aria-hidden="true" className="text-base leading-none">{isOpen ? '✕' : '☰'}</span>
           </button>
