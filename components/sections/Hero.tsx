@@ -92,6 +92,16 @@ export default function Hero() {
               </a>
             </div>
 
+            {/* Verified Ledger Proof Stats */}
+            <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 font-mono text-xs text-[--text-tertiary]" aria-label="Verified engineering proof summary">
+              {PORTFOLIO_CONFIG.bio.proofStats.map((stat) => (
+                <li key={stat} className="inline-flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[--accent]" aria-hidden="true" />
+                  <span>{stat}</span>
+                </li>
+              ))}
+            </ul>
+
             {/* Verified Social & Contact Links */}
             <div className="flex items-center gap-5 pt-4 text-[--text-secondary]">
               <Tooltip content="GitHub Profile: @rajendrabist07">

@@ -181,6 +181,36 @@ export default function CaseFile({ project }: CaseFileProps) {
               {project.knownLimitations[0]}
             </div>
           )}
+
+          {/* Collapsed-by-default System Design Disclosure (keyboard accessible) */}
+          <details className="pt-3 border-t border-[--line-hair] group">
+            <summary className="cursor-pointer select-none list-none flex items-center justify-between font-mono text-xs font-semibold text-[--accent] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring] rounded-[--radius-control] py-1">
+              <span>System design</span>
+              <span aria-hidden="true" className="text-[--text-tertiary] group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <div className="mt-3 space-y-2.5 text-xs text-[--text-secondary] font-sans leading-relaxed">
+              <div>
+                <span className="font-semibold text-[--text-primary]">Why this approach: </span>
+                {project.decision.description}
+              </div>
+              <div>
+                <span className="font-semibold text-[--text-primary]">Trade-offs: </span>
+                {project.decision.tradeoff}
+              </div>
+              {project.proofPoints && (
+                <div>
+                  <span className="font-semibold text-[--text-primary]">How failures are handled: </span>
+                  {project.proofPoints.resilience}
+                </div>
+              )}
+              {project.knownLimitations && project.knownLimitations.length > 0 && (
+                <div>
+                  <span className="font-semibold text-[--text-primary]">What is not covered yet: </span>
+                  {project.knownLimitations.join(' ')}
+                </div>
+              )}
+            </div>
+          </details>
         </div>
       </div>
 

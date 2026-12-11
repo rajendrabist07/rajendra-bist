@@ -17,6 +17,14 @@ export const BANNED_TERMS = [
   'nexus reasoner',
   'senior engineer',
   'senior backend',
+  'result-driven',
+  'passionate',
+  'hard-working',
+  'team player',
+  'fault-tolerant infrastructure',
+  'beginner',
+  'learner',
+  'aspiring',
 ] as const;
 
 const NEXUS_SHA = '50d234baed04487357dac1b843e36da35ab62f7f';
@@ -74,6 +82,11 @@ export const PORTFOLIO_CONFIG = {
       'I focus on failure-mode resilience: runtime Zod schema validation, reversible migrations, delimiter-isolated model prompts, and deterministic fallbacks when external APIs fail. With a Diploma in IT (2026), I am available immediately in Delhi NCR or remote, and legally eligible to work in India without sponsorship under the 1950 Indo-Nepal Treaty.',
     ] as [string, string, string],
     identityFocus: ['Node.js', 'TypeScript', 'PostgreSQL', 'Next.js'],
+    proofStats: [
+      '3 deployed projects',
+      '10 RLS-protected tables',
+      '13 CWE AST rules',
+    ],
   },
   engineeringSteps: [
     {

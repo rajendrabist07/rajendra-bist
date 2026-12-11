@@ -4,7 +4,7 @@ Choosing a vector store is an application-boundary decision, not only a retrieva
 
 ## Start with the transaction boundary
 
-When learner records, source documents, embeddings, and verification state share a PostgreSQL data model, pgvector keeps those writes close to the same consistency boundary. That can simplify authorization, migrations, backups, and operational ownership.
+When student records, source documents, embeddings, and verification state share a PostgreSQL data model, pgvector keeps those writes close to the same consistency boundary. That can simplify authorization, migrations, backups, and operational ownership.
 
 An external vector service can still be appropriate when retrieval scale, tenancy, or specialized indexing needs justify another system. The trade-off is an additional network boundary and another lifecycle to operate.
 

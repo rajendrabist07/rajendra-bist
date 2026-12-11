@@ -74,3 +74,13 @@ Every claim on the portfolio and resume must trace to a real file path and commi
 | Offline eval runner | `evals/run-eval.ts` | `7bd7b2333d3ef942fc2f3056d2e3eded322df44b` | **Verified** | Runs offline benchmark evaluations (`--gate`, `--update-baseline`). |
 | HMAC webhook signature verification tests | `__tests__/github/webhook-verify.test.ts` | `7bd7b2333d3ef942fc2f3056d2e3eded322df44b` | **Verified** | Unit tests covering HMAC signature verification and replay checks. |
 | Dashboard UI | `app/dashboard/page.tsx` | `7bd7b2333d3ef942fc2f3056d2e3eded322df44b` | **Verified** | Next.js App Router dashboard page. |
+
+## Verified Repo Metrics & Counts (2026-12-11)
+
+| Claim / Metric | Source Repo & File / Command | Commit SHA | Status |
+|---|---|---|---|
+| Nexus AI Workspace: 56 test cases across 6 files | `nexus-ai-workspace` (`tests/*.test.ts`, `tests/e2e/app.spec.ts`) | `5bd3dbb2836d7a22620b4ee113d0f085f73ace64` | Verified |
+| DevGuard AI: 342 test cases across 68 files; 13 CWE AST categories | `dev-guard-ai` (`__tests__/`, `e2e/`, `lib/agent/tools/ast-analyzer.ts`) | `1503c85ae607aab5501ca1269e9675ad23680918` | Verified |
+| Sovereign: 9 tenant-scoped RLS tables + `users` RLS table (`10` total); `12` CI verification scripts | `sovereign` (`packages/db/prisma/migrations/*_rls*/migration.sql`, `.github/workflows/ci.yml`) | `217f75a7a50437d1b82557c6935140e6d7926628` | Verified |
+| Portfolio: 149 Vitest tests (13 files), 60 Playwright E2E tests, MongoDB models | `rajendra-bist` (`tests/`, `models/ContactMessage.ts`, `models/ChatMessage.ts`) | `hiring-positioning` | Verified |
+| Dockerfiles across all 4 repositories: `0` | `find ... -iname "*docker*"` | — | Verified (Docker removed from Skills) |

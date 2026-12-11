@@ -318,7 +318,7 @@ export const SKILLS: SkillCategory[] = [
     category: 'Database',
     items: [
       'PostgreSQL (RLS, pgvector)',
-      'MongoDB (basic)',
+      'MongoDB',
       'Redis (Upstash)',
       'Supabase',
       'Mongoose',
@@ -333,7 +333,6 @@ export const SKILLS: SkillCategory[] = [
       'Turborepo',
       'Vercel',
       'Render',
-      'Docker (basic)',
       'Linux CLI',
     ],
   },
