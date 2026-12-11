@@ -79,8 +79,8 @@ I focus on failure-mode resilience: runtime Zod schema validation, reversible mi
 
 - **Frontend**: React, Next.js 15 (App Router, ISR), TypeScript, JavaScript (ES6+), Tailwind CSS, Framer Motion, HTML5, CSS3
 - **Backend**: Node.js, Next.js App Router, REST APIs, tRPC, Better Auth, RBAC, Zod Validation, Prisma ORM, Inngest
-- **Database**: PostgreSQL (RLS, pgvector), MongoDB (basic), Redis (Upstash), Supabase, Mongoose
-- **Tools & DevOps**: Git, GitHub Actions (CI/CD), Vitest, Turborepo, Vercel, Render, Docker (basic), Linux CLI
+- **Database**: PostgreSQL (RLS, pgvector), MongoDB, Redis (Upstash), Supabase, Mongoose
+- **Tools & DevOps**: Git, GitHub Actions (CI/CD), Vitest, Turborepo, Vercel, Render, Linux CLI
 - **AI & APIs**: Gemini API, Groq API, Tool-Calling Agents, Structured JSON Output, Multi-Provider Fallback, RAG Pipelines
 
 ## Education
