@@ -16,63 +16,54 @@
 
 \begin{center}
   {\LARGE \textbf{Rajendra Bist}}\\[2pt]
-  \textbf{Full-Stack Software Engineer} \textbar\ Node.js, TypeScript, Next.js, PostgreSQL\\[2pt]
-  New Delhi, India \textbar\ +91 8700918036 \textbar\ \href{mailto:rajendrabist396@gmail.com}{rajendrabist396@gmail.com}\\
+  \textbf{Full-Stack Software Engineer} \textbar\ TypeScript, Node.js, Next.js, PostgreSQL\\[2pt]
+  New Delhi, India \textbar\ +91 8076118036 \textbar\ \href{mailto:rajendrabist396@gmail.com}{rajendrabist396@gmail.com}\\
   \href{https://www.linkedin.com/in/rajendra-bist-169926370}{linkedin.com/in/rajendra-bist-169926370} \textbar\
   \href{https://github.com/rajendrabist07}{github.com/rajendrabist07} \textbar\
-  \href{https://www.bistrajendra.com.np}{bistrajendra.com.np}
+  \href{https://www.bistrajendra.com.np}{bistrajendra.com.np}\\
+  Available immediately in Delhi NCR or remote \textbar\ Nepali citizen; eligible to work in India without sponsorship (1950 Indo-Nepal Treaty)
 \end{center}
 
 \section{Summary}
-Full-Stack Software Engineer (Diploma in IT, 2026) building end-to-end web applications with TypeScript, Node.js, Next.js, React, and PostgreSQL. Focused on database schema design, authentication, multi-tenant access control, runtime input validation, and CI/CD pipelines. Seeking an SDE-1 / Full-Stack Software Engineer role; available immediately in Delhi NCR or remote.
-
-\section{Technical Skills}
-\textbf{Languages:} TypeScript, JavaScript (ES6+), SQL, HTML5, CSS3\\
-\textbf{Backend:} Node.js, Next.js App Router, REST APIs, tRPC, Prisma ORM, Zod, Better Auth, Clerk, Inngest, RBAC, Express.js (basics)\\
-\textbf{Frontend:} React, Next.js (App Router), Tailwind CSS\\
-\textbf{Databases:} PostgreSQL (Row-Level Security), Supabase, Redis (Upstash), MongoDB (basic)\\
-\textbf{AI Integration:} Gemini, Groq and OpenAI APIs, tool-calling loops, schema-validated structured output, streaming responses, multi-provider fallback\\
-\textbf{Tools:} Git, GitHub Actions (CI), Vitest, Turborepo, Vercel, Docker (basic)
+Full-Stack Software Engineer building TypeScript web applications with Next.js, Node.js, and PostgreSQL, from schema design and authentication to CI and deployment. Built and deployed three projects with public source: a multi-tenant AI workspace, a GitHub pull-request security reviewer, and a multi-tenant workflow platform enforcing tenant isolation in PostgreSQL.
 
 \section{Projects}
 
-\textbf{Nexus AI Workspace — Multi-Tenant AI Workspace} \hfill \textbf{Jul 2026 -- Dec 2026 \textbar\ Live}\\
-\textit{Live: \href{https://nexus-ai-workspace-iota.vercel.app/}{nexus-ai-workspace-iota.vercel.app} \textbar\ Source: \href{https://github.com/rajendrabist07/nexus-ai-workspace}{github.com/rajendrabist07/nexus-ai-workspace}}
+\textbf{Nexus AI Workspace — Multi-Tenant AI Workspace} \hfill \textbf{Jul 2026 -- Dec 2026}\\
+\textit{Live: \href{https://nexus-ai-workspace-iota.vercel.app/}{nexus-ai-workspace-iota.vercel.app} \textbar\ Source: \href{https://github.com/rajendrabist07/nexus-ai-workspace}{github.com/rajendrabist07/nexus-ai-workspace} \textbar\ Stack: Next.js, TypeScript, Prisma, PostgreSQL, Better Auth}
 \begin{itemize}
-  \item Built a multi-tenant workspace with Smart Docs (versioned Markdown with AI rewrite, summarize, translate, and task extraction), Kanban task board with deterministic goal-to-subtask breakdown, and Prompt Workflow Studio templates.
-  \item Implemented a context-aware Copilot where users attach internal \texttt{@doc} and \texttt{@task} mentions resolved via workspace-scoped PostgreSQL queries and streamed in response chunks.
-  \item Enforced workspace isolation and role-based access (\texttt{OWNER}, \texttt{ADMIN}, \texttt{MEMBER}, \texttt{VIEWER}) on Server Actions and API routes; authentication via Better Auth.
-  \item Routed \texttt{gpt-*} to OpenAI and \texttt{gemini-*} to Gemini 2.5 Flash when API keys are set, with a deterministic local fallback engine and atomic credit metering in Prisma transactions.
-  \item \textbf{Stack:} Next.js 16 (App Router), React 19, TypeScript, Prisma, PostgreSQL, Better Auth, Tailwind CSS v4, Zod
+  \item Built Smart Docs, a Kanban board, and an AI Copilot on Next.js, Prisma, and PostgreSQL with server-enforced RBAC (\texttt{OWNER}, \texttt{ADMIN}, \texttt{MEMBER}, \texttt{VIEWER}) via Better Auth sessions and workspace guards.
+  \item Metered AI usage with Prisma transactions (credit deduction plus usage log) and added a built-in deterministic engine when OpenAI or Gemini keys are unset or providers fail.
+  \item Ingested PDFs in non-blocking chunks and streamed Copilot answers with \texttt{@doc} and \texttt{@task} workspace citations, covered by 56 tests across 6 suites in GitHub Actions CI.
 \end{itemize}
 
-\textbf{DevGuard AI — PR Security \& Code Review GitHub App} \hfill \textbf{Jul 2026 -- Aug 2026 \textbar\ Live}\\
-\textit{Live: \href{https://dev-guard-ai.vercel.app/}{dev-guard-ai.vercel.app} \textbar\ Source: \href{https://github.com/rajendrabist07/dev-guard-ai}{github.com/rajendrabist07/dev-guard-ai}}
+\textbf{DevGuard AI — GitHub PR Security \& Code Review App} \hfill \textbf{Jul 2026 -- Aug 2026}\\
+\textit{Live: \href{https://dev-guard-ai.vercel.app/}{dev-guard-ai.vercel.app} \textbar\ Source: \href{https://github.com/rajendrabist07/dev-guard-ai}{github.com/rajendrabist07/dev-guard-ai} \textbar\ Stack: Next.js, TypeScript, Supabase, GitHub API, Groq, Gemini, Redis}
 \begin{itemize}
-  \item Built a GitHub App that runs AST-based security linting and OSV.dev CVE scanning before invoking an LLM to explain severity-tagged findings as inline PR comments via the Checks API.
-  \item Designed three-path model failover (Groq $\rightarrow$ Gemini $\rightarrow$ AST rule engine) so provider outages still produce rule-based findings; added HMAC-SHA256 webhook verification, Zod validation, and Upstash Redis rate limiting.
-  \item Added a Vitest suite, an offline evaluation runner, and GitHub Actions CI (typecheck, lint, test, build).
-  \item \textbf{Stack:} Next.js (App Router), React 19, TypeScript, Supabase, GitHub API, Groq, Gemini, Upstash Redis, Vitest
+  \item Verified GitHub webhooks with HMAC-SHA256 signatures and replay-defense checks alongside Upstash Redis rate limiting.
+  \item Executed deterministic checks before any LLM call: AST static rules across 13 CWE categories and OSV.dev CVE lookups so models explain verified findings rather than originating them.
+  \item Built a Groq $\rightarrow$ Gemini $\rightarrow$ AST-rules failover router with random nonce diff delimiters, covered by 342 tests across 68 suites and GitHub Actions CI.
 \end{itemize}
 
-\textbf{Sovereign — Multi-Tenant B2B SaaS for AI Workflow Agents} \hfill \textbf{Oct 2026 -- Present (In Development)}\\
-\textit{Live demo: \href{https://sovereign-saas-platform.vercel.app/}{sovereign-saas-platform.vercel.app} \textbar\ Source: \href{https://github.com/rajendrabist07/sovereign}{github.com/rajendrabist07/sovereign}}
+\textbf{Sovereign — Multi-Tenant B2B Workflow Platform} \hfill \textbf{Oct 2026 -- Present}\\
+\textit{Live demo: \href{https://sovereign-saas-platform.vercel.app/}{sovereign-saas-platform.vercel.app} \textbar\ Source: \href{https://github.com/rajendrabist07/sovereign}{github.com/rajendrabist07/sovereign} \textbar\ Stack: TypeScript, Next.js 16, tRPC, Prisma, PostgreSQL RLS, Inngest}
 \begin{itemize}
-  \item Architecting a multi-tenant Turborepo platform where PostgreSQL \texttt{FORCE ROW LEVEL SECURITY} across 9 tables fails closed when \texttt{app.tenant\_id} is unset, paired with an \texttt{audit\_log} table append-only for \texttt{app\_user}.
-  \item Built resumable workflow runs on Inngest that pause for human approval via \texttt{step.waitForEvent} before sensitive agent actions.
-  \item Implemented a bounded tool-calling agent loop with hard iteration/token/tool-call limits, \texttt{<untrusted>} input wrapping, and Zod output validation.
-  \item \textbf{Stack:} TypeScript, Next.js 16, React 19, tRPC, Prisma, PostgreSQL (RLS), Inngest, Clerk, Turborepo
+  \item Enforced tenant isolation in PostgreSQL using \texttt{FORCE ROW LEVEL SECURITY} on 9 tenant-scoped tables and \texttt{users} keyed to \texttt{app.tenant\_id}, so queries without tenant context return zero rows.
+  \item Made \texttt{audit\_log} append-only for the \texttt{app\_user} database role via forced RLS and a migration revoking \texttt{UPDATE}, \texttt{DELETE}, and \texttt{TRUNCATE}.
+  \item Built resumable Inngest workflows pausing for human approval and a bounded Groq tool-calling loop, backed by 12 CI verification scripts.
 \end{itemize}
+
+\section{Technical Skills}
+\textbf{Languages:} TypeScript, JavaScript (ES6+), SQL, HTML5, CSS3\\
+\textbf{Backend:} Node.js, Express.js, REST APIs, tRPC, Zod, Prisma, Better Auth, Clerk, RBAC, Inngest, HMAC verification\\
+\textbf{Frontend:} React, Next.js (App Router), Tailwind CSS\\
+\textbf{Databases:} PostgreSQL (Row-Level Security), Supabase, Redis (Upstash), MongoDB\\
+\textbf{Tools:} Git, GitHub Actions (CI), Vitest, Playwright, Turborepo, Vercel
 
 \section{Education}
 \textbf{Diploma in IT (Full-Stack Web Development)} \hfill \textbf{2025 -- 2026}\\
 Vcare Technical Institute, India — Node.js, Express.js, React, MongoDB, REST APIs\\
 \textbf{Higher Secondary (+2 Science)} \hfill \textbf{2022}\\
 Kailali Multiple Campus, Nepal — Physics, Chemistry, and Mathematics
-
-\section{Additional Information}
-\textbf{Work Authorization:} Nepali national; eligible to work in India without a work permit under the 1950 Indo-Nepal Treaty\\
-\textbf{Availability:} Available immediately; Delhi NCR or remote\\
-\textbf{Languages:} English (Proficient), Hindi (Proficient), Nepali (Native)
 
 \end{document}
