@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, redesign/v4, brand-design-sync]
+    branches: [main, redesign/v4, brand-design-sync, hiring-positioning]
   pull_request:
     branches: [main]
 
