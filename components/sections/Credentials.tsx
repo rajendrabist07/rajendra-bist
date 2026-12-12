@@ -2,116 +2,72 @@ import React from 'react';
 import Container from '@/components/ui/Container';
 import SectionHeader from '@/components/ui/SectionHeader';
 import { Award, GraduationCap, Calendar, ExternalLink } from 'lucide-react';
-
-interface CredentialItem {
-  title: string;
-  institution?: string;
-  timeframe?: string;
-  type?: string;
-  description: string;
-  verifyUrl?: string;
-  draft?: boolean;
-  icon: typeof Award;
-}
-
-const CREDENTIAL_CARDS: CredentialItem[] = [
-  {
-    title: 'Diploma in IT (Full-Stack Web Dev)',
-    institution: 'Vcare Technical Institute',
-    timeframe: '2025 – 2026',
-    type: 'Practical Engineering Diploma',
-    description:
-      'Structured technical training covering REST API engineering, database schema design with MongoDB and PostgreSQL, JWT auth flows, and deployment.',
-    icon: GraduationCap,
-  },
-  {
-    title: 'Full-Stack Web Development',
-    description:
-      'Practical full-stack web engineering curriculum with hands-on application delivery.',
-    verifyUrl: 'https://drive.google.com/file/d/1nRuMQefR-kxjTr32fHj0uK2v78Hy8FE1/view',
-    draft: true,
-    icon: Award,
-  },
-  {
-    title: 'Higher Secondary (+2 Science)',
-    institution: 'Kailali Multiple Campus · Nepal',
-    timeframe: '2022',
-    type: 'Class XII Science Equivalent',
-    description:
-      'Academic foundation in Physics, Chemistry, and Advanced Mathematics under the National Examination Board of Nepal.',
-    icon: GraduationCap,
-  },
-];
+import { PORTFOLIO_CONFIG } from '@/src/config/portfolio';
 
 export default function Credentials() {
   return (
     <section id="credentials" className="relative py-20 md:py-28 border-b border-[--line-hair]">
       <Container>
         <SectionHeader
-          title="Education"
-          description="Formal diploma, academic coursework, and certificate links."
+          title="Education & Certifications"
+          description="Completed 6-month certification program, academic foundation, and verification link."
         />
 
-        {/* 3-Card Auto-Fit Grid: Exactly 3 items across 1 col (mobile) or 3 cols (desktop) -> 0 Orphan Cells */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-          {CREDENTIAL_CARDS.map((card) => {
-            const Icon = card.icon;
+        {/* 2-Card Grid sourced directly from PORTFOLIO_CONFIG.education (0 orphan cells) */}
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {PORTFOLIO_CONFIG.education.map((card) => {
+            const hasVerify = 'verifyUrl' in card && Boolean(card.verifyUrl);
+            const Icon = hasVerify ? Award : GraduationCap;
             return (
               <article
-                key={card.title}
+                key={card.degree}
                 className="rounded-[--radius-card] border border-[--line-soft] bg-[--bg-surface-1] p-6 flex flex-col justify-between transition-all hover:border-[--line-accent] [box-shadow:var(--inner-highlight)] focus-within:ring-2 focus-within:ring-[--focus-ring]"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-[--radius-control] bg-[--bg-surface-2] border border-[--line-hair] text-[--accent]">
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[--radius-control] bg-[--bg-surface-2] border border-[--line-hair] text-[--accent]">
                       <Icon size={18} />
                     </div>
                     {card.timeframe && (
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[--text-tertiary] bg-[--bg-surface-2] px-2.5 py-1 rounded-[--radius-control]">
-                        <Calendar size={11} />
+                      <span className="inline-flex items-center gap-1 font-mono text-xs text-[--text-tertiary] bg-[--bg-surface-2] px-2.5 py-1 rounded-[--radius-control]">
+                        <Calendar size={12} aria-hidden="true" />
                         {card.timeframe}
                       </span>
                     )}
                   </div>
 
-                  {card.type && (
-                    <span className="font-sans text-[11px] text-[--accent] font-medium">
+                  {'type' in card && card.type && (
+                    <span className="font-sans text-xs text-[--accent] font-medium">
                       {card.type}
                     </span>
                   )}
 
                   <h3 className="text-base font-bold text-[--text-primary] tracking-tight mt-1 mb-1">
-                    {card.title}
+                    {card.degree}
                   </h3>
 
-                  {card.institution && (
-                    <div className="text-xs font-sans text-[--text-secondary] mb-3">
-                      {card.institution}
-                    </div>
-                  )}
+                  <div className="text-sm font-sans text-[--text-secondary] mb-3">
+                    {card.institution}
+                  </div>
 
-                  <p className="text-xs text-[--text-secondary] leading-relaxed">
-                    {card.description}
+                  <p className="text-sm text-[--text-secondary] leading-relaxed">
+                    {card.details}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[--line-hair]">
-                  {card.verifyUrl ? (
+                {hasVerify && 'verifyUrl' in card && card.verifyUrl && (
+                  <div className="mt-5 pt-4 border-t border-[--line-hair]">
                     <a
                       href={card.verifyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[--accent] hover:underline focus:outline-none"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[--accent] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring] rounded-[--radius-control]"
                     >
-                      <span>Verify Certificate</span>
-                      <ExternalLink size={13} />
+                      <span>Verify certificate</span>
+                      <ExternalLink size={12} aria-hidden="true" />
                     </a>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[--text-tertiary]">
-                      <span>Completed{card.timeframe ? ` · ${card.timeframe}` : ''}</span>
-                    </span>
-                  )}
-                </div>
+                  </div>
+                )}
               </article>
             );
           })}

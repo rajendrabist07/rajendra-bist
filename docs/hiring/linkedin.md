@@ -38,9 +38,9 @@ Portfolio: https://www.bistrajendra.com.np
 - **Full-Stack Software Engineer — Sovereign (In Development)** (`Oct 2026 – Present`)
   - Architecting a multi-tenant workflow platform in Turborepo enforcing PostgreSQL `FORCE ROW LEVEL SECURITY` on `9` tenant-scoped tables plus `users`, an append-only `audit_log` for `app_user`, and resumable Inngest approval workflows (`12` CI verification scripts).
 
-## Education
-- **Vcare Technical Institute** — Diploma in IT (Full-Stack Web Development), `2025 – 2026`
-- **Kailali Multiple Campus** — Higher Secondary (+2 Science), `2022`
+## Education & Certifications
+- **Vcare Technical Institute, India** — Full-Stack Web Development Certification (6-Month Certification Program), `Aug 2025 – Jan 2026`
+- **Kailali Multiple Campus (KMC), Nepal** — Higher Secondary (+2 Science), `2022`
 
 ## Open-to-Work Settings
 - **Job Titles:** Full-Stack Software Engineer, Software Engineer (SDE-1), Backend Developer, Next.js Developer

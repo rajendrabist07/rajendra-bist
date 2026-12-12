@@ -79,7 +79,7 @@ export const PORTFOLIO_CONFIG = {
     aboutParagraphs: [
       'I am a Full-Stack Software Engineer in New Delhi building web applications from PostgreSQL schema design and row-level security to API validation, authentication, and CI/CD—centered on Node.js, TypeScript, PostgreSQL, Next.js, and React.',
       'I have shipped Nexus AI Workspace (a multi-tenant AI workspace with chunked document ingestion, role-based access control, and credit metering) and DevGuard AI (a GitHub PR review App backed by AST rules and OSV.dev CVE checks), alongside Sovereign (a multi-tenant workflow platform in active development).',
-      'I focus on failure-mode resilience: runtime Zod schema validation, reversible migrations, delimiter-isolated model prompts, and deterministic fallbacks when external APIs fail. With a Diploma in IT (2026), I am available immediately in Delhi NCR or remote, and legally eligible to work in India without sponsorship under the 1950 Indo-Nepal Treaty.',
+      'I focus on failure-mode resilience: runtime Zod schema validation, reversible migrations, delimiter-isolated model prompts, and deterministic fallbacks when external APIs fail. With a completed 6-month Full-Stack Web Development Certification (Aug 2025 – Jan 2026), I am available immediately in Delhi NCR or remote, and legally eligible to work in India without sponsorship under the 1950 Indo-Nepal Treaty.',
     ] as [string, string, string],
     identityFocus: ['Node.js', 'TypeScript', 'PostgreSQL', 'Next.js'],
     proofStats: [
@@ -116,20 +116,23 @@ export const PORTFOLIO_CONFIG = {
   ],
   education: [
     {
-      institution: 'Vcare Technical Institute',
-      degree: 'Diploma in IT (Full-Stack Web Development)',
-      timeframe: '2025 – 2026',
+      institution: 'Vcare Technical Institute, India',
+      degree: 'Full-Stack Web Development Certification',
+      timeframe: 'Aug 2025 – Jan 2026',
       location: 'India',
+      type: '6-Month Certification Program',
+      verifyUrl: 'https://drive.google.com/file/d/1nRuMQefR-kxjTr32fHj0uK2v78Hy8FE1/view',
       details:
-        'Completed structured training in Node.js, Express.js, React, MongoDB, and REST APIs. Built portfolio projects independently using Next.js, TypeScript, and PostgreSQL.',
+        'Completed 6-month certification program covering REST API engineering, relational database schema design (PostgreSQL), authentication & RBAC, automated testing, and cloud deployment.',
     },
     {
-      institution: 'Kailali Multiple Campus',
+      institution: 'Kailali Multiple Campus (KMC), Nepal',
       degree: 'Higher Secondary (+2 Science)',
       timeframe: '2022',
       location: 'Nepal',
+      type: 'Class XII Science',
       details:
-        'Physics, Chemistry, and Mathematics foundation supporting systematic problem-solving and software engineering.',
+        'Academic foundation in Physics, Chemistry, and Advanced Mathematics under the National Examination Board of Nepal.',
     },
   ],
   experience: [

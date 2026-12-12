@@ -135,22 +135,13 @@ export const PERSONAL: Personal = {
 // EDUCATION
 // ---------------------------------------------------------------------------
 
-export const EDUCATION: EducationItem[] = [
-  {
-    school: 'Vcare Technical Institute',
-    degree: 'Diploma in IT (Full-Stack Web Development)',
-    timeframe: '2025 – 2026',
-    location: 'India',
-    description: 'Node.js, Express.js, React, MongoDB, REST APIs',
-  },
-  {
-    school: 'Kailali Multiple Campus',
-    degree: 'Higher Secondary (+2 Science, Class XII equivalent)',
-    timeframe: '2022',
-    location: 'Nepal',
-    description: 'Physics, Chemistry, and Mathematics',
-  },
-]
+export const EDUCATION: EducationItem[] = PORTFOLIO_CONFIG.education.map((ed) => ({
+  school: ed.institution,
+  degree: ed.degree,
+  timeframe: ed.timeframe,
+  location: ed.location,
+  description: ed.details,
+}));
 
 // ---------------------------------------------------------------------------
 // CREDENTIALS — only real credentials with verifyUrl and draft flag
@@ -158,19 +149,19 @@ export const EDUCATION: EducationItem[] = [
 
 export const CREDENTIALS: Credential[] = [
   {
-    institution: 'Vcare Technical Institute',
-    title: 'Full-Stack Web Development',
-    credentialType: 'Professional Engineering Training',
-    timeframe: '2025 – 2026',
+    institution: 'Vcare Technical Institute, India',
+    title: 'Full-Stack Web Development Certification',
+    credentialType: '6-Month Certification Program',
+    timeframe: 'Aug 2025 – Jan 2026',
     status: 'Completed',
     verifyUrl: 'https://drive.google.com/file/d/1nRuMQefR-kxjTr32fHj0uK2v78Hy8FE1/view',
     draft: false,
     description:
-      'Practical engineering diploma covering Node.js, Express.js, React, MongoDB, REST APIs, database modeling, and deployment workflows in India.',
-    topics: ['Node.js', 'Express.js', 'React', 'MongoDB', 'REST APIs', 'PostgreSQL'],
+      'Completed 6-month certification program covering REST API engineering, relational database schema design (PostgreSQL), authentication & RBAC, automated testing, and cloud deployment.',
+    topics: ['REST APIs', 'PostgreSQL', 'Authentication & RBAC', 'Automated Testing', 'Cloud Deployment'],
   },
   {
-    institution: 'Kailali Multiple Campus',
+    institution: 'Kailali Multiple Campus (KMC), Nepal',
     title: 'Higher Secondary (+2 Science)',
     credentialType: 'Class XII Science',
     timeframe: '2022',
@@ -219,19 +210,19 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
   },
   {
     lane: 'Learning',
-    role: 'Full-Stack Web Development Trainee',
-    organization: 'Vcare Technical Institute',
-    timeframe: '2025 – 2026',
-    start: '2025-01',
-    end: '2026',
-    label: 'Professional Engineering Training',
+    role: 'Full-Stack Web Development Certification',
+    organization: 'Vcare Technical Institute, India',
+    timeframe: 'Aug 2025 – Jan 2026',
+    start: '2025-08',
+    end: '2026-01',
+    label: '6-Month Certification Program',
     description:
-      'Completed practical diploma training in full-stack engineering focused on API design, database schema modeling, protected authentication flows, and deployment in India.',
+      'Completed 6-month certification program covering REST API engineering, relational database schema design (PostgreSQL), authentication & RBAC, automated testing, and cloud deployment.',
     achievements: [
-      'Implemented REST API modules, protected JWT authentication routes, database schemas, and reusable React interface patterns.',
-      'Practiced software delivery workflows including Git, environment variables, CI deployment checks, and debugging discipline.',
+      'Built REST API modules, relational PostgreSQL schemas, authentication & RBAC flows, and reusable React interface patterns.',
+      'Practiced automated testing, Git workflows, environment configuration, and cloud deployment.',
     ],
-    stack: ['Node.js', 'Express.js', 'React', 'MongoDB', 'REST APIs', 'Git'],
+    stack: ['REST APIs', 'PostgreSQL', 'Authentication & RBAC', 'Automated Testing', 'Cloud Deployment'],
   },
 ]
 
@@ -268,17 +259,17 @@ export const EXPERIENCE: ExperienceItem[] = [
     ],
   },
   {
-    role: 'Full-Stack Web Development Trainee',
-    company: 'Vcare Technical Institute',
-    timeframe: '2025 – 2026',
+    role: 'Full-Stack Web Development Certification',
+    company: 'Vcare Technical Institute, India',
+    timeframe: 'Aug 2025 – Jan 2026',
     location: 'India',
     description:
-      'Completed practical diploma training in full-stack engineering focused on API engineering, database schema modeling, protected authentication flows, and deployment patterns in India.',
+      'Completed 6-month certification program covering REST API engineering, relational database schema design (PostgreSQL), authentication & RBAC, automated testing, and cloud deployment.',
     achievements: [
-      'Implemented REST API modules, protected JWT authentication routes, database schemas, and reusable React interface patterns.',
-      'Practiced software delivery workflows including Git, environment variables, CI deployment checks, and debugging discipline.',
+      'Built REST API modules, relational PostgreSQL schemas, authentication & RBAC flows, and reusable React interface patterns.',
+      'Practiced automated testing, Git workflows, environment configuration, and cloud deployment.',
     ],
-    stack: ['Node.js', 'Express.js', 'React', 'MongoDB', 'REST APIs', 'Git'],
+    stack: ['REST APIs', 'PostgreSQL', 'Authentication & RBAC', 'Automated Testing', 'Cloud Deployment'],
   },
 ]
 
