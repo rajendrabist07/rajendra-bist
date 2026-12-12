@@ -36,7 +36,7 @@ describe('AI Assistant Grounding Context (10 Golden Questions)', () => {
   });
 
   it('7. includes education details concisely without claiming senior title', () => {
-    expect(context).toContain('Diploma in IT');
+    expect(context).toContain('Full-Stack Web Development Certification');
     expect(context.toLowerCase()).not.toContain('senior engineer');
   });
 

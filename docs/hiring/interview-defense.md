@@ -82,9 +82,9 @@ Every answer below is grounded in verified code from `/tmp/hiring-verify/` (`nex
 ## 4. Background & Behavioral Scripts (Each < 40 Words)
 
 - **"Do you have a degree?"**
-  > No—I have a Higher Secondary (+2 Science) and a 1-year Diploma in IT (2025–2026). Instead of waiting for a 4-year degree, I built and deployed three full-stack TypeScript/PostgreSQL systems with public source and automated CI tests.
-- **"Why a Diploma?"**
-  > It gave me structured fundamentals in Node.js, Express, React, and databases in one year so I could spend my time shipping real full-stack projects and learning PostgreSQL RLS, API validation, and CI testing in production.
+  > No—I have a Higher Secondary (+2 Science) and a completed 6-month Full-Stack Web Development Certification (Aug 2025 – Jan 2026). Instead of waiting for a 4-year degree, I built and deployed three full-stack TypeScript/PostgreSQL systems with public source and automated CI tests.
+- **"Why a 6-month certification?"**
+  > It gave me focused training in REST APIs, PostgreSQL schema design, authentication, RBAC, automated testing, and deployment so I could spend my time shipping real full-stack projects verified by automated CI tests.
 - **"Tell me about a bug you shipped."**
   > My portfolio contact form once showed "Message delivered" when Resend returned an error, saving `emailSent: false` silently. I refactored it to await delivery, return HTTP `502` on provider failure, and render the real error with a direct email fallback.
 - **"What would you do differently?"**

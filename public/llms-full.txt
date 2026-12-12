@@ -17,7 +17,7 @@
 ## Engineering Overview
 I am a Full-Stack Software Engineer in New Delhi building web applications from PostgreSQL schema design and row-level security to API validation, authentication, and CI/CD—centered on Node.js, TypeScript, PostgreSQL, Next.js, and React.
 I have shipped Nexus AI Workspace (a multi-tenant AI workspace with chunked document ingestion, role-based access control, and credit metering) and DevGuard AI (a GitHub PR review App backed by AST rules and OSV.dev CVE checks), alongside Sovereign (a multi-tenant workflow platform in active development).
-I focus on failure-mode resilience: runtime Zod schema validation, reversible migrations, delimiter-isolated model prompts, and deterministic fallbacks when external APIs fail. With a Diploma in IT (2026), I am available immediately in Delhi NCR or remote, and legally eligible to work in India without sponsorship under the 1950 Indo-Nepal Treaty.
+I focus on failure-mode resilience: runtime Zod schema validation, reversible migrations, delimiter-isolated model prompts, and deterministic fallbacks when external APIs fail. With a completed 6-month Full-Stack Web Development Certification (Aug 2025 – Jan 2026), I am available immediately in Delhi NCR or remote, and legally eligible to work in India without sponsorship under the 1950 Indo-Nepal Treaty.
 
 ## Shipped Projects & Architecture
 
@@ -85,8 +85,8 @@ I focus on failure-mode resilience: runtime Zod schema validation, reversible mi
 
 ## Education
 
-- Diploma in IT (Full-Stack Web Development) — Vcare Technical Institute (undefined)
-- Higher Secondary (+2 Science) — Kailali Multiple Campus (undefined)
+- Full-Stack Web Development Certification — Vcare Technical Institute, India (undefined)
+- Higher Secondary (+2 Science) — Kailali Multiple Campus (KMC), Nepal (undefined)
 
 ## Frequently Asked Questions
 
