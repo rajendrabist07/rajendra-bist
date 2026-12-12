@@ -66,9 +66,12 @@ test.describe('Phase 4A Sections & Primitives', () => {
     const credSection = page.locator('#credentials');
     await expect(credSection).toBeVisible();
     const cards = credSection.locator('article');
-    await expect(cards).toHaveCount(3);
-    await expect(credSection.getByText('Vcare Technical Institute').first()).toBeVisible();
-    await expect(credSection.getByText('Verify Certificate')).toBeVisible();
+    await expect(cards).toHaveCount(2);
+    await expect(credSection.getByText('Full-Stack Web Development Certification')).toBeVisible();
+    await expect(credSection.getByText('Vcare Technical Institute, India')).toBeVisible();
+    await expect(credSection.getByText('Aug 2025 – Jan 2026')).toBeVisible();
+    await expect(credSection.getByText('Kailali Multiple Campus (KMC), Nepal')).toBeVisible();
+    await expect(credSection.getByText(/verify certificate/i)).toBeVisible();
 
     // 6. Responsive Orphan Cell Check across 360, 390, 768, 1024, 1440, 1920
     const viewports = [
@@ -83,7 +86,7 @@ test.describe('Phase 4A Sections & Primitives', () => {
     for (const vp of viewports) {
       await page.setViewportSize(vp);
       const credCardCount = await credSection.locator('article').count();
-      expect(credCardCount).toBe(3);
+      expect(credCardCount).toBe(2);
     }
 
     // 7. Capture Phase 4A Snapshots

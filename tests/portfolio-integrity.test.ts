@@ -74,7 +74,7 @@ describe('Portfolio Integrity & Truthfulness Data Contracts', () => {
 
   it('verifies credentials have valid verify links and draft flags', () => {
     expect(CREDENTIALS.length).toBeGreaterThanOrEqual(2)
-    const vcare = CREDENTIALS.find((c) => c.institution === 'Vcare Technical Institute')
+    const vcare = CREDENTIALS.find((c) => c.institution.includes('Vcare Technical Institute'))
     expect(vcare?.verifyUrl).toBeTruthy()
     expect(vcare?.verifyUrl).toContain('drive.google.com')
     expect(vcare?.draft).toBe(false)
