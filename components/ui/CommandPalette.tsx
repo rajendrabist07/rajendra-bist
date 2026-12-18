@@ -321,11 +321,11 @@ export default function CommandPalette() {
                   <span>Technical Stack</span>
                 </Command.Item>
                 <Command.Item
-                  onSelect={() => navigateTo('#experience')}
+                  onSelect={() => navigateTo('#credentials')}
                   className="flex items-center gap-2 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
                 >
                   <Icon name="arrow-right" size={12} className="text-[var(--accent)]" />
-                  <span>Experience & Timeline</span>
+                  <span>Education & Certifications</span>
                 </Command.Item>
                 <Command.Item
                   onSelect={() => navigateTo('#contact')}

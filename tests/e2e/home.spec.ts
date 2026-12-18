@@ -5,11 +5,11 @@ test.describe('Portfolio Critical End-to-End User Journeys', () => {
     await page.goto('/')
     await expect(page.locator('main')).toBeVisible()
     await expect(page.locator('#home')).toBeVisible()
+    await expect(page.locator('#projects')).toBeVisible()
     await expect(page.locator('#about')).toBeVisible()
     await expect(page.locator('#skills')).toBeVisible()
-    await expect(page.locator('#projects')).toBeVisible()
     await expect(page.locator('#process')).toBeVisible()
-    await expect(page.locator('#experience')).toBeVisible()
+    await expect(page.locator('#credentials')).toBeVisible()
     await expect(page.locator('#contact')).toBeVisible()
   })
 

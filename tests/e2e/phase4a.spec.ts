@@ -32,12 +32,10 @@ test.describe('Phase 4A Sections & Primitives', () => {
     await expect(aboutSection.getByText('Automated CI Gates')).toBeVisible();
     await expect(aboutSection.getByText('Resilient Fallbacks')).toBeVisible();
 
-    // 3. Experience section: shipped software timeline & Today marker
-    const expSection = page.locator('#experience');
-    await expect(expSection).toBeVisible();
-    await expect(expSection.getByText('Today')).toBeVisible();
-    await expect(expSection.getByText('Building · Shipped Software')).toBeVisible();
-    await expect(expSection.getByText('Nexus AI Workspace')).toBeVisible();
+    // 3. Credentials section: Education & Certifications
+    const credentialsBlock = page.locator('#credentials');
+    await expect(credentialsBlock).toBeVisible();
+    await expect(credentialsBlock.getByText('Full-Stack Web Development Certification')).toBeVisible();
 
     // 4. Stack section: tablist keyboard navigation & SVG logos
     const stackSection = page.locator('#skills');

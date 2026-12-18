@@ -43,8 +43,13 @@ export default function CaseFile({ project }: CaseFileProps) {
             {project.title}
           </h3>
           {isLead && (
-            <span className="font-sans text-[11px] text-[var(--accent)] bg-[var(--accent-dim)] px-2 py-0.5 rounded-[var(--radius-pill)] border border-[var(--line-accent)]">
+            <span className="font-sans text-xs text-[var(--accent)] bg-[var(--accent-dim)] px-2.5 py-1 rounded-[var(--radius-control)] border border-[var(--line-accent)]">
               Featured
+            </span>
+          )}
+          {project.timeframe && (
+            <span className="font-mono text-xs text-[var(--text-tertiary)] bg-[var(--bg-surface-2)] px-2.5 py-1 rounded-[var(--radius-control)] border border-[var(--line-hair)] whitespace-nowrap">
+              {project.timeframe}
             </span>
           )}
         </div>

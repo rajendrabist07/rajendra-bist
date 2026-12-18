@@ -8,10 +8,10 @@ import { ThemeToggle } from '@/components/primitives/ThemeToggle';
 import { Icon } from '@/components/primitives/Icon';
 
 const NAV_ITEMS = [
-  { label: 'About', href: '#about', id: 'about' },
   { label: 'Projects', href: '#projects', id: 'projects' },
+  { label: 'About', href: '#about', id: 'about' },
   { label: 'Stack', href: '#skills', id: 'skills' },
-  { label: 'Experience', href: '#experience', id: 'experience' },
+  { label: 'Education', href: '#credentials', id: 'credentials' },
   { label: 'Notes', href: '/blog', id: 'blog' },
   { label: 'Contact', href: '#contact', id: 'contact' },
 ];
@@ -45,31 +45,41 @@ export default function Navbar() {
     }
   }, []);
 
-  // Active section tracking via IntersectionObserver
+  // Active section tracking in exact document order (handles dynamic sections reliably)
   useEffect(() => {
-    const sectionIds = ['home', 'about', 'projects', 'skills', 'experience', 'contact'];
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    const sectionIds = ['home', 'projects', 'about', 'skills', 'credentials', 'contact'];
 
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        }
-      },
-      {
-        rootMargin: '-20% 0px -60% 0px',
-        threshold: 0,
+    const updateActiveSection = () => {
+      if (window.scrollY < 100) {
+        setActiveSection('home');
+        return;
       }
-    );
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      const triggerY = 160;
+      let current = 'home';
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          current = id;
+        }
+      }
+
+      setActiveSection(current);
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection, { passive: true });
+    const timer = window.setTimeout(updateActiveSection, 250);
+
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('resize', updateActiveSection);
+      window.clearTimeout(timer);
+    };
   }, []);
 
   // Focus trap & body scroll lock for mobile drawer
