@@ -12,7 +12,7 @@ import { PERSONAL, SITE_CONFIG, PROJECTS } from '../content/facts';
 describe('Portfolio Single Source of Truth Sync', () => {
   it('validates PORTFOLIO_CONFIG against Zod schema', () => {
     const parsed = validatePortfolioConfig();
-    expect(parsed.roleLabel).toBe('Full-Stack Software Engineer');
+    expect(parsed.roleLabel).toBe('Backend-focused Full-Stack Developer');
   });
 
   it('keeps roleLabel identical across PERSONAL, IDENTITY_CODE, and PORTFOLIO_CONFIG', () => {

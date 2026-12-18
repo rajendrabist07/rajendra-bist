@@ -1,27 +1,11 @@
-# ⚡ Rajendra Bist — Full-Stack & AI Systems Engineering Portfolio
+# Rajendra Bist — Backend-focused Full-Stack Developer Portfolio
 
-[![Next.js 15.5](https://img.shields.io/badge/Next.js-15.5-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
-[![TypeScript 5.7](https://img.shields.io/badge/TypeScript-5.7_Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Node.js >=22.12](https://img.shields.io/badge/Node.js-%3E%3D22.12-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4.0-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![WCAG 2.2 AA](https://img.shields.io/badge/Accessibility-WCAG_2.2_AA-success?style=for-the-badge)](https://www.w3.org/WAI/standards-guidelines/wcag/)
-[![Vitest 124/124](https://img.shields.io/badge/Vitest-124_Passed-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
-[![Playwright 56/56](https://img.shields.io/badge/Playwright_E2E-56_Passed-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)](https://playwright.dev/)
-[![Lighthouse Mobile 98](https://img.shields.io/badge/Lighthouse_Mobile-98%2F100-brightgreen?style=for-the-badge&logo=lighthouse&logoColor=white)](https://developer.chrome.com/docs/lighthouse/)
-[![Vercel Production](https://img.shields.io/badge/Deployment-Vercel_Production-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://www.bistrajendra.com.np)
+Personal engineering portfolio for **Rajendra Bist** (New Delhi, India), built with Next.js 15 (App Router), TypeScript, and Tailwind CSS v4.
 
-> High-performance production portfolio of **Rajendra Bist** — Full-Stack Software Engineer based in New Delhi, India. Engineered with Next.js 15 App Router, React 18, TypeScript strict mode, and the **Soft Blueprint Design System**. Features 100% WCAG 2.2 AA accessibility, zero-layout-shift typography, streaming AI assistance via Google Gemini with multi-layer defensive validation, and verifiable repository evidence.
-
----
-
-### 🌐 Key Links & Telemetry
-- **Live Production Domain:** [https://www.bistrajendra.com.np](https://www.bistrajendra.com.np) *(Canonical 308 redirect from root)*
-- **Interactive Swagger UI:** [bistrajendra.com.np/api/v1/docs](https://www.bistrajendra.com.np/api/v1/docs)
-- **OpenAPI 3.1.0 Specification:** [bistrajendra.com.np/api/v1/docs.json](https://www.bistrajendra.com.np/api/v1/docs.json)
-- **GitHub Repository:** [github.com/rajendrabist07/rajendra-bist](https://github.com/rajendrabist07/rajendra-bist)
-- **Canonical Resume (Verified PDF):** [bistrajendra.com.np/resume/Rajendra_Bist_Full_Stack_Developer.pdf](https://www.bistrajendra.com.np/resume/Rajendra_Bist_Full_Stack_Developer.pdf)
-- **LinkedIn Profile:** [linkedin.com/in/rajendra-bist-169926370](https://www.linkedin.com/in/rajendra-bist-169926370)
-- **Direct Contact:** [rajendrabist396@gmail.com](mailto:rajendrabist396@gmail.com)
+- **Live site:** [https://www.bistrajendra.com.np](https://www.bistrajendra.com.np)
+- **How to run:** `npm ci && npm run dev` (requires Node.js `>=22.12`)
+- **Checks & tests:** `npm run check:sync`, `npm run check:resume`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm test` (Vitest), `npm run test:e2e` (Playwright + axe-core), `npm run lighthouse`
+- **Known limitations:** The Ask AI endpoint (`POST /api/chat`) requires `GEMINI_API_KEY` (returns `503 ASSISTANT_OFFLINE` when unconfigured, except deterministic grounding guards); live contact email delivery requires `RESEND_API_KEY` or `SMTP_*` credentials.
 
 ---
 

@@ -41,7 +41,7 @@ test.describe('Phase 3 Hero, Navigation & Intro Tests', () => {
     await expect(pitch).toBeVisible();
 
     // CTAs
-    const viewProjectsBtn = page.locator('#home a[href="#projects"]');
+    const viewProjectsBtn = page.locator('#home').getByRole('link', { name: 'View projects' });
     await expect(viewProjectsBtn).toBeVisible();
     const resumeBtn = page.locator('#home a[href="/resume/Rajendra_Bist_Full_Stack_Developer.pdf"]');
     await expect(resumeBtn).toBeVisible();

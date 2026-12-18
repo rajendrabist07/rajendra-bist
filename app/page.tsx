@@ -30,8 +30,8 @@ export default function HomePage() {
         {/* Main Content Sections */}
         <main id="main-content" className="relative z-10">
           <Hero />
-          <Projects />
           <About />
+          <Projects />
           <Skills />
           <Credentials />
           <FAQ />

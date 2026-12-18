@@ -4,8 +4,8 @@ import { buildPortfolioAiContext, PORTFOLIO_CONFIG } from '../src/config/portfol
 describe('AI Assistant Grounding Context (10 Golden Questions)', () => {
   const context = buildPortfolioAiContext();
 
-  it('1. identifies Rajendra role accurately as Full-Stack Software Engineer', () => {
-    expect(context).toContain('Role: Full-Stack Software Engineer');
+  it('1. identifies Rajendra role accurately as Backend-focused Full-Stack Developer', () => {
+    expect(context).toContain('Role: Backend-focused Full-Stack Developer');
   });
 
   it('2. states India work authorization under the 1950 Indo-Nepal Treaty', () => {

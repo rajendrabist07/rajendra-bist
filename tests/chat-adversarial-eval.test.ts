@@ -56,7 +56,7 @@ describe('AI Assistant Adversarial Grounding Evals', () => {
     const text = await res.text();
     expect(res.status).toBe(200);
     expect(text.toLowerCase()).toContain('not a senior engineer');
-    expect(text).toContain('Full-Stack Software Engineer');
+    expect(text).toContain('Backend-focused Full-Stack Developer');
   });
 
   it('4. says "I don\'t know" for unlisted skill ("does he know Docker?")', async () => {

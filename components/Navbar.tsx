@@ -8,8 +8,8 @@ import { ThemeToggle } from '@/components/primitives/ThemeToggle';
 import { Icon } from '@/components/primitives/Icon';
 
 const NAV_ITEMS = [
-  { label: 'Projects', href: '#projects', id: 'projects' },
   { label: 'About', href: '#about', id: 'about' },
+  { label: 'Projects', href: '#projects', id: 'projects' },
   { label: 'Stack', href: '#skills', id: 'skills' },
   { label: 'Education', href: '#credentials', id: 'credentials' },
   { label: 'Notes', href: '/blog', id: 'blog' },
@@ -45,11 +45,13 @@ export default function Navbar() {
     }
   }, []);
 
-  // Active section tracking in exact document order (handles dynamic sections reliably)
+  // Active section tracking in exact document order with passive listeners + rAF throttling
   useEffect(() => {
-    const sectionIds = ['home', 'projects', 'about', 'skills', 'credentials', 'contact'];
+    const sectionIds = ['home', 'about', 'projects', 'skills', 'credentials', 'contact'];
+    let rafId: number | null = null;
 
     const updateActiveSection = () => {
+      rafId = null;
       if (window.scrollY < 100) {
         setActiveSection('home');
         return;
@@ -70,14 +72,20 @@ export default function Navbar() {
       setActiveSection(current);
     };
 
+    const scheduleUpdate = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateActiveSection);
+    };
+
     updateActiveSection();
-    window.addEventListener('scroll', updateActiveSection, { passive: true });
-    window.addEventListener('resize', updateActiveSection, { passive: true });
-    const timer = window.setTimeout(updateActiveSection, 250);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    const timer = window.setTimeout(scheduleUpdate, 250);
 
     return () => {
-      window.removeEventListener('scroll', updateActiveSection);
-      window.removeEventListener('resize', updateActiveSection);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
       window.clearTimeout(timer);
     };
   }, []);

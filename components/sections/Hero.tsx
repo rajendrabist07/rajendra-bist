@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import { ExternalLink } from 'lucide-react';
 import { FACTS } from '@/content/facts';
 import { PORTFOLIO_CONFIG } from '@/src/config/portfolio';
 import {
@@ -92,12 +93,23 @@ export default function Hero() {
               </a>
             </div>
 
-            {/* Verified Ledger Proof Stats */}
-            <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 font-mono text-xs text-[var(--text-tertiary)]" aria-label="Verified engineering proof summary">
-              {PORTFOLIO_CONFIG.bio.proofStats.map((stat) => (
-                <li key={stat} className="inline-flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
-                  <span>{stat}</span>
+            {/* 3 Clickable Proof Links */}
+            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 font-mono text-xs text-[var(--text-secondary)]" aria-label="Verified engineering proof links">
+              {PORTFOLIO_CONFIG.bio.proofLinks.map((proof) => (
+                <li key={proof.label}>
+                  <a
+                    href={proof.href}
+                    {...(proof.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent)] underline decoration-[var(--line-soft)] underline-offset-4 hover:decoration-[var(--accent)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded-[var(--radius-control)]"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+                    <span>{proof.label}</span>
+                    {proof.external ? (
+                      <ExternalLink size={12} aria-hidden="true" />
+                    ) : (
+                      <Icon name="arrow-right" size={12} />
+                    )}
+                  </a>
                 </li>
               ))}
             </ul>

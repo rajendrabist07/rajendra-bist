@@ -32,12 +32,12 @@ const DEVGUARD_SHA = '7bd7b2333d3ef942fc2f3056d2e3eded322df44b';
 const SOVEREIGN_SHA = 'd3d7231c1494a1e7aec12c86004c0c189324a4f6';
 
 export const PORTFOLIO_CONFIG = {
-  roleLabel: 'Full-Stack Software Engineer' as const,
+  roleLabel: 'Backend-focused Full-Stack Developer' as const,
   identity: {
     name: 'Rajendra Bist',
     shortName: 'Rajendra',
     monogram: 'RB',
-    roleLabel: 'Full-Stack Software Engineer' as const,
+    roleLabel: 'Backend-focused Full-Stack Developer' as const,
     location: 'New Delhi, India',
     city: 'New Delhi',
     region: 'Delhi NCR',
@@ -67,25 +67,38 @@ export const PORTFOLIO_CONFIG = {
   site: {
     url: 'https://www.bistrajendra.com.np',
     name: 'Rajendra Bist Portfolio',
-    title: 'Rajendra Bist | Full-Stack Software Engineer',
+    title: 'Rajendra Bist | Node.js Backend & Full-Stack Developer, Delhi NCR',
     description:
-      'Full-Stack Software Engineer building Next.js, TypeScript, Node.js, and PostgreSQL apps. Available immediately in Delhi NCR / remote.',
-    ogAlt: 'Rajendra Bist — Full-Stack Software Engineer Portfolio Preview',
+      'Backend-focused Full-Stack Developer building Next.js, TypeScript, Node.js, and PostgreSQL apps. Available immediately in Delhi NCR / remote.',
+    ogAlt: 'Rajendra Bist — Backend-focused Full-Stack Developer Portfolio Preview',
     ogStackSummary: 'Next.js · TypeScript · Node.js · PostgreSQL',
   },
   bio: {
     heroPitch:
-      'I build multi-tenant web backends, PostgreSQL row-level security schemas, and deterministic AI workflows with Next.js, TypeScript, and Node.js.',
+      'I build multi-tenant backends with PostgreSQL row-level security, validated APIs, and AI features that keep working when the model provider is down.',
     aboutParagraphs: [
-      'I am a Full-Stack Software Engineer in New Delhi building web applications from PostgreSQL schema design and row-level security to API validation, authentication, and CI/CD—centered on Node.js, TypeScript, PostgreSQL, Next.js, and React.',
-      'I have shipped Nexus AI Workspace (a multi-tenant AI workspace with chunked document ingestion, role-based access control, and credit metering) and DevGuard AI (a GitHub PR review App backed by AST rules and OSV.dev CVE checks), alongside Sovereign (a multi-tenant workflow platform in active development).',
-      'I focus on failure-mode resilience: runtime Zod schema validation, reversible migrations, delimiter-isolated model prompts, and deterministic fallbacks when external APIs fail. With a completed 6-month Full-Stack Web Development Certification (Aug 2025 – Jan 2026), I am available immediately in Delhi NCR or remote, and legally eligible to work in India without sponsorship under the 1950 Indo-Nepal Treaty.',
+      "I'm a backend-focused full-stack developer in New Delhi. I work mostly with Node.js, TypeScript and PostgreSQL, and I care about the parts that break in production: tenant data isolation, input validation, and what happens when an outside API fails.",
+      "My three projects show this. Sovereign (still in development) separates each customer's data at the database level using PostgreSQL row-level security. DevGuard AI reviews GitHub pull requests with static security checks first and an AI model second. Nexus AI Workspace is a multi-tenant workspace with role-based access and credit metering.",
+      'I finished a six-month full-stack certification at Vcare Technical Institute in January 2026 and can join immediately, in Delhi NCR or remotely.',
     ] as [string, string, string],
     identityFocus: ['Node.js', 'TypeScript', 'PostgreSQL', 'Next.js'],
     proofStats: [
       '3 deployed projects',
       '10 RLS-protected tables',
       '13 CWE AST rules',
+    ],
+    proofLinks: [
+      { label: 'Live demos', href: '#projects', external: false },
+      {
+        label: 'RLS migration (SQL)',
+        href: `https://github.com/rajendrabist07/sovereign/blob/${SOVEREIGN_SHA}/packages/db/prisma/migrations/20261002111243_enable_rls/migration.sql#L1-L40`,
+        external: true,
+      },
+      {
+        label: 'Tests & CI',
+        href: 'https://github.com/rajendrabist07/rajendra-bist/actions/workflows/ci.yml',
+        external: true,
+      },
     ],
   },
   engineeringSteps: [
@@ -172,7 +185,7 @@ export const PORTFOLIO_CONFIG = {
       id: 'availability',
       question: 'What roles and locations is Rajendra available for?',
       answer:
-        'He is available immediately for full-time SDE-1 and Full-Stack Software Engineer roles in Delhi NCR (onsite or hybrid) as well as remote engineering teams.',
+        'He is available immediately for full-time SDE-1 and Backend-focused Full-Stack Developer roles in Delhi NCR (onsite or hybrid) as well as remote engineering teams.',
     },
     {
       id: 'nexus-ai-workspace',

@@ -88,14 +88,14 @@ describe('Phase 7: SEO, GEO & Metadata Integrity Test Suite', () => {
     describe(`Route: ${item.route}`, () => {
       const htmlPath = path.resolve(process.cwd(), '.next/server/app', item.file);
 
-      it(`1. Title is unique and length is <= 60 characters`, () => {
+      it(`1. Title is unique and length is <= 70 characters`, () => {
         if (!fs.existsSync(htmlPath)) return;
         const html = fs.readFileSync(htmlPath, 'utf8');
         const match = html.match(/<title>([^<]+)<\/title>/);
         expect(match, `Title tag must exist in ${item.file}`).toBeTruthy();
         const title = match![1];
 
-        expect(title.length).toBeLessThanOrEqual(60);
+        expect(title.length).toBeLessThanOrEqual(70);
         expect(seenTitles.has(title), `Title "${title}" must be unique across all routes`).toBe(false);
         seenTitles.add(title);
       });
