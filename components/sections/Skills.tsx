@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React from 'react';
+import { Terminal } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import SectionHeader from '@/components/ui/SectionHeader';
 import {
@@ -15,24 +16,22 @@ import {
   SiTailwindcss,
   SiRedis,
   SiSupabase,
-  SiGit,
   SiGithubactions,
   SiVitest,
   SiTurborepo,
-  SiDocker,
   SiMongodb,
   SiFramer,
   type IconProps,
 } from '@/components/icons/TechIcons';
 
 type Tier = 'Core' | 'Working' | 'Basics' | 'Exploring';
-type Category = 'all' | 'backend' | 'frontend' | 'databases' | 'devops' | 'basics_exploring';
+type GroupKey = 'backend' | 'databases' | 'frontend' | 'devops';
 
 interface StackItem {
   name: string;
-  category: 'backend' | 'frontend' | 'databases' | 'devops';
+  category: GroupKey;
   tier: Tier;
-  icon?: React.FC<IconProps>;
+  icon?: React.FC<IconProps> | typeof Terminal;
   monogram?: string;
   context: string;
   proofUrl?: string;
@@ -180,18 +179,12 @@ const STACK_DATA: StackItem[] = [
     context: 'REST API coursework (Vcare Technical Institute)',
   },
   {
-    name: 'Docker',
-    category: 'devops',
-    tier: 'Basics',
-    icon: SiDocker,
-    context: '',
-  },
-  {
     name: 'Linux CLI',
     category: 'devops',
     tier: 'Basics',
-    icon: SiGit,
-    context: '',
+    icon: Terminal,
+    context: 'Bash CI reproduction script (scripts/ci-local.sh)',
+    proofUrl: 'https://raw.githubusercontent.com/rajendrabist07/rajendra-bist/0c11042e545b68da67aca5ecf0c91a7874d17adb/scripts/ci-local.sh',
   },
   {
     name: 'MongoDB',
@@ -203,44 +196,16 @@ const STACK_DATA: StackItem[] = [
   },
 ];
 
-const TABS: { id: Category; label: string }[] = [
-  { id: 'all', label: 'All Technologies' },
-  { id: 'backend', label: 'Backend & Systems' },
-  { id: 'frontend', label: 'Frontend' },
-  { id: 'databases', label: 'Databases & Storage' },
-  { id: 'devops', label: 'DevOps & Tooling' },
-  { id: 'basics_exploring', label: 'Basics & Exploring' },
+const GROUPS: { id: GroupKey; label: string; subtitle: string }[] = [
+  { id: 'backend', label: 'Backend', subtitle: 'APIs, validation, auth & durable workflows' },
+  { id: 'databases', label: 'Database', subtitle: 'Relational modeling, RLS, caching & telemetry' },
+  { id: 'frontend', label: 'Frontend', subtitle: 'App Router UI, tokens & accessible interactions' },
+  { id: 'devops', label: 'Tooling', subtitle: 'Automated tests, CI gates & shell scripts' },
 ];
 
 export default function Skills() {
-  const [activeTab, setActiveTab] = useState<Category>('all');
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-
-  const filteredItems =
-    activeTab === 'all'
-      ? STACK_DATA
-      : STACK_DATA.filter((item) =>
-          activeTab === 'basics_exploring'
-            ? item.tier === 'Basics' || item.tier === 'Exploring'
-            : item.category === activeTab
-        );
-
-  const handleKeyDown = (e: React.KeyboardEvent, index: number) => {
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      const next = (index + 1) % TABS.length;
-      setActiveTab(TABS[next].id);
-      tabRefs.current[next]?.focus();
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      const prev = (index - 1 + TABS.length) % TABS.length;
-      setActiveTab(TABS[prev].id);
-      tabRefs.current[prev]?.focus();
-    }
-  };
-
   return (
-    <section id="skills" className="relative py-20 md:py-28 border-b border-[--border-hairline]">
+    <section id="skills" className="relative py-20 md:py-28 border-b border-[var(--border-hairline)]">
       <div id="stack" className="absolute -top-24" />
       <Container>
         <SectionHeader
@@ -248,101 +213,71 @@ export default function Skills() {
           description="Core and working technologies anchored to shipped project files; basics reflect coursework or utility use."
         />
 
-        {/* Accessible Category Tablist */}
-        <div className="mt-12 overflow-x-auto pb-2">
-          <div
-            role="tablist"
-            aria-label="Technology Stack Categories"
-            className="flex items-center gap-1.5 p-1 rounded-[--radius-card] bg-[--bg-surface-2] border border-[--border-hairline] w-max max-w-full font-mono text-xs"
-          >
-            {TABS.map((tab, idx) => {
-              const isSelected = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  ref={(el) => {
-                    tabRefs.current[idx] = el;
-                  }}
-                  role="tab"
-                  id={`tab-${tab.id}`}
-                  aria-selected={isSelected}
-                  aria-controls={`panel-${tab.id}`}
-                  tabIndex={isSelected ? 0 : -1}
-                  onClick={() => setActiveTab(tab.id)}
-                  onKeyDown={(e) => handleKeyDown(e, idx)}
-                  className={`px-3.5 py-1.5 rounded-[--radius-control] transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring] ${
-                    isSelected
-                      ? 'bg-[--bg-surface-1] text-[--text-primary] font-semibold shadow-sm border border-[--border-hairline]'
-                      : 'text-[--text-tertiary] hover:text-[--text-primary] border border-transparent'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Stack Grid Panel */}
-        <div
-          role="tabpanel"
-          id={`panel-${activeTab}`}
-          aria-labelledby={`tab-${activeTab}`}
-          className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
-        >
-          {filteredItems.map((item) => {
-            const Icon = item.icon;
+        {/* 4 Grouped Cards: Backend, Database, Frontend, Tooling */}
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {GROUPS.map((group) => {
+            const items = STACK_DATA.filter((item) => item.category === group.id);
             return (
               <div
-                key={item.name}
-                tabIndex={0}
-                className="group rounded-[--radius-card] border border-[--border-hairline] bg-[--bg-surface-1] p-4 transition-all hover:border-[--border-strong] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring]"
+                key={group.id}
+                className="rounded-[var(--radius-card)] border border-[var(--line-soft)] bg-[var(--bg-surface-1)] p-6 shadow-[var(--shadow-hairline)]"
               >
-                <div className="flex items-center justify-between mb-3">
-                  {/* Real SVG brand logo: monochrome until hover/focus */}
-                  <div className="flex h-9 w-9 items-center justify-center rounded-[--radius-control] bg-[--bg-surface-2] border border-[--border-hairline] text-[--text-secondary] transition-colors group-hover:text-[--accent] group-focus-within:text-[--accent]">
-                    {Icon ? (
-                      <Icon size={18} aria-hidden="true" />
-                    ) : (
-                      /* Monogram fallback when no SVG icon exists (e.g. Inngest) */
-                      <span className="font-mono font-bold text-xs text-[--text-primary]" aria-hidden="true">
-                        {item.monogram}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Subtle Tier Label */}
-                  <span
-                    className={`font-mono text-[10px] px-2 py-0.5 rounded-[--radius-pill] border ${
-                      item.tier === 'Core'
-                        ? 'border-[--accent] text-[--accent] bg-[--accent-dim] font-semibold'
-                        : item.tier === 'Working'
-                        ? 'border-[--border-hairline] text-[--text-secondary] bg-[--bg-surface-2]'
-                        : item.tier === 'Basics'
-                        ? 'border-[--border-hairline] text-[--text-tertiary] bg-[--bg-surface-2]'
-                        : 'border-dashed border-[--border-hairline] text-[--text-tertiary] bg-[--bg-surface-3]'
-                    }`}
-                  >
-                    {item.tier}
-                  </span>
+                <div className="pb-4 border-b border-[var(--line-hair)]">
+                  <h3 className="text-base font-bold text-[var(--text-primary)] tracking-tight">
+                    {group.label}
+                  </h3>
+                  <p className="mt-1 text-xs text-[var(--text-tertiary)]">
+                    {group.subtitle}
+                  </p>
                 </div>
 
-                <h3 className="text-sm font-bold text-[--text-primary] tracking-tight">
-                  {item.name}
-                </h3>
+                <ul className="mt-4 divide-y divide-[var(--line-hair)]">
+                  {items.map((item) => {
+                    const ItemIcon = item.icon;
+                    return (
+                      <li key={item.name} className="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-3">
+                        <div className="flex items-start gap-3 min-w-0">
+                          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-[var(--bg-surface-2)] border border-[var(--border-hairline)] text-[var(--text-secondary)]">
+                            {ItemIcon ? (
+                              <ItemIcon size={16} aria-hidden="true" />
+                            ) : (
+                              <span className="font-mono font-bold text-xs text-[var(--text-primary)]" aria-hidden="true">
+                                {item.monogram}
+                              </span>
+                            )}
+                          </div>
+                          <div className="min-w-0">
+                            <div className="text-sm font-semibold text-[var(--text-primary)]">
+                              {item.name}
+                            </div>
+                            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                              {item.context}
+                            </p>
+                          </div>
+                        </div>
 
-                {item.context ? (
-                  <p className="mt-1 text-xs text-[--text-secondary] leading-relaxed line-clamp-2">
-                    {item.context}
-                  </p>
-                ) : null}
+                        <span
+                          className={`shrink-0 font-mono text-xs px-2 py-0.5 rounded-[var(--radius-control)] border ${
+                            item.tier === 'Core'
+                              ? 'border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-dim)] font-semibold'
+                              : item.tier === 'Working'
+                              ? 'border-[var(--border-hairline)] text-[var(--text-secondary)] bg-[var(--bg-surface-2)]'
+                              : 'border-[var(--border-hairline)] text-[var(--text-tertiary)] bg-[var(--bg-surface-2)]'
+                          }`}
+                        >
+                          {item.tier}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
             );
           })}
         </div>
 
         {/* Trademark & Attribution Disclaimer */}
-        <div className="mt-10 pt-4 border-t border-[--line-hair] text-center font-sans text-xs text-[--text-tertiary]">
+        <div className="mt-10 pt-4 border-t border-[var(--line-hair)] text-center font-sans text-xs text-[var(--text-tertiary)]">
           Logos are trademarks of their respective owners.
         </div>
       </Container>

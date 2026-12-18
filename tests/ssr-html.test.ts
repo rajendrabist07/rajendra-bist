@@ -23,8 +23,8 @@ describe('Server HTML Content Integrity (No-JS / Crawler Verification)', () => {
     expect(html).toContain('DevGuard AI');
     expect(html).toContain('Nexus AI Workspace');
 
-    // 3. Experience lane label
-    expect(html).toContain('Building');
+    // 3. Stack group heading
+    expect(html).toContain('Backend');
 
     // 4. Credentials titles
     expect(html).toContain('Full-Stack Web Development');
@@ -35,7 +35,7 @@ describe('Server HTML Content Integrity (No-JS / Crawler Verification)', () => {
 
     // 6. Footer brand & identity
     expect(html).toContain('bistrajendra.com.np');
-    expect(html).toContain('Full-stack developer building typed applications');
+    expect(html).toContain('Backend-focused Full-Stack Developer building typed applications');
     expect(html).toContain('© 2026 Rajendra Bist');
   });
 });

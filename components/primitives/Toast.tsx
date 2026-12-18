@@ -17,12 +17,12 @@ export const Toast: React.FC<ToastProps> = ({
     <div
       role="status"
       aria-live="polite"
-      className={`inline-flex items-center justify-between gap-4 px-4 py-2.5 bg-[--bg-surface-2] border border-[--border-strong] rounded-[--radius-control] shadow-xl text-sm text-[--text-primary] font-mono ${className}`}
+      className={`inline-flex items-center justify-between gap-4 px-4 py-2.5 bg-[var(--bg-surface-2)] border border-[var(--border-strong)] rounded-[var(--radius-control)] shadow-xl text-sm text-[var(--text-primary)] font-mono ${className}`}
     >
       <div className="flex items-center gap-2">
         <span
           className={`w-2 h-2 rounded-full ${
-            variant === 'success' ? 'bg-[--status-live]' : 'bg-[--accent]'
+            variant === 'success' ? 'bg-[var(--status-live)]' : 'bg-[var(--accent)]'
           }`}
           aria-hidden="true"
         />
@@ -31,7 +31,7 @@ export const Toast: React.FC<ToastProps> = ({
       {onClose && (
         <button
           onClick={onClose}
-          className="text-xs text-[--text-tertiary] hover:text-[--text-primary] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[--focus-ring]"
+          className="text-xs text-[var(--text-tertiary)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)]"
           aria-label="Close notification"
         >
           ✕

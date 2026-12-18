@@ -63,7 +63,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Rajendra Bist - Full-Stack Developer and AI Systems Engineer Portfolio Preview",
+        alt: "Rajendra Bist — Backend-focused Full-Stack Developer Portfolio Preview",
         type: "image/png",
       },
     ],
@@ -328,11 +328,11 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${displayFont.variable} ${monoFont.variable} bg-[--bg-primary] text-[--text-primary] antialiased`}
+        className={`${displayFont.variable} ${monoFont.variable} bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased`}
       >
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[--accent] focus:text-[--accent-ink] focus:rounded-[--radius-control] focus:font-mono focus:text-xs focus:font-semibold focus:shadow-2xl"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--accent)] focus:text-[var(--accent-ink)] focus:rounded-[var(--radius-control)] focus:font-mono focus:text-xs focus:font-semibold focus:shadow-2xl"
         >
           Skip to main content
         </a>

@@ -32,29 +32,18 @@ test.describe('Phase 4A Sections & Primitives', () => {
     await expect(aboutSection.getByText('Automated CI Gates')).toBeVisible();
     await expect(aboutSection.getByText('Resilient Fallbacks')).toBeVisible();
 
-    // 3. Experience section: shipped software timeline & Today marker
-    const expSection = page.locator('#experience');
-    await expect(expSection).toBeVisible();
-    await expect(expSection.getByText('Today')).toBeVisible();
-    await expect(expSection.getByText('Building · Shipped Software')).toBeVisible();
-    await expect(expSection.getByText('Nexus AI Workspace')).toBeVisible();
+    // 3. Credentials section: Education & Certifications
+    const credentialsBlock = page.locator('#credentials');
+    await expect(credentialsBlock).toBeVisible();
+    await expect(credentialsBlock.getByText('Full-Stack Web Development Certification')).toBeVisible();
 
-    // 4. Stack section: tablist keyboard navigation & SVG logos
+    // 4. Stack section: 4 grouped categories & SVG logos
     const stackSection = page.locator('#skills');
     await expect(stackSection).toBeVisible();
-    const tablist = stackSection.getByRole('tablist');
-    await expect(tablist).toBeVisible();
-
-    const allTab = stackSection.getByRole('tab', { name: 'All Technologies' });
-    const backendTab = stackSection.getByRole('tab', { name: 'Backend & Systems' });
-    await expect(allTab).toHaveAttribute('aria-selected', 'true');
-
-    // Keyboard navigation on tabs
-    await allTab.focus();
-    await page.keyboard.press('ArrowRight');
-    await expect(backendTab).toHaveAttribute('aria-selected', 'true');
-    await page.keyboard.press('ArrowLeft');
-    await expect(allTab).toHaveAttribute('aria-selected', 'true');
+    await expect(stackSection.getByRole('heading', { name: 'Backend' })).toBeVisible();
+    await expect(stackSection.getByRole('heading', { name: 'Database' })).toBeVisible();
+    await expect(stackSection.getByRole('heading', { name: 'Frontend' })).toBeVisible();
+    await expect(stackSection.getByRole('heading', { name: 'Tooling' })).toBeVisible();
 
     // Verify Monogram fallback for Inngest
     await expect(stackSection.getByText('IN', { exact: true })).toBeVisible();

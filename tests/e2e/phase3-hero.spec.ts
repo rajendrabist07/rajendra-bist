@@ -41,7 +41,7 @@ test.describe('Phase 3 Hero, Navigation & Intro Tests', () => {
     await expect(pitch).toBeVisible();
 
     // CTAs
-    const viewProjectsBtn = page.locator('#home a[href="#projects"]');
+    const viewProjectsBtn = page.locator('#home').getByRole('link', { name: 'View projects' });
     await expect(viewProjectsBtn).toBeVisible();
     const resumeBtn = page.locator('#home a[href="/resume/Rajendra_Bist_Full_Stack_Developer.pdf"]');
     await expect(resumeBtn).toBeVisible();
@@ -61,9 +61,9 @@ test.describe('Phase 3 Hero, Navigation & Intro Tests', () => {
       expect(portraitBounding.width).toBeLessThanOrEqual(405);
     }
 
-    // Two real Annotation chips
+    // Availability & location pill
     await expect(page.locator('#home').getByText('Available immediately').first()).toBeVisible();
-    await expect(page.locator('#home').getByText(PORTFOLIO_CONFIG.identity.timezoneChip)).toBeVisible();
+    await expect(page.locator('#home').getByText('Delhi NCR / remote').first()).toBeVisible();
 
     // Static SSR role line checks
     await expect(page.locator('#home').getByText(PORTFOLIO_CONFIG.roleLabel).first()).toBeVisible();

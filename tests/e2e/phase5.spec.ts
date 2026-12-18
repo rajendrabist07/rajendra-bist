@@ -20,7 +20,7 @@ test.describe('Phase 5 Contact Hub, Footer, Case Studies, and Notes', () => {
     await expect(contactSection).toBeVisible();
     await expect(contactSection.getByText('Send a role or a problem.')).toBeVisible();
     await expect(contactSection.getByText(/Available immediately/i)).toBeVisible();
-    await expect(contactSection.getByText(/New Delhi · IST/i)).toBeVisible();
+    await expect(contactSection.getByText(/Based in New Delhi \(IST\)/i)).toBeVisible();
 
     // Verify copy email button
     const copyEmailBtn = contactSection.getByRole('button', { name: /copy email/i });

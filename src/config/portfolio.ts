@@ -32,12 +32,12 @@ const DEVGUARD_SHA = '7bd7b2333d3ef942fc2f3056d2e3eded322df44b';
 const SOVEREIGN_SHA = 'd3d7231c1494a1e7aec12c86004c0c189324a4f6';
 
 export const PORTFOLIO_CONFIG = {
-  roleLabel: 'Full-Stack Software Engineer' as const,
+  roleLabel: 'Backend-focused Full-Stack Developer' as const,
   identity: {
     name: 'Rajendra Bist',
     shortName: 'Rajendra',
     monogram: 'RB',
-    roleLabel: 'Full-Stack Software Engineer' as const,
+    roleLabel: 'Backend-focused Full-Stack Developer' as const,
     location: 'New Delhi, India',
     city: 'New Delhi',
     region: 'Delhi NCR',
@@ -67,25 +67,38 @@ export const PORTFOLIO_CONFIG = {
   site: {
     url: 'https://www.bistrajendra.com.np',
     name: 'Rajendra Bist Portfolio',
-    title: 'Rajendra Bist | Full-Stack Software Engineer',
+    title: 'Rajendra Bist | Node.js Backend & Full-Stack Developer',
     description:
-      'Full-Stack Software Engineer building Next.js, TypeScript, Node.js, and PostgreSQL apps. Available immediately in Delhi NCR / remote.',
-    ogAlt: 'Rajendra Bist — Full-Stack Software Engineer Portfolio Preview',
+      'Backend-focused Full-Stack Developer building Next.js, TypeScript, Node.js, and PostgreSQL apps. Available immediately in Delhi NCR / remote.',
+    ogAlt: 'Rajendra Bist — Backend-focused Full-Stack Developer Portfolio Preview',
     ogStackSummary: 'Next.js · TypeScript · Node.js · PostgreSQL',
   },
   bio: {
     heroPitch:
-      'I build multi-tenant web backends, PostgreSQL row-level security schemas, and deterministic AI workflows with Next.js, TypeScript, and Node.js.',
+      'I build multi-tenant backends with PostgreSQL row-level security, validated APIs, and AI features that keep working when the model provider is down.',
     aboutParagraphs: [
-      'I am a Full-Stack Software Engineer in New Delhi building web applications from PostgreSQL schema design and row-level security to API validation, authentication, and CI/CD—centered on Node.js, TypeScript, PostgreSQL, Next.js, and React.',
-      'I have shipped Nexus AI Workspace (a multi-tenant AI workspace with chunked document ingestion, role-based access control, and credit metering) and DevGuard AI (a GitHub PR review App backed by AST rules and OSV.dev CVE checks), alongside Sovereign (a multi-tenant workflow platform in active development).',
-      'I focus on failure-mode resilience: runtime Zod schema validation, reversible migrations, delimiter-isolated model prompts, and deterministic fallbacks when external APIs fail. With a completed 6-month Full-Stack Web Development Certification (Aug 2025 – Jan 2026), I am available immediately in Delhi NCR or remote, and legally eligible to work in India without sponsorship under the 1950 Indo-Nepal Treaty.',
+      "I'm a backend-focused full-stack developer in New Delhi. I work mostly with Node.js, TypeScript and PostgreSQL, and I care about the parts that break in production: tenant data isolation, input validation, and what happens when an outside API fails.",
+      "My three projects show this. Sovereign (still in development) separates each customer's data at the database level using PostgreSQL row-level security. DevGuard AI reviews GitHub pull requests with static security checks first and an AI model second. Nexus AI Workspace is a multi-tenant workspace with role-based access and credit metering.",
+      'I finished a six-month full-stack certification at Vcare Technical Institute in January 2026 and can join immediately, in Delhi NCR or remotely.',
     ] as [string, string, string],
     identityFocus: ['Node.js', 'TypeScript', 'PostgreSQL', 'Next.js'],
     proofStats: [
       '3 deployed projects',
       '10 RLS-protected tables',
       '13 CWE AST rules',
+    ],
+    proofLinks: [
+      { label: 'Live demos', href: '#projects', external: false },
+      {
+        label: 'RLS migration (SQL)',
+        href: `https://github.com/rajendrabist07/sovereign/blob/${SOVEREIGN_SHA}/packages/db/prisma/migrations/20261002111243_enable_rls/migration.sql#L1-L40`,
+        external: true,
+      },
+      {
+        label: 'Tests & CI',
+        href: 'https://github.com/rajendrabist07/rajendra-bist/actions/workflows/ci.yml',
+        external: true,
+      },
     ],
   },
   engineeringSteps: [
@@ -111,7 +124,7 @@ export const PORTFOLIO_CONFIG = {
       number: '04',
       title: 'Resilient Fallbacks',
       description: 'Multi-provider model fallback routing and deterministic local modes.',
-      evidence: 'DevGuard router.ts · Nexus lib/ai/providers.ts',
+      evidence: 'DevGuard resilient-provider.ts · Nexus lib/ai/providers.ts',
     },
   ],
   education: [
@@ -137,7 +150,7 @@ export const PORTFOLIO_CONFIG = {
   ],
   experience: [
     {
-      role: 'Full-Stack Software Engineer',
+      role: 'Independent project · Sole author',
       org: 'Nexus AI Workspace',
       timeframe: 'Jul 2026 – Dec 2026',
       summary:
@@ -145,7 +158,7 @@ export const PORTFOLIO_CONFIG = {
       evidenceUrl: `https://github.com/rajendrabist07/nexus-ai-workspace/commit/${NEXUS_SHA}`,
     },
     {
-      role: 'Full-Stack Software Engineer',
+      role: 'Independent project · Sole author',
       org: 'DevGuard AI',
       timeframe: 'Jul 2026 – Aug 2026',
       summary:
@@ -153,11 +166,11 @@ export const PORTFOLIO_CONFIG = {
       evidenceUrl: `https://github.com/rajendrabist07/dev-guard-ai/commit/${DEVGUARD_SHA}`,
     },
     {
-      role: 'Full-Stack Software Engineer',
+      role: 'Independent project · Sole author',
       org: 'Sovereign (In Development)',
       timeframe: 'Oct 2026 – Present',
       summary:
-        'Engineering a multi-tenant B2B workflow platform in a Turborepo monorepo with fail-closed PostgreSQL FORCE ROW LEVEL SECURITY across 9 tables and Inngest approval gates.',
+        'Engineering a multi-tenant B2B workflow platform in a Turborepo monorepo with fail-closed PostgreSQL FORCE ROW LEVEL SECURITY across 10 tables (9 tenant-scoped + users) and Inngest approval gates.',
       evidenceUrl: `https://github.com/rajendrabist07/sovereign/commit/${SOVEREIGN_SHA}`,
     },
   ],
@@ -172,7 +185,7 @@ export const PORTFOLIO_CONFIG = {
       id: 'availability',
       question: 'What roles and locations is Rajendra available for?',
       answer:
-        'He is available immediately for full-time SDE-1 and Full-Stack Software Engineer roles in Delhi NCR (onsite or hybrid) as well as remote engineering teams.',
+        'He is available immediately for full-time SDE-1 and Backend-focused Full-Stack Developer roles in Delhi NCR (onsite or hybrid) as well as remote engineering teams.',
     },
     {
       id: 'nexus-ai-workspace',
@@ -190,7 +203,7 @@ export const PORTFOLIO_CONFIG = {
       id: 'sovereign-rls',
       question: 'How does Sovereign isolate multi-tenant organization data?',
       answer:
-        'Sovereign enforces PostgreSQL FORCE ROW LEVEL SECURITY across 9 tenant-scoped tables so queries fail closed when app.tenant_id is unset, paired with an audit_log table that is append-only for the app_user database role and resumable Inngest approvals.',
+        'Sovereign enforces PostgreSQL FORCE ROW LEVEL SECURITY across 10 tables (9 tenant-scoped + users) so queries fail closed when app.tenant_id or app.clerk_id is unset, paired with an audit_log table that is append-only for the app_user database role and resumable Inngest approvals.',
     },
   ],
   caseStudies: [
@@ -375,7 +388,7 @@ export const PORTFOLIO_CONFIG = {
         {
           label: 'Model Failover Router',
           value: '3-tier router (Groq -> Gemini -> AST rules)',
-          source: `https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/${DEVGUARD_SHA}/lib/agent/router.ts`,
+          source: `https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/${DEVGUARD_SHA}/lib/agent/providers/resilient-provider.ts`,
           verifiedOn: '2026-12-02',
         },
         {
@@ -455,12 +468,12 @@ export const PORTFOLIO_CONFIG = {
         problem:
           'Application-level WHERE tenant_id filters risk cross-tenant leaks if a query slips, and long agent runs lose state on timeouts.',
         resilience:
-          'PostgreSQL FORCE ROW LEVEL SECURITY across 9 tables fails closed when app.tenant_id is unset; append-only audit_log for app_user + Inngest approvals.',
+          'PostgreSQL FORCE ROW LEVEL SECURITY across 10 tables (9 tenant-scoped + users) fails closed when app.tenant_id or app.clerk_id is unset; append-only audit_log for app_user + Inngest approvals.',
         outcome:
           'Database-layer tenant isolation and resumable human-in-the-loop workflow orchestration in a Turborepo monorepo (In Development).',
       },
       constraints: [
-        'Tenant isolation is enforced at the database layer with PostgreSQL FORCE ROW LEVEL SECURITY on 9 tenant-scoped tables.',
+        'Tenant isolation is enforced at the database layer with PostgreSQL FORCE ROW LEVEL SECURITY on 10 tables (9 tenant-scoped + users).',
         'Agent workflows are resumable and support human-in-the-loop approvals before sensitive actions.',
         'LLM tool outputs are schema-validated before modifying persistent state.',
       ],
@@ -474,7 +487,7 @@ export const PORTFOLIO_CONFIG = {
         'Automated end-to-end integration tests across all approval and quota flows.',
       ],
       builtBullets: [
-        'PostgreSQL FORCE ROW LEVEL SECURITY across 9 tenant-scoped tables, failing closed when app.tenant_id is unset.',
+        'PostgreSQL FORCE ROW LEVEL SECURITY across 10 tables (9 tenant-scoped + users), failing closed when app.tenant_id or app.clerk_id is unset.',
         'Workflow execution with Inngest step functions and human-in-the-loop approvals that pause runs until authorized in the UI.',
         'Append-only audit_log for the app_user role enforced by database migration revoking UPDATE, DELETE, and TRUNCATE.',
       ],
@@ -538,14 +551,14 @@ export const PORTFOLIO_CONFIG = {
           'Next.js 16 + Clerk authenticates operator and attaches tenant context.',
           'tRPC API validates request payloads with Zod schemas.',
           'Inngest runs durable steps and pauses at step.waitForEvent for approvals.',
-          'PostgreSQL enforces FORCE ROW LEVEL SECURITY across 9 tenant tables.',
+          'PostgreSQL enforces FORCE ROW LEVEL SECURITY across 10 tables (9 tenant-scoped + users).',
           'Agent Loop executes bounded tool calls with <untrusted> input wrapping.',
         ],
         nodes: [
           { id: 'client', label: 'Browser Client', sublabel: 'Approvals UI', type: 'client', tooltip: 'Next.js operator & approval dashboard', x: 8, y: 38 },
           { id: 'trpc', label: 'Next.js + tRPC', sublabel: 'Clerk & Zod', type: 'service', tooltip: 'Typed API boundary with Clerk org session', x: 28, y: 38 },
           { id: 'inngest', label: 'Inngest Queue', sublabel: 'step.waitForEvent', type: 'queue', tooltip: 'Durable background steps & human approval pause', x: 50, y: 38 },
-          { id: 'postgres', label: 'PostgreSQL', sublabel: 'FORCE RLS (9 tables)', type: 'database', tooltip: 'Fail-closed row-level security & append-only audit_log', x: 72, y: 38 },
+          { id: 'postgres', label: 'PostgreSQL', sublabel: 'FORCE RLS (10 tables)', type: 'database', tooltip: 'Fail-closed row-level security & append-only audit_log', x: 72, y: 38 },
           { id: 'agent', label: 'Agent Loop', sublabel: 'Bounded Tool Calls', type: 'ai', tooltip: 'Groq tool-calling loop with hard iteration limits', x: 92, y: 38 },
         ],
         edges: [

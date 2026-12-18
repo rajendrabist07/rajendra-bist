@@ -8,6 +8,7 @@ import { getServerEnv } from "@/lib/env";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { isRequestOriginAllowed } from "@/lib/origin-check";
 import { StreamTagSanitizer } from "@/lib/stream-sanitizer";
+import { evaluatePortfolioChatGrounding } from "@/lib/chat-grounding";
 
 export const maxDuration = 30;
 
@@ -128,6 +129,27 @@ export async function POST(req: NextRequest) {
   const { message, history: rawHistory, sessionId: clientSessionId } = parsed.data;
   const history = rawHistory.slice(-6);
   const sessionId = clientSessionId || requestId;
+
+  // 5b. Deterministic Adversarial & Grounding Guard
+  const groundingCheck = evaluatePortfolioChatGrounding(message);
+  if (groundingCheck.handled && groundingCheck.response) {
+    const encoder = new TextEncoder();
+    const guardedStream = new ReadableStream({
+      start(controller) {
+        controller.enqueue(encoder.encode(groundingCheck.response!));
+        controller.close();
+      },
+    });
+    return new Response(guardedStream, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform",
+        "X-Session-Id": sessionId,
+        "X-Model-Used": "deterministic-grounding-guard",
+      },
+    });
+  }
 
   // 6. Gemini Multi-Model Failover Loop
   const genAI = new GoogleGenerativeAI(env.GEMINI_API_KEY);

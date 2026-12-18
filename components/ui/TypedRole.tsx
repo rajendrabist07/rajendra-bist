@@ -86,7 +86,7 @@ export default function TypedRole() {
 
   return (
     <div
-      className="min-h-[2rem] flex items-center font-mono text-base sm:text-lg text-[--accent] font-medium"
+      className="min-h-[2rem] flex items-center font-mono text-base sm:text-lg text-[var(--accent)] font-medium"
     >
       <span className="sr-only">{PHRASES.join(', ')}</span>
       <span aria-hidden="true" className="inline-block tracking-tight">
@@ -94,7 +94,7 @@ export default function TypedRole() {
       </span>
       <span
         aria-hidden="true"
-        className={`ml-1 inline-block w-2 h-5 bg-[--accent] ${
+        className={`ml-1 inline-block w-2 h-5 bg-[var(--accent)] ${
           isDone ? 'opacity-80' : 'animate-pulse'
         }`}
         style={{ verticalAlign: 'middle' }}

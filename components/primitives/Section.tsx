@@ -16,7 +16,7 @@ export const Section: React.FC<SectionProps> = ({
     <section
       id={id}
       className={`relative w-full py-16 sm:py-24 ${
-        hasDivider ? 'border-t border-[--border-hairline]' : ''
+        hasDivider ? 'border-t border-[var(--border-hairline)]' : ''
       } ${className}`}
       {...props}
     >

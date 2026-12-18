@@ -9,15 +9,15 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <main id="main-content" className="flex min-h-screen flex-col items-center justify-center bg-[--bg-page] px-4 py-32 text-center text-[--text-primary]">
+    <main id="main-content" className="flex min-h-screen flex-col items-center justify-center bg-[var(--bg-page)] px-4 py-32 text-center text-[var(--text-primary)]">
       <Container className="max-w-md">
-        <p className="font-mono text-xs uppercase tracking-widest text-[--accent]">
+        <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
           404 // ROUTE_NOT_FOUND
         </p>
         <h1 className="mt-4 text-4xl sm:text-5xl font-bold tracking-tight">
           System route offline.
         </h1>
-        <p className="mt-4 text-sm leading-relaxed text-[--text-secondary]">
+        <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
           The address you requested does not map to any live service, project case study, or blog entry on this domain.
         </p>
 
@@ -31,7 +31,7 @@ export default function NotFound() {
           </Link>
           <Link
             href="/#projects"
-            className="premium-button-secondary inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold transition-all hover:border-[--accent]"
+            className="premium-button-secondary inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold transition-all hover:border-[var(--accent)]"
           >
             <ArrowLeft size={14} />
             Explore Projects

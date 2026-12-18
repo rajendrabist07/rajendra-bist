@@ -2,12 +2,12 @@ import { z } from 'zod';
 import { PORTFOLIO_CONFIG } from './portfolio.ts';
 
 export const portfolioConfigSchema = z.object({
-  roleLabel: z.literal('Full-Stack Software Engineer'),
+  roleLabel: z.literal('Backend-focused Full-Stack Developer'),
   identity: z.object({
     name: z.string().min(1),
     shortName: z.string().min(1),
     monogram: z.string().min(2).max(4),
-    roleLabel: z.literal('Full-Stack Software Engineer'),
+    roleLabel: z.literal('Backend-focused Full-Stack Developer'),
     location: z.string().min(1),
     city: z.string().min(1),
     region: z.string().min(1),

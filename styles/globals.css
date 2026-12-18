@@ -25,6 +25,12 @@
 
   --color-status-live: var(--status-live);
   --color-status-live-dim: var(--status-live-dim);
+  --color-status-error: var(--status-error);
+  --color-status-error-dim: var(--status-error-dim);
+
+  --shadow-hairline: var(--shadow-hairline);
+  --shadow-soft: var(--shadow-soft);
+  --shadow-raised: var(--shadow-raised);
 
   --font-sans: var(--font-display), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-display), system-ui, -apple-system, sans-serif;

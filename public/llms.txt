@@ -1,6 +1,6 @@
-# Rajendra Bist — Full-Stack Software Engineer
+# Rajendra Bist — Backend-focused Full-Stack Developer
 
-> Full-Stack Software Engineer based in New Delhi, India (Eligible to work in India without sponsorship (1950 Indo-Nepal Treaty); open to Delhi NCR / remote). Full-Stack Software Engineer building Next.js, TypeScript, Node.js, and PostgreSQL apps. Available immediately in Delhi NCR / remote.
+> Backend-focused Full-Stack Developer based in New Delhi, India (Eligible to work in India without sponsorship (1950 Indo-Nepal Treaty); open to Delhi NCR / remote). Backend-focused Full-Stack Developer building Next.js, TypeScript, Node.js, and PostgreSQL apps. Available immediately in Delhi NCR / remote.
 
 - Canonical Portfolio: https://www.bistrajendra.com.np
 - Full AI Index: https://www.bistrajendra.com.np/llms-full.txt

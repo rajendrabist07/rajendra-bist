@@ -18,22 +18,22 @@ export const metadata = {
 
 export default function ProjectsIndexPage() {
   return (
-    <main id="main-content" className="min-h-screen bg-[--bg-page] py-28 sm:py-36 text-[--text-primary]">
+    <main id="main-content" className="min-h-screen bg-[var(--bg-page)] py-28 sm:py-36 text-[var(--text-primary)]">
       <Container>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 font-mono text-xs text-[--text-tertiary] transition-colors hover:text-[--accent] mb-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring]"
+          className="inline-flex items-center gap-2 font-mono text-xs text-[var(--text-tertiary)] transition-colors hover:text-[var(--accent)] mb-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
         >
           <ArrowLeft size={14} />
           Back to Overview
         </Link>
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[--accent] font-semibold">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)] font-semibold">
           Case Files // Shipped Systems
         </p>
         <h1 className="mt-4 text-3xl sm:text-5xl font-bold tracking-tight">
           Systems built around real constraints.
         </h1>
-        <p className="mt-4 text-base sm:text-lg text-[--text-secondary] max-w-2xl leading-relaxed">
+        <p className="mt-4 text-base sm:text-lg text-[var(--text-secondary)] max-w-2xl leading-relaxed">
           Detailed technical specifications, interactive architecture diagrams, decisions, and verifiable repository evidence.
         </p>
 
@@ -42,30 +42,30 @@ export default function ProjectsIndexPage() {
             <Link
               key={study.slug}
               href={`/projects/${study.slug}`}
-              className="group flex flex-col justify-between rounded-[--radius-feature] border border-[--border-hairline] bg-[--bg-surface-1] p-6 transition-all hover:border-[--border-strong] hover:bg-[--bg-surface-2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring]"
+              className="group flex flex-col justify-between rounded-[var(--radius-feature)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-6 transition-all hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span
-                    className={`font-mono text-[11px] px-2 py-0.5 rounded-[--radius-control] border ${
+                    className={`font-mono text-[11px] px-2 py-0.5 rounded-[var(--radius-control)] border ${
                       study.status === 'Live'
-                        ? 'border-[--status-live] text-[--status-live] bg-[--status-live-dim]'
-                        : 'border-[--accent] text-[--accent] bg-[--accent-dim]'
+                        ? 'border-[var(--status-live)] text-[var(--status-live)] bg-[var(--status-live-dim)]'
+                        : 'border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-dim)]'
                     }`}
                   >
                     {study.status === 'Live' ? '● Live' : '◐ In Dev'}
                   </span>
-                  <span className="font-mono text-[11px] text-[--text-tertiary]">{study.timeframe}</span>
+                  <span className="font-mono text-[11px] text-[var(--text-tertiary)]">{study.timeframe}</span>
                 </div>
-                <h2 className="text-xl font-bold tracking-tight text-[--text-primary] group-hover:text-[--accent] transition-colors">
+                <h2 className="text-xl font-bold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
                   {study.title}
                 </h2>
-                <p className="mt-2 text-xs leading-relaxed text-[--text-secondary]">
+                <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                   {study.headline}
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-[--border-hairline] flex items-center justify-between font-mono text-xs text-[--accent]">
+              <div className="mt-6 pt-4 border-t border-[var(--border-hairline)] flex items-center justify-between font-mono text-xs text-[var(--accent)]">
                 <span>Read case file</span>
                 <span className="sr-only">: {study.title}</span>
                 <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />

@@ -90,7 +90,8 @@ export default function Contact() {
     }
 
     setErrors(errs);
-    return Object.keys(errs).length === 0;
+    const firstInvalid = (['name', 'email', 'message'] as const).find((key) => Boolean(errs[key]));
+    return firstInvalid ?? null;
   };
 
   const updateField = (field: keyof typeof form, value: string) => {
@@ -102,9 +103,11 @@ export default function Contact() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!validateForm()) {
+    const firstInvalid = validateForm();
+    if (firstInvalid) {
       setStatus('error');
       setFeedback('Please resolve the highlighted errors below before submitting.');
+      document.getElementById(`contact-${firstInvalid}`)?.focus();
       return;
     }
 
@@ -174,39 +177,217 @@ export default function Contact() {
           description="Available for full-time backend and full-stack software engineering roles (Delhi NCR & Remote)."
         />
 
-        {/* Availability & Timezone Badges */}
+        {/* Single Status Pill + Small Location Text */}
         <div className="mt-4 flex flex-wrap items-center gap-3 font-sans text-xs">
-          <span className="inline-flex items-center gap-2 rounded-[--radius-control] border border-[--status-live]/30 bg-[--status-live-dim] px-3 py-1 text-[--status-live] font-medium">
-            <span className="h-2 w-2 rounded-full bg-[--status-live] animate-pulse" />
+          <span className="inline-flex items-center gap-2 rounded-[var(--radius-pill)] border border-[var(--status-live)]/30 bg-[var(--status-live-dim)] px-3 py-1 text-[var(--status-live)] font-medium">
+            <span className="h-2 w-2 rounded-full bg-[var(--status-live)] animate-pulse" aria-hidden="true" />
             {PERSONAL.availability.formatted}
           </span>
-          <span className="rounded-[--radius-control] border border-[--line-hair] bg-[--bg-surface-2] px-3 py-1 text-[--text-tertiary]">
-            New Delhi · IST (UTC+5:30)
+          <span className="text-xs text-[var(--text-tertiary)]">
+            Based in New Delhi (IST)
           </span>
         </div>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-          {/* Left Column: Form with Accessible Inline Errors & Summary */}
+        <div className="mt-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] items-stretch">
+          {/* Left Column: Contact Details + Work Authorization */}
+          <div className="flex flex-col justify-between gap-4 h-full font-mono text-xs">
+            <div className="space-y-3">
+              {/* Email Card with Direct Copy Button */}
+              <div className="rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)]">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
+                      <Mail size={16} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs uppercase text-[var(--text-tertiary)]">
+                        Direct Email
+                      </p>
+                      <a
+                        href={`mailto:${PERSONAL.email}`}
+                        className="truncate block font-medium text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors text-xs"
+                      >
+                        {PERSONAL.email}
+                      </a>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => copyToClipboard(PERSONAL.email, 'email')}
+                    aria-label="Copy email address"
+                    className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
+                  >
+                    {copiedKey === 'email' ? (
+                      <>
+                        <Check size={12} className="text-[var(--status-live)]" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={12} />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* Phone Card with Click-to-Reveal + Copy */}
+              <div className="rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)]">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
+                      <Phone size={16} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs uppercase text-[var(--text-tertiary)]">
+                        Direct Phone
+                      </p>
+                      {phoneRevealed ? (
+                        <a
+                          href={`tel:${PERSONAL.phone.replace(/\s+/g, '')}`}
+                          className="truncate block font-medium text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors text-xs"
+                        >
+                          {PERSONAL.phone}
+                        </a>
+                      ) : (
+                        <p className="text-xs text-[var(--text-secondary)]">
+                          +91 8700 ••••••
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  {phoneRevealed ? (
+                    <button
+                      type="button"
+                      onClick={() => copyToClipboard(PERSONAL.phone, 'phone')}
+                      aria-label="Copy phone number"
+                      className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
+                    >
+                      {copiedKey === 'phone' ? (
+                        <>
+                          <Check size={12} className="text-[var(--status-live)]" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy size={12} />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setPhoneRevealed(true)}
+                      aria-label="Reveal full phone number"
+                      className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
+                    >
+                      <Eye size={12} />
+                      <span>Reveal</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* LinkedIn Direct Link */}
+              <a
+                href={PERSONAL.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-h-[44px] items-center justify-between rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
+                    <Linkedin size={16} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs uppercase text-[var(--text-tertiary)]">
+                      Professional Profile
+                    </p>
+                    <p className="truncate font-medium text-[var(--text-primary)] text-xs group-hover:text-[var(--accent)] transition-colors">
+                      {PERSONAL.linkedin.replace('https://www.', '')}
+                    </p>
+                  </div>
+                </div>
+                <ExternalLink size={14} className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors" />
+              </a>
+
+              {/* GitHub Direct Link */}
+              <a
+                href={PERSONAL.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-h-[44px] items-center justify-between rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
+                    <Github size={16} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs uppercase text-[var(--text-tertiary)]">
+                      Code Repositories
+                    </p>
+                    <p className="truncate font-medium text-[var(--text-primary)] text-xs group-hover:text-[var(--accent)] transition-colors">
+                      github.com/rajendrabist07
+                    </p>
+                  </div>
+                </div>
+                <ExternalLink size={14} className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors" />
+              </a>
+
+              {/* Resume Download Link */}
+              <a
+                href={PERSONAL.resumeUrl}
+                download="Rajendra_Bist_Full_Stack_Developer.pdf"
+                className="group flex min-h-[44px] items-center justify-between rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
+                    <Download size={16} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs uppercase text-[var(--text-tertiary)]">
+                      Resume (PDF)
+                    </p>
+                    <p className="truncate font-medium text-[var(--text-primary)] text-xs group-hover:text-[var(--accent)] transition-colors">
+                      Download resume (PDF)
+                    </p>
+                  </div>
+                </div>
+                <Download size={14} className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors" />
+              </a>
+            </div>
+
+            {/* Work Authorization: one line under contact details */}
+            <p className="font-sans text-xs text-[var(--text-tertiary)] leading-relaxed pt-2 border-t border-[var(--line-hair)]">
+              <span className="font-semibold text-[var(--text-secondary)]">Work Authorization: </span>
+              {PERSONAL.workAuthorization}
+            </p>
+          </div>
+
+          {/* Right Column: Form titled "Send a message" */}
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="rounded-[--radius-card] border border-[--line-soft] bg-[--bg-surface-1] p-6 shadow-xl [box-shadow:var(--inner-highlight)] sm:p-8"
+            className="h-full flex flex-col justify-between rounded-[var(--radius-card)] border border-[var(--line-soft)] bg-[var(--bg-surface-1)] p-6 shadow-xl [box-shadow:var(--inner-highlight)] sm:p-8"
           >
-            <div className="flex items-center justify-between border-b border-[--line-hair] pb-4 font-sans text-xs">
-              <span className="font-bold text-[--text-primary]">
-                Direct Message Dispatch
-              </span>
-              <span className="text-[--text-tertiary] text-[11px]">
-                Direct to inbox
-              </span>
-            </div>
+            <div>
+              <div className="flex items-center justify-between border-b border-[var(--line-hair)] pb-4 font-sans text-xs">
+                <span className="font-bold text-[var(--text-primary)]">
+                  Send a message
+                </span>
+                <span className="text-[var(--text-tertiary)] text-xs">
+                  Direct to inbox
+                </span>
+              </div>
 
             {/* Error Summary Alert */}
             {status === 'error' && feedback && (
               <div
                 role="alert"
                 aria-live="assertive"
-                className="mt-6 flex items-start gap-2.5 rounded-[--radius-control] border border-red-500/40 bg-red-500/10 p-3.5 font-mono text-xs text-red-700 dark:text-red-400 font-medium"
+                className="mt-6 flex items-start gap-2.5 rounded-[var(--radius-control)] border border-red-500/40 bg-red-500/10 p-3.5 font-mono text-xs text-red-700 dark:text-red-400 font-medium"
               >
                 <AlertCircle size={16} className="shrink-0 mt-0.5" />
                 <span>
@@ -230,7 +411,7 @@ export default function Contact() {
               <div
                 role="status"
                 aria-live="polite"
-                className="mt-6 flex items-start gap-2.5 rounded-[--radius-control] border border-[--status-live] bg-[--status-live-dim] p-3.5 font-mono text-xs text-[--status-live]"
+                className="mt-6 flex items-start gap-2.5 rounded-[var(--radius-control)] border border-[var(--status-live)] bg-[var(--status-live-dim)] p-3.5 font-mono text-xs text-[var(--status-live)]"
               >
                 <CheckCircle2 size={16} className="shrink-0 mt-0.5" />
                 <span>{feedback}</span>
@@ -251,7 +432,7 @@ export default function Contact() {
             <div className="mt-6 space-y-5 font-mono text-xs">
               {/* Name Field */}
               <div>
-                <label htmlFor="contact-name" className="block font-medium text-[--text-secondary]">
+                <label htmlFor="contact-name" className="block font-medium text-[var(--text-secondary)]">
                   FULL NAME *
                 </label>
                 <input
@@ -261,14 +442,14 @@ export default function Contact() {
                   onChange={(e) => updateField('name', e.target.value)}
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                  className={`mt-1.5 w-full rounded-[--radius-control] border bg-[--bg-surface-2] px-4 py-3 text-sm text-[--text-primary] outline-none transition-all placeholder:text-[--text-tertiary] focus:border-[--accent] focus:ring-1 focus:ring-[--focus-ring] ${
-                    errors.name ? 'border-red-500/80 ring-1 ring-red-500/40' : 'border-[--border-hairline]'
+                  className={`mt-1.5 w-full rounded-[var(--radius-control)] border bg-[var(--bg-surface-2)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition-all placeholder:text-[var(--text-tertiary)] focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--focus-ring)] ${
+                    errors.name ? 'border-red-500/80 ring-1 ring-red-500/40' : 'border-[var(--border-hairline)]'
                   }`}
-                  placeholder="e.g. Alex Mercer"
+                  placeholder="Your name"
                   required
                 />
                 {errors.name && (
-                  <p id="contact-name-error" className="mt-1.5 text-[11px] text-red-700 dark:text-red-400 font-medium">
+                  <p id="contact-name-error" className="mt-1.5 text-xs text-red-700 dark:text-red-400 font-medium">
                     {errors.name}
                   </p>
                 )}
@@ -276,7 +457,7 @@ export default function Contact() {
 
               {/* Email Field */}
               <div>
-                <label htmlFor="contact-email" className="block font-medium text-[--text-secondary]">
+                <label htmlFor="contact-email" className="block font-medium text-[var(--text-secondary)]">
                   EMAIL ADDRESS *
                 </label>
                 <input
@@ -287,14 +468,14 @@ export default function Contact() {
                   onChange={(e) => updateField('email', e.target.value)}
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                  className={`mt-1.5 w-full rounded-[--radius-control] border bg-[--bg-surface-2] px-4 py-3 text-sm text-[--text-primary] outline-none transition-all placeholder:text-[--text-tertiary] focus:border-[--accent] focus:ring-1 focus:ring-[--focus-ring] ${
-                    errors.email ? 'border-red-500/80 ring-1 ring-red-500/40' : 'border-[--border-hairline]'
+                  className={`mt-1.5 w-full rounded-[var(--radius-control)] border bg-[var(--bg-surface-2)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition-all placeholder:text-[var(--text-tertiary)] focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--focus-ring)] ${
+                    errors.email ? 'border-red-500/80 ring-1 ring-red-500/40' : 'border-[var(--border-hairline)]'
                   }`}
-                  placeholder="alex@company.com"
+                  placeholder="you@company.com"
                   required
                 />
                 {errors.email && (
-                  <p id="contact-email-error" className="mt-1.5 text-[11px] text-red-700 dark:text-red-400 font-medium">
+                  <p id="contact-email-error" className="mt-1.5 text-xs text-red-700 dark:text-red-400 font-medium">
                     {errors.email}
                   </p>
                 )}
@@ -302,7 +483,7 @@ export default function Contact() {
 
               {/* Message Field */}
               <div>
-                <label htmlFor="contact-message" className="block font-medium text-[--text-secondary]">
+                <label htmlFor="contact-message" className="block font-medium text-[var(--text-secondary)]">
                   MESSAGE / ROLE BRIEF *
                 </label>
                 <textarea
@@ -313,201 +494,41 @@ export default function Contact() {
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? 'contact-message-error' : undefined}
                   rows={5}
-                  className={`mt-1.5 w-full resize-none rounded-[--radius-control] border bg-[--bg-surface-2] px-4 py-3 text-sm text-[--text-primary] outline-none transition-all placeholder:text-[--text-tertiary] focus:border-[--accent] focus:ring-1 focus:ring-[--focus-ring] ${
-                    errors.message ? 'border-red-500/80 ring-1 ring-red-500/40' : 'border-[--border-hairline]'
+                  className={`mt-1.5 w-full resize-none rounded-[var(--radius-control)] border bg-[var(--bg-surface-2)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition-all placeholder:text-[var(--text-tertiary)] focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--focus-ring)] ${
+                    errors.message ? 'border-red-500/80 ring-1 ring-red-500/40' : 'border-[var(--border-hairline)]'
                   }`}
-                  placeholder="Detail the engineering team, role requirements, or architectural challenges..."
+                  placeholder="Role, team, or project details..."
                   required
                 />
                 {errors.message && (
-                  <p id="contact-message-error" className="mt-1.5 text-[11px] text-red-700 dark:text-red-400 font-medium">
+                  <p id="contact-message-error" className="mt-1.5 text-xs text-red-700 dark:text-red-400 font-medium">
                     {errors.message}
                   </p>
                 )}
               </div>
             </div>
 
-            {/* Action Buttons: Primary Send & Secondary Resume */}
-            <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <button
-                type="submit"
-                disabled={status === 'sending'}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-[--radius-control] bg-[--accent] px-5 py-3.5 font-sans text-xs font-semibold text-[--accent-ink] transition-all hover:brightness-105 active:scale-95 disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring]"
-              >
-                <Send size={14} />
-                <span>{status === 'sending' ? 'Dispatching...' : 'Send message'}</span>
-              </button>
-
-              <a
-                href={PERSONAL.resumeUrl}
-                download="Rajendra_Bist_Full_Stack_Developer.pdf"
-                className="inline-flex items-center justify-center gap-2 rounded-[--radius-control] border border-[--line-soft] bg-[--bg-surface-2] px-4 py-3.5 font-sans text-xs font-medium text-[--text-secondary] transition-all hover:text-[--text-primary] hover:border-[--accent] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring]"
-              >
-                <Download size={14} className="text-[--accent]" />
-                <span>Download resume (PDF)</span>
-              </a>
             </div>
 
-            {/* Privacy & Retention Disclosure */}
-            <p className="mt-3 text-[11px] text-[--text-tertiary] text-center sm:text-left">
-              I keep messages for 90 days, then they are deleted automatically.
-            </p>
+            <div>
+              {/* Action Button: Primary Send */}
+              <div className="mt-6">
+                <button
+                  type="submit"
+                  disabled={status === 'sending'}
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[var(--radius-control)] bg-[var(--accent)] px-5 py-3 font-sans text-xs font-semibold text-[var(--accent-ink)] transition-all hover:brightness-105 active:scale-95 disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                >
+                  <Send size={14} />
+                  <span>{status === 'sending' ? 'Dispatching...' : 'Send message'}</span>
+                </button>
+              </div>
+
+              {/* Privacy & Retention Disclosure */}
+              <p className="mt-3 text-xs text-[var(--text-tertiary)] text-center sm:text-left">
+                I keep messages for 90 days, then they are deleted automatically.
+              </p>
+            </div>
           </form>
-
-          {/* Right Column: Direct Contact Hub Cards */}
-          <div className="flex flex-col justify-between gap-4 font-mono text-xs">
-            <div className="space-y-3.5">
-              {/* Email Card with Direct Copy Button */}
-              <div className="rounded-[--radius-card] border border-[--border-hairline] bg-[--bg-surface-1] p-4 transition-all hover:border-[--border-strong]">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[--radius-control] border border-[--border-hairline] bg-[--bg-surface-2] text-[--accent]">
-                      <Mail size={16} />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[10px] uppercase text-[--text-tertiary]">
-                        Direct Email
-                      </p>
-                      <a
-                        href={`mailto:${PERSONAL.email}`}
-                        className="truncate block font-medium text-[--text-primary] hover:text-[--accent] transition-colors text-xs"
-                      >
-                        {PERSONAL.email}
-                      </a>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => copyToClipboard(PERSONAL.email, 'email')}
-                    aria-label="Copy email address"
-                    className="inline-flex items-center gap-1.5 rounded-[--radius-control] border border-[--border-hairline] bg-[--bg-surface-2] px-2.5 py-1.5 text-[11px] text-[--text-secondary] hover:text-[--text-primary] hover:border-[--border-strong] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[--focus-ring] cursor-pointer"
-                  >
-                    {copiedKey === 'email' ? (
-                      <>
-                        <Check size={12} className="text-[--status-live]" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy size={12} />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              {/* Phone Card with Click-to-Reveal and Copy */}
-              <div className="rounded-[--radius-card] border border-[--border-hairline] bg-[--bg-surface-1] p-4 transition-all hover:border-[--border-strong]">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[--radius-control] border border-[--border-hairline] bg-[--bg-surface-2] text-[--accent]">
-                      <Phone size={16} />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[10px] uppercase text-[--text-tertiary]">
-                        Direct Phone
-                      </p>
-                      {phoneRevealed ? (
-                        <a
-                          href={`tel:${PERSONAL.phone.replace(/\s+/g, '')}`}
-                          className="truncate block font-medium text-[--text-primary] hover:text-[--accent] transition-colors text-xs"
-                        >
-                          {PERSONAL.phone}
-                        </a>
-                      ) : (
-                        <p className="text-xs text-[--text-secondary]">
-                          +91 8700 ••••••
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                  {phoneRevealed ? (
-                    <button
-                      type="button"
-                      onClick={() => copyToClipboard(PERSONAL.phone, 'phone')}
-                      aria-label="Copy phone number"
-                      className="inline-flex items-center gap-1.5 rounded-[--radius-control] border border-[--border-hairline] bg-[--bg-surface-2] px-2.5 py-1.5 text-[11px] text-[--text-secondary] hover:text-[--text-primary] hover:border-[--border-strong] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[--focus-ring] cursor-pointer"
-                    >
-                      {copiedKey === 'phone' ? (
-                        <>
-                          <Check size={12} className="text-[--status-live]" />
-                          <span>Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy size={12} />
-                          <span>Copy</span>
-                        </>
-                      )}
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setPhoneRevealed(true)}
-                      aria-label="Reveal full phone number"
-                      className="inline-flex items-center gap-1.5 rounded-[--radius-control] border border-[--border-hairline] bg-[--bg-surface-2] px-2.5 py-1.5 text-[11px] text-[--text-secondary] hover:text-[--text-primary] hover:border-[--border-strong] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[--focus-ring] cursor-pointer"
-                    >
-                      <Eye size={12} />
-                      <span>Reveal</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {/* LinkedIn Direct Link */}
-              <a
-                href={PERSONAL.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-[--radius-card] border border-[--border-hairline] bg-[--bg-surface-1] p-4 transition-all hover:border-[--border-strong]"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[--radius-control] border border-[--border-hairline] bg-[--bg-surface-2] text-[--accent]">
-                    <Linkedin size={16} />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-[10px] uppercase text-[--text-tertiary]">
-                      Professional Profile
-                    </p>
-                    <p className="truncate font-medium text-[--text-primary] text-xs group-hover:text-[--accent] transition-colors">
-                      {PERSONAL.linkedin.replace('https://www.', '')}
-                    </p>
-                  </div>
-                </div>
-                <ExternalLink size={14} className="text-[--text-tertiary] group-hover:text-[--accent] transition-colors" />
-              </a>
-
-              {/* GitHub Direct Link */}
-              <a
-                href={PERSONAL.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-[--radius-card] border border-[--border-hairline] bg-[--bg-surface-1] p-4 transition-all hover:border-[--border-strong]"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[--radius-control] border border-[--border-hairline] bg-[--bg-surface-2] text-[--accent]">
-                    <Github size={16} />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-[10px] uppercase text-[--text-tertiary]">
-                      Code Repositories
-                    </p>
-                    <p className="truncate font-medium text-[--text-primary] text-xs group-hover:text-[--accent] transition-colors">
-                      github.com/rajendrabist07
-                    </p>
-                  </div>
-                </div>
-                <ExternalLink size={14} className="text-[--text-tertiary] group-hover:text-[--accent] transition-colors" />
-              </a>
-            </div>
-
-            {/* Work Authorization Notice */}
-            <div className="rounded-[--radius-card] border border-[--border-hairline] bg-[--bg-surface-2] p-4 text-[11px] text-[--text-tertiary] leading-relaxed">
-              <span className="font-semibold text-[--text-secondary]">Work Authorization: </span>
-              {PERSONAL.workAuthorization}
-            </div>
-          </div>
         </div>
 
         {/* Global Toast Notification */}

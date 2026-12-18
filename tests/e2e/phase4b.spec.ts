@@ -20,22 +20,27 @@ test.describe('Phase 4B Projects & Case Files', () => {
     const projectsSection = page.locator('#projects');
     await expect(projectsSection).toBeVisible();
 
-    // 2. Nexus AI Workspace Case File (Lead)
+    // 2. Nexus AI Workspace Case File (Lead) — expand Details disclosure
     const nexusArticle = page.locator('#project-nexus-ai-workspace');
     await expect(nexusArticle).toBeVisible();
     await expect(nexusArticle.getByText('Featured')).toBeVisible();
+    const nexusDetails = nexusArticle.locator('details').first();
+    await expect(nexusDetails).not.toHaveAttribute('open', '');
+    await nexusDetails.locator('summary').click();
     await expect(nexusArticle.getByText(PORTFOLIO_CONFIG.caseStudies[0].decision.title)).toBeVisible();
     await expect(nexusArticle.getByText('components/ai/copilot-chat.tsx')).toBeVisible();
 
     // 3. DevGuard AI Case File
     const devguardArticle = page.locator('#project-devguard-ai');
     await expect(devguardArticle).toBeVisible();
+    await devguardArticle.locator('details').first().locator('summary').click();
     await expect(devguardArticle.getByText(PORTFOLIO_CONFIG.caseStudies[1].decision.title)).toBeVisible();
     await expect(devguardArticle.getByText('app/dashboard/page.tsx')).toBeVisible();
 
     // 4. Sovereign Case File
     const sovereignArticle = page.locator('#project-sovereign');
     await expect(sovereignArticle).toBeVisible();
+    await sovereignArticle.locator('details').first().locator('summary').click();
     await expect(sovereignArticle.getByText('Database-Level Isolation Over Application-Level Filters')).toBeVisible();
     await expect(sovereignArticle.getByText('apps/web/app/(app)/approvals/page.tsx')).toBeVisible();
 

@@ -38,7 +38,7 @@ function CodeBlock({ language, code }: { language: string; code: string }) {
     <div className="my-4 overflow-hidden rounded-xl border border-white/[0.08] bg-black/40 font-mono text-[13px] shadow-inner">
       <div className="flex items-center justify-between bg-white/[0.02] px-4 py-2 text-xs text-slate-400 border-b border-white/[0.06]">
         <div className="flex items-center gap-1.5 font-medium text-slate-300">
-          <Terminal size={13} className="text-[--accent-primary]" />
+          <Terminal size={13} className="text-[var(--accent-primary)]" />
           <span className="uppercase tracking-wider">{language || 'code'}</span>
         </div>
         <button
@@ -48,8 +48,8 @@ function CodeBlock({ language, code }: { language: string; code: string }) {
         >
           {copied ? (
             <>
-              <Check size={11} className="text-[--accent-primary]" />
-              <span className="text-[--accent-primary]">Copied!</span>
+              <Check size={11} className="text-[var(--accent-primary)]" />
+              <span className="text-[var(--accent-primary)]">Copied!</span>
             </>
           ) : (
             <>
@@ -79,7 +79,7 @@ function parseInline(text: string): React.ReactNode[] {
     }
     if (part.startsWith('`') && part.endsWith('`')) {
       return (
-        <code key={index} className="mx-0.5 rounded bg-white/[0.08] px-1.5 py-0.5 font-mono text-xs text-[--accent-primary]">
+        <code key={index} className="mx-0.5 rounded bg-white/[0.08] px-1.5 py-0.5 font-mono text-xs text-[var(--accent-primary)]">
           {part.slice(1, -1)}
         </code>
       )
@@ -129,7 +129,7 @@ function MarkdownRenderer({ content }: { content: string }) {
               }
               if (trimmedLine.startsWith('#')) {
                 return (
-                  <h2 key={lineIdx} className="text-lg font-bold text-[--accent-secondary] mt-6 mb-3 tracking-tight">
+                  <h2 key={lineIdx} className="text-lg font-bold text-[var(--accent-secondary)] mt-6 mb-3 tracking-tight">
                     {parseInline(trimmedLine.slice(1).trim())}
                   </h2>
                 )
@@ -139,7 +139,7 @@ function MarkdownRenderer({ content }: { content: string }) {
               if (trimmedLine.startsWith('* ') || trimmedLine.startsWith('- ')) {
                 return (
                   <div key={lineIdx} className="flex items-start gap-2.5 pl-2 my-1 text-slate-300">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[--accent-primary] shadow-[0_0_8px_rgba(1,138,190,0.6)]" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-primary)] shadow-[0_0_8px_rgba(1,138,190,0.6)]" />
                     <span className="text-sm leading-relaxed flex-1">
                       {parseInline(trimmedLine.slice(2).trim())}
                     </span>
@@ -152,7 +152,7 @@ function MarkdownRenderer({ content }: { content: string }) {
               if (numMatch) {
                 return (
                   <div key={lineIdx} className="flex items-start gap-2.5 pl-2 my-1 text-slate-300">
-                    <span className="font-mono text-xs font-semibold text-[--accent-primary] mt-0.5 shrink-0">
+                    <span className="font-mono text-xs font-semibold text-[var(--accent-primary)] mt-0.5 shrink-0">
                       {numMatch[1]}.
                     </span>
                     <span className="text-sm leading-relaxed flex-1">
@@ -442,12 +442,12 @@ export default function ChatAgent() {
                 <div className="flex items-center gap-3">
                   <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl premium-button-primary shadow-md">
                     <Bot size={18} />
-                    <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[--bg-primary] bg-[--success] shadow-[0_0_8px_rgba(56,189,248,0.72)]" />
+                    <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[var(--bg-primary)] bg-[var(--success)] shadow-[0_0_8px_rgba(56,189,248,0.72)]" />
                   </span>
                   <div>
                     <div className="flex items-center gap-1.5">
                       <p className="text-sm font-semibold text-white">RB Assistant</p>
-                      <span className="rounded-full bg-[rgba(56,189,248,0.12)] px-1.5 py-0.5 text-[10px] font-medium text-[--success] border border-[rgba(56,189,248,0.25)]">Active</span>
+                      <span className="rounded-full bg-[rgba(56,189,248,0.12)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--success)] border border-[rgba(56,189,248,0.25)]">Active</span>
                     </div>
                     <p className="text-xs text-slate-400">Ask about Rajendra&apos;s architecture & projects</p>
                   </div>
@@ -482,7 +482,7 @@ export default function ChatAgent() {
                   <div className="flex flex-col h-full items-center justify-center text-center space-y-6 py-6 px-4">
                     {/* Empty state welcome card */}
                     <div className="rounded-2xl border border-[rgba(1,138,190,0.3)] bg-gradient-to-b from-[rgba(2,69,122,0.18)] to-transparent p-6 max-w-sm w-full">
-                      <div className="flex flex-col items-center gap-3 text-[--accent-primary] mb-4">
+                      <div className="flex flex-col items-center gap-3 text-[var(--accent-primary)] mb-4">
                         <div className="p-3 rounded-xl bg-[rgba(1,138,190,0.14)] inline-flex">
                           <Sparkles size={24} />
                         </div>
@@ -493,15 +493,15 @@ export default function ChatAgent() {
                       </p>
                       <ul className="mt-4 space-y-2 text-sm text-slate-400 inline-block text-left w-fit mx-auto">
                         <li className="flex items-center gap-2">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[--accent-primary]" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)]" />
                           Multi-tenant <strong>Nexus AI Workspace</strong> on Prisma &amp; Better Auth
                         </li>
                         <li className="flex items-center gap-2">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[--accent-primary]" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)]" />
                           GitHub PR review app <strong>DevGuard AI</strong> with 3-tier failover
                         </li>
                         <li className="flex items-center gap-2">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[--accent-primary]" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)]" />
                           Multi-tenant <strong>Sovereign</strong> SaaS on Postgres RLS
                         </li>
                       </ul>
@@ -530,7 +530,7 @@ export default function ChatAgent() {
                       className={`flex gap-3 ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
                     >
                       {message.role !== 'user' && (
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(1,138,190,0.12)] border border-[rgba(1,138,190,0.25)] text-[--accent-primary] text-xs mt-1">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(1,138,190,0.12)] border border-[rgba(1,138,190,0.25)] text-[var(--accent-primary)] text-xs mt-1">
                           <Bot size={14} />
                         </span>
                       )}
@@ -571,7 +571,7 @@ export default function ChatAgent() {
                               aria-label="Copy response"
                             >
                               {copiedMsgId === message.id ? (
-                                <Check size={13} className="text-[--accent-primary]" />
+                                <Check size={13} className="text-[var(--accent-primary)]" />
                               ) : (
                                 <Copy size={13} />
                               )}
@@ -582,7 +582,7 @@ export default function ChatAgent() {
                               type="button"
                               onClick={() => handleReadAloud(message.id, message.content)}
                               className={`transition-all duration-200 ease-out hover:text-slate-300 active:scale-95 cursor-pointer ${
-                                speakingMsgId === message.id ? 'text-[--accent-primary] animate-pulse' : ''
+                                speakingMsgId === message.id ? 'text-[var(--accent-primary)] animate-pulse' : ''
                               }`}
                               title={speakingMsgId === message.id ? "Stop reading" : "Read aloud"}
                               aria-label={speakingMsgId === message.id ? "Stop reading" : "Read aloud"}
@@ -595,7 +595,7 @@ export default function ChatAgent() {
                               type="button"
                               onClick={() => handleToggleRating(message.id, 'like')}
                               className={`transition-all duration-200 ease-out hover:text-slate-300 active:scale-95 cursor-pointer ${
-                                ratings[message.id] === 'like' ? 'text-[--success] fill-[rgba(56,189,248,0.25)]' : ''
+                                ratings[message.id] === 'like' ? 'text-[var(--success)] fill-[rgba(56,189,248,0.25)]' : ''
                               }`}
                               title="Like response"
                               aria-label="Like response"
@@ -632,7 +632,7 @@ export default function ChatAgent() {
                       </div>
 
                       {message.role === 'user' && (
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(1,138,190,0.18)] border border-[rgba(1,138,190,0.28)] text-[--accent-primary] text-xs mt-1">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(1,138,190,0.18)] border border-[rgba(1,138,190,0.28)] text-[var(--accent-primary)] text-xs mt-1">
                           <User size={14} />
                         </span>
                       )}
@@ -657,7 +657,7 @@ export default function ChatAgent() {
                     value={inputValue}
                     onChange={event => setInputValue(event.target.value)}
                     placeholder="Ask about Rajendra's engineering philosophy..."
-                    className="w-full rounded-2xl border border-[--border] bg-white/[0.035] py-4 pl-5 pr-14 text-[15px] text-slate-100 placeholder-slate-500 outline-none transition-all duration-200 ease-out focus:border-[--accent-primary] focus:bg-white/[0.055] focus:ring-1 focus:ring-[rgba(1,138,190,0.25)] disabled:opacity-50"
+                    className="w-full rounded-2xl border border-[var(--border)] bg-white/[0.035] py-4 pl-5 pr-14 text-[15px] text-slate-100 placeholder-slate-500 outline-none transition-all duration-200 ease-out focus:border-[var(--accent-primary)] focus:bg-white/[0.055] focus:ring-1 focus:ring-[rgba(1,138,190,0.25)] disabled:opacity-50"
                     disabled={isLoading}
                   />
                   <button
@@ -669,7 +669,7 @@ export default function ChatAgent() {
                   </button>
                 </div>
               </form>
-              <p className="px-4 pb-3 pt-0 text-center font-mono text-[10px] text-[--text-tertiary]">
+              <p className="px-4 pb-3 pt-0 text-center font-mono text-[10px] text-[var(--text-tertiary)]">
                 Chats are stored for 30 days to prevent abuse.
               </p>
             </motion.div>

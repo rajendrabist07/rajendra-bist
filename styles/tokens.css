@@ -38,6 +38,13 @@
   /* Live & Status */
   --status-live: #34D399;
   --status-live-dim: rgba(52, 211, 153, 0.12);
+  --status-error: #F87171;
+  --status-error-dim: rgba(248, 113, 113, 0.12);
+
+  /* Elevation System (hairline, soft, raised) */
+  --shadow-hairline: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-raised: 0 18px 48px rgba(0, 0, 0, 0.5);
 
   /* Blueprint Grid */
   --grid-line: rgba(148, 163, 184, 0.05);
@@ -78,6 +85,13 @@
   /* Live & Status */
   --status-live: #065F46;
   --status-live-dim: rgba(6, 95, 70, 0.10);
+  --status-error: #DC2626;
+  --status-error-dim: rgba(220, 38, 38, 0.10);
+
+  /* Elevation System (hairline, soft, raised) */
+  --shadow-hairline: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-raised: 0 18px 48px rgba(15, 23, 42, 0.12);
 
   /* Blueprint Grid */
   --grid-line: rgba(15, 23, 42, 0.04);
@@ -85,13 +99,13 @@
 }
 
 :root {
-  /* Radii — Soft Blueprint (Message 9B) */
-  --radius-control: 8px;
-  --radius-card: 14px;
-  --radius-feature: 20px;
+  /* Radii — Crisp 4px Blueprint Scale */
+  --radius-control: 4px;
+  --radius-card: 4px;
+  --radius-feature: 8px;
   --radius-pill: 999px;
-  --radius-dialog: 16px;
-  --radius-annotation: 6px;
+  --radius-dialog: 4px;
+  --radius-annotation: 4px;
 
   /* Fluid Typography Scale */
   --text-display: clamp(2.5rem, 6vw, 4.2rem);
@@ -105,7 +119,8 @@
 
   /* Motion Physics Tokens */
   --ease-blueprint: cubic-bezier(0.16, 1, 0.3, 1);
-  --duration-micro: 120ms;
-  --duration-standard: 220ms;
-  --duration-flow: 450ms;
+  --duration-micro: 150ms;
+  --duration-panel: 260ms;
+  --duration-standard: 200ms;
+  --duration-flow: 300ms;
 }
