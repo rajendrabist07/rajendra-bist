@@ -74,7 +74,7 @@ export default function ArchitectureDiagram({
           <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
           <span className="font-semibold text-[var(--text-primary)]">Architecture (simplified)</span>
         </div>
-        <span className="text-[var(--text-tertiary)] text-[11px] hidden sm:inline">
+        <span className="text-[var(--text-tertiary)] text-xs hidden sm:inline">
           Interactive Node Map · Click / Hover for Details
         </span>
       </div>
@@ -202,7 +202,7 @@ export default function ArchitectureDiagram({
                       y={isCurved ? (p1.y + p2.y) / 2 - 6 : (p1.y + p2.y) / 2 - 32}
                       textAnchor="middle"
                       fill="var(--text-secondary)"
-                      className="font-mono text-[11px] select-none"
+                      className="font-mono text-xs select-none"
                     >
                       {edge.label}
                     </text>
@@ -260,7 +260,7 @@ export default function ArchitectureDiagram({
                   y="13"
                   textAnchor="middle"
                   fill="var(--text-secondary)"
-                  className="font-mono text-[11px] select-none pointer-events-none"
+                  className="font-mono text-xs select-none pointer-events-none"
                 >
                   {node.sublabel}
                 </text>
@@ -276,13 +276,13 @@ export default function ArchitectureDiagram({
             role="tooltip"
             className="absolute bottom-2 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-xs rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[var(--bg-surface-3)] p-2.5 shadow-xl font-mono text-xs text-[var(--text-secondary)] pointer-events-none z-20 animate-in fade-in zoom-in-95 duration-150"
           >
-            <div className="flex items-center justify-between mb-1 text-[11px] font-bold text-[var(--text-primary)]">
+            <div className="flex items-center justify-between mb-1 text-xs font-bold text-[var(--text-primary)]">
               <span>{activeNode.label}</span>
-              <span className="text-[var(--accent)] uppercase tracking-wider text-[11px]">
+              <span className="text-[var(--accent)] uppercase tracking-wider text-xs">
                 {activeNode.type}
               </span>
             </div>
-            <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
+            <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
               {activeNode.tooltip}
             </p>
           </div>

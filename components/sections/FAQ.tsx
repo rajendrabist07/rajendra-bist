@@ -18,7 +18,7 @@ export default function FAQ() {
           description="Work authorization, availability, and core architectural decisions across production projects."
         />
 
-        <div className="mt-8 space-y-3 max-w-4xl">
+        <div className="mt-8 space-y-3">
           {PORTFOLIO_FAQS.map((item) => (
             <details
               key={item.id}

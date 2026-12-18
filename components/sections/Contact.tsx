@@ -199,7 +199,7 @@ export default function Contact() {
               <span className="font-bold text-[var(--text-primary)]">
                 Direct Message Dispatch
               </span>
-              <span className="text-[var(--text-tertiary)] text-[11px]">
+              <span className="text-[var(--text-tertiary)] text-xs">
                 Direct to inbox
               </span>
             </div>
@@ -271,7 +271,7 @@ export default function Contact() {
                   required
                 />
                 {errors.name && (
-                  <p id="contact-name-error" className="mt-1.5 text-[11px] text-red-700 dark:text-red-400 font-medium">
+                  <p id="contact-name-error" className="mt-1.5 text-xs text-red-700 dark:text-red-400 font-medium">
                     {errors.name}
                   </p>
                 )}
@@ -297,7 +297,7 @@ export default function Contact() {
                   required
                 />
                 {errors.email && (
-                  <p id="contact-email-error" className="mt-1.5 text-[11px] text-red-700 dark:text-red-400 font-medium">
+                  <p id="contact-email-error" className="mt-1.5 text-xs text-red-700 dark:text-red-400 font-medium">
                     {errors.email}
                   </p>
                 )}
@@ -323,7 +323,7 @@ export default function Contact() {
                   required
                 />
                 {errors.message && (
-                  <p id="contact-message-error" className="mt-1.5 text-[11px] text-red-700 dark:text-red-400 font-medium">
+                  <p id="contact-message-error" className="mt-1.5 text-xs text-red-700 dark:text-red-400 font-medium">
                     {errors.message}
                   </p>
                 )}
@@ -351,14 +351,18 @@ export default function Contact() {
               </a>
             </div>
 
-            {/* Privacy & Retention Disclosure */}
-            <p className="mt-3 text-[11px] text-[var(--text-tertiary)] text-center sm:text-left">
+            {/* Privacy & Retention Disclosure + Work Authorization */}
+            <p className="mt-3 text-xs text-[var(--text-tertiary)] text-center sm:text-left">
               I keep messages for 90 days, then they are deleted automatically.
             </p>
+            <div className="mt-4 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] p-3.5 text-xs text-[var(--text-secondary)] leading-relaxed">
+              <span className="font-semibold text-[var(--text-primary)]">Work Authorization: </span>
+              {PERSONAL.workAuthorization}
+            </div>
           </form>
 
           {/* Right Column: Direct Contact Hub Cards */}
-          <div className="flex flex-col justify-between gap-4 font-mono text-xs">
+          <div className="flex flex-col gap-4 font-mono text-xs">
             <div className="space-y-3.5">
               {/* Email Card with Direct Copy Button */}
               <div className="rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)]">
@@ -368,7 +372,7 @@ export default function Contact() {
                       <Mail size={16} />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[10px] uppercase text-[var(--text-tertiary)]">
+                      <p className="text-xs uppercase text-[var(--text-tertiary)]">
                         Direct Email
                       </p>
                       <a
@@ -408,7 +412,7 @@ export default function Contact() {
                       <Phone size={16} />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[10px] uppercase text-[var(--text-tertiary)]">
+                      <p className="text-xs uppercase text-[var(--text-tertiary)]">
                         Direct Phone
                       </p>
                       {phoneRevealed ? (
@@ -430,7 +434,7 @@ export default function Contact() {
                       type="button"
                       onClick={() => copyToClipboard(PERSONAL.phone, 'phone')}
                       aria-label="Copy phone number"
-                      className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-2.5 py-1.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
                     >
                       {copiedKey === 'phone' ? (
                         <>
@@ -449,7 +453,7 @@ export default function Contact() {
                       type="button"
                       onClick={() => setPhoneRevealed(true)}
                       aria-label="Reveal full phone number"
-                      className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-2.5 py-1.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
                     >
                       <Eye size={12} />
                       <span>Reveal</span>
@@ -470,7 +474,7 @@ export default function Contact() {
                     <Linkedin size={16} />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[10px] uppercase text-[var(--text-tertiary)]">
+                    <p className="text-xs uppercase text-[var(--text-tertiary)]">
                       Professional Profile
                     </p>
                     <p className="truncate font-medium text-[var(--text-primary)] text-xs group-hover:text-[var(--accent)] transition-colors">
@@ -493,7 +497,7 @@ export default function Contact() {
                     <Github size={16} />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[10px] uppercase text-[var(--text-tertiary)]">
+                    <p className="text-xs uppercase text-[var(--text-tertiary)]">
                       Code Repositories
                     </p>
                     <p className="truncate font-medium text-[var(--text-primary)] text-xs group-hover:text-[var(--accent)] transition-colors">
@@ -503,12 +507,6 @@ export default function Contact() {
                 </div>
                 <ExternalLink size={14} className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors" />
               </a>
-            </div>
-
-            {/* Work Authorization Notice */}
-            <div className="rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] p-4 text-[11px] text-[var(--text-tertiary)] leading-relaxed">
-              <span className="font-semibold text-[var(--text-secondary)]">Work Authorization: </span>
-              {PERSONAL.workAuthorization}
             </div>
           </div>
         </div>

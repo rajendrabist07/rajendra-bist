@@ -383,7 +383,7 @@ export default function CommandPalette() {
                 <button
                   type="button"
                   onClick={handleClearChat}
-                  className="inline-flex items-center gap-1 text-[11px] text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors cursor-pointer"
                 >
                   <RotateCcw size={11} />
                   <span>Clear chat</span>
@@ -434,7 +434,7 @@ export default function CommandPalette() {
                     >
                       {/* Small RB avatar for assistant bubbles */}
                       {msg.role === 'assistant' && (
-                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--accent-dim)] border border-[var(--line-accent)] text-[11px] font-bold text-[var(--accent)] shrink-0 mt-0.5">
+                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--accent-dim)] border border-[var(--line-accent)] text-xs font-bold text-[var(--accent)] shrink-0 mt-0.5">
                           RB
                         </div>
                       )}
@@ -456,7 +456,7 @@ export default function CommandPalette() {
                                 <button
                                   type="button"
                                   onClick={() => handleCopyMessage(msg.id, msg.content)}
-                                  className="inline-flex items-center gap-1 text-[11px] text-[var(--text-tertiary)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                                  className="inline-flex items-center gap-1 text-xs text-[var(--text-tertiary)] hover:text-[var(--accent)] transition-colors cursor-pointer"
                                   aria-label="Copy response"
                                 >
                                   {copiedId === msg.id ? (
@@ -495,7 +495,7 @@ export default function CommandPalette() {
                           key={chip}
                           type="button"
                           onClick={() => sendAiMessage(chip)}
-                          className="text-[11px] font-sans px-2.5 py-1 rounded-[var(--radius-pill)] border border-[var(--line-soft)] bg-[var(--bg-surface-2)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--line-accent)] hover:bg-[var(--accent-dim)] transition-all cursor-pointer"
+                          className="text-xs font-sans px-2.5 py-1 rounded-[var(--radius-control)] border border-[var(--line-soft)] bg-[var(--bg-surface-2)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--line-accent)] hover:bg-[var(--accent-dim)] transition-all cursor-pointer"
                         >
                           {chip}
                         </button>
@@ -538,7 +538,7 @@ export default function CommandPalette() {
 
               {/* Character counter shown near the 600 limit */}
               {inputMessage.length > 300 && (
-                <div className="text-right text-[11px] text-[var(--text-tertiary)] pr-1">
+                <div className="text-right text-xs text-[var(--text-tertiary)] pr-1">
                   <span>{inputMessage.length}</span>/600
                 </div>
               )}

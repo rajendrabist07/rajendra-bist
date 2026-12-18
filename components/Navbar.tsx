@@ -187,7 +187,7 @@ export default function Navbar() {
             <Icon name="search" size={13} className="text-[var(--accent)]" />
             <span className="hidden md:inline text-xs font-medium">Search</span>
             <span className="md:hidden sr-only">Search</span>
-            <kbd aria-hidden="true" className="hidden sm:inline-block px-1.5 py-0.5 rounded-[var(--radius-control)] border border-[var(--line-hair)] bg-[var(--bg-surface-3)] text-[10px] text-[var(--text-tertiary)] font-mono">
+            <kbd aria-hidden="true" className="hidden sm:inline-block px-1.5 py-0.5 rounded-[var(--radius-control)] border border-[var(--line-hair)] bg-[var(--bg-surface-3)] text-xs text-[var(--text-tertiary)] font-mono">
               {platformKey}
             </kbd>
           </button>

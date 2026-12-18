@@ -18,7 +18,7 @@ export const Chip: React.FC<ChipProps> = ({
     tech:
       'bg-[var(--bg-surface-2)] text-[var(--text-secondary)] border border-[var(--line-hair)] hover:border-[var(--line-accent)] hover:text-[var(--text-primary)] hover:-translate-y-px transition-all font-sans text-xs rounded-[var(--radius-control)] px-2.5 py-0.5 inline-flex items-center gap-1.5 motion-reduce:transform-none',
     blueprint:
-      'bg-[var(--accent-dim)] text-[var(--accent)] border border-[var(--line-accent)] font-sans text-xs px-2.5 py-0.5 rounded-[var(--radius-pill)] font-medium inline-flex items-center gap-1.5',
+      'bg-[var(--accent-dim)] text-[var(--accent)] border border-[var(--line-accent)] font-sans text-xs px-2.5 py-0.5 rounded-[var(--radius-control)] font-medium inline-flex items-center gap-1.5',
   }[variant];
 
   return (

@@ -21,7 +21,7 @@ export default function Credentials() {
             return (
               <article
                 key={card.degree}
-                className="rounded-[var(--radius-card)] border border-[var(--line-soft)] bg-[var(--bg-surface-1)] p-6 flex flex-col justify-between transition-all hover:border-[var(--line-accent)] [box-shadow:var(--inner-highlight)] focus-within:ring-2 focus-within:ring-[var(--focus-ring)]"
+                className="h-full rounded-[var(--radius-card)] border border-[var(--line-soft)] bg-[var(--bg-surface-1)] p-6 flex flex-col justify-between transition-all hover:border-[var(--line-accent)] [box-shadow:var(--inner-highlight)] focus-within:ring-2 focus-within:ring-[var(--focus-ring)]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
