@@ -7,7 +7,7 @@ const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
   { label: 'Stack', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
+  { label: 'Education', href: '#credentials' },
   { label: 'Notes', href: '/blog' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -40,7 +40,7 @@ export default function Footer() {
               </span>
             </a>
             <p className="mt-4 max-w-sm text-xs leading-relaxed text-[var(--text-secondary)]">
-              Full-stack developer building typed applications, multi-tenant boundaries, and resilient backends.
+              Backend-focused Full-Stack Developer building typed applications, multi-tenant boundaries, and resilient backends.
             </p>
           </div>
 
@@ -95,7 +95,7 @@ export default function Footer() {
         <div className="my-8 border-t border-[var(--border-hairline)]" />
 
         {/* Bottom Bar: Copyright, Last updated & Back to top */}
-        <div className="flex flex-col gap-4 text-[11px] text-[var(--text-tertiary)] md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 text-xs text-[var(--text-tertiary)] md:flex-row md:items-center md:justify-between">
           <p>© 2026 Rajendra Bist. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <span>Last updated: {buildDate}</span>

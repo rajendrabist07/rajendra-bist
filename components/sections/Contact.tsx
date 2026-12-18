@@ -177,32 +177,210 @@ export default function Contact() {
           description="Available for full-time backend and full-stack software engineering roles (Delhi NCR & Remote)."
         />
 
-        {/* Availability & Timezone Badges */}
+        {/* Single Status Pill + Small Location Text */}
         <div className="mt-4 flex flex-wrap items-center gap-3 font-sans text-xs">
-          <span className="inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-[var(--status-live)]/30 bg-[var(--status-live-dim)] px-3 py-1 text-[var(--status-live)] font-medium">
-            <span className="h-2 w-2 rounded-full bg-[var(--status-live)] animate-pulse" />
+          <span className="inline-flex items-center gap-2 rounded-[var(--radius-pill)] border border-[var(--status-live)]/30 bg-[var(--status-live-dim)] px-3 py-1 text-[var(--status-live)] font-medium">
+            <span className="h-2 w-2 rounded-full bg-[var(--status-live)] animate-pulse" aria-hidden="true" />
             {PERSONAL.availability.formatted}
           </span>
-          <span className="rounded-[var(--radius-control)] border border-[var(--line-hair)] bg-[var(--bg-surface-2)] px-3 py-1 text-[var(--text-tertiary)]">
-            New Delhi · IST (UTC+5:30)
+          <span className="text-xs text-[var(--text-tertiary)]">
+            Based in New Delhi (IST)
           </span>
         </div>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-          {/* Left Column: Form with Accessible Inline Errors & Summary */}
+        <div className="mt-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] items-stretch">
+          {/* Left Column: Contact Details + Work Authorization */}
+          <div className="flex flex-col justify-between gap-4 h-full font-mono text-xs">
+            <div className="space-y-3">
+              {/* Email Card with Direct Copy Button */}
+              <div className="rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)]">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
+                      <Mail size={16} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs uppercase text-[var(--text-tertiary)]">
+                        Direct Email
+                      </p>
+                      <a
+                        href={`mailto:${PERSONAL.email}`}
+                        className="truncate block font-medium text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors text-xs"
+                      >
+                        {PERSONAL.email}
+                      </a>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => copyToClipboard(PERSONAL.email, 'email')}
+                    aria-label="Copy email address"
+                    className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
+                  >
+                    {copiedKey === 'email' ? (
+                      <>
+                        <Check size={12} className="text-[var(--status-live)]" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={12} />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* Phone Card with Click-to-Reveal + Copy */}
+              <div className="rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)]">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
+                      <Phone size={16} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs uppercase text-[var(--text-tertiary)]">
+                        Direct Phone
+                      </p>
+                      {phoneRevealed ? (
+                        <a
+                          href={`tel:${PERSONAL.phone.replace(/\s+/g, '')}`}
+                          className="truncate block font-medium text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors text-xs"
+                        >
+                          {PERSONAL.phone}
+                        </a>
+                      ) : (
+                        <p className="text-xs text-[var(--text-secondary)]">
+                          +91 8700 ••••••
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  {phoneRevealed ? (
+                    <button
+                      type="button"
+                      onClick={() => copyToClipboard(PERSONAL.phone, 'phone')}
+                      aria-label="Copy phone number"
+                      className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
+                    >
+                      {copiedKey === 'phone' ? (
+                        <>
+                          <Check size={12} className="text-[var(--status-live)]" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy size={12} />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setPhoneRevealed(true)}
+                      aria-label="Reveal full phone number"
+                      className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
+                    >
+                      <Eye size={12} />
+                      <span>Reveal</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* LinkedIn Direct Link */}
+              <a
+                href={PERSONAL.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-h-[44px] items-center justify-between rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
+                    <Linkedin size={16} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs uppercase text-[var(--text-tertiary)]">
+                      Professional Profile
+                    </p>
+                    <p className="truncate font-medium text-[var(--text-primary)] text-xs group-hover:text-[var(--accent)] transition-colors">
+                      {PERSONAL.linkedin.replace('https://www.', '')}
+                    </p>
+                  </div>
+                </div>
+                <ExternalLink size={14} className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors" />
+              </a>
+
+              {/* GitHub Direct Link */}
+              <a
+                href={PERSONAL.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-h-[44px] items-center justify-between rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
+                    <Github size={16} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs uppercase text-[var(--text-tertiary)]">
+                      Code Repositories
+                    </p>
+                    <p className="truncate font-medium text-[var(--text-primary)] text-xs group-hover:text-[var(--accent)] transition-colors">
+                      github.com/rajendrabist07
+                    </p>
+                  </div>
+                </div>
+                <ExternalLink size={14} className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors" />
+              </a>
+
+              {/* Resume Download Link */}
+              <a
+                href={PERSONAL.resumeUrl}
+                download="Rajendra_Bist_Full_Stack_Developer.pdf"
+                className="group flex min-h-[44px] items-center justify-between rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
+                    <Download size={16} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs uppercase text-[var(--text-tertiary)]">
+                      Resume (PDF)
+                    </p>
+                    <p className="truncate font-medium text-[var(--text-primary)] text-xs group-hover:text-[var(--accent)] transition-colors">
+                      Download resume (PDF)
+                    </p>
+                  </div>
+                </div>
+                <Download size={14} className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors" />
+              </a>
+            </div>
+
+            {/* Work Authorization: one line under contact details */}
+            <p className="font-sans text-xs text-[var(--text-tertiary)] leading-relaxed pt-2 border-t border-[var(--line-hair)]">
+              <span className="font-semibold text-[var(--text-secondary)]">Work Authorization: </span>
+              {PERSONAL.workAuthorization}
+            </p>
+          </div>
+
+          {/* Right Column: Form titled "Send a message" */}
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="rounded-[var(--radius-card)] border border-[var(--line-soft)] bg-[var(--bg-surface-1)] p-6 shadow-xl [box-shadow:var(--inner-highlight)] sm:p-8"
+            className="h-full flex flex-col justify-between rounded-[var(--radius-card)] border border-[var(--line-soft)] bg-[var(--bg-surface-1)] p-6 shadow-xl [box-shadow:var(--inner-highlight)] sm:p-8"
           >
-            <div className="flex items-center justify-between border-b border-[var(--line-hair)] pb-4 font-sans text-xs">
-              <span className="font-bold text-[var(--text-primary)]">
-                Direct Message Dispatch
-              </span>
-              <span className="text-[var(--text-tertiary)] text-xs">
-                Direct to inbox
-              </span>
-            </div>
+            <div>
+              <div className="flex items-center justify-between border-b border-[var(--line-hair)] pb-4 font-sans text-xs">
+                <span className="font-bold text-[var(--text-primary)]">
+                  Send a message
+                </span>
+                <span className="text-[var(--text-tertiary)] text-xs">
+                  Direct to inbox
+                </span>
+              </div>
 
             {/* Error Summary Alert */}
             {status === 'error' && feedback && (
@@ -267,7 +445,7 @@ export default function Contact() {
                   className={`mt-1.5 w-full rounded-[var(--radius-control)] border bg-[var(--bg-surface-2)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition-all placeholder:text-[var(--text-tertiary)] focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--focus-ring)] ${
                     errors.name ? 'border-red-500/80 ring-1 ring-red-500/40' : 'border-[var(--border-hairline)]'
                   }`}
-                  placeholder="e.g. Alex Mercer"
+                  placeholder="Your name"
                   required
                 />
                 {errors.name && (
@@ -293,7 +471,7 @@ export default function Contact() {
                   className={`mt-1.5 w-full rounded-[var(--radius-control)] border bg-[var(--bg-surface-2)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition-all placeholder:text-[var(--text-tertiary)] focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--focus-ring)] ${
                     errors.email ? 'border-red-500/80 ring-1 ring-red-500/40' : 'border-[var(--border-hairline)]'
                   }`}
-                  placeholder="alex@company.com"
+                  placeholder="you@company.com"
                   required
                 />
                 {errors.email && (
@@ -319,7 +497,7 @@ export default function Contact() {
                   className={`mt-1.5 w-full resize-none rounded-[var(--radius-control)] border bg-[var(--bg-surface-2)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition-all placeholder:text-[var(--text-tertiary)] focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--focus-ring)] ${
                     errors.message ? 'border-red-500/80 ring-1 ring-red-500/40' : 'border-[var(--border-hairline)]'
                   }`}
-                  placeholder="Detail the engineering team, role requirements, or architectural challenges..."
+                  placeholder="Role, team, or project details..."
                   required
                 />
                 {errors.message && (
@@ -330,185 +508,27 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Action Buttons: Primary Send & Secondary Resume */}
-            <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <button
-                type="submit"
-                disabled={status === 'sending'}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-[var(--radius-control)] bg-[var(--accent)] px-5 py-3.5 font-sans text-xs font-semibold text-[var(--accent-ink)] transition-all hover:brightness-105 active:scale-95 disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-              >
-                <Send size={14} />
-                <span>{status === 'sending' ? 'Dispatching...' : 'Send message'}</span>
-              </button>
-
-              <a
-                href={PERSONAL.resumeUrl}
-                download="Rajendra_Bist_Full_Stack_Developer.pdf"
-                className="inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] border border-[var(--line-soft)] bg-[var(--bg-surface-2)] px-4 py-3.5 font-sans text-xs font-medium text-[var(--text-secondary)] transition-all hover:text-[var(--text-primary)] hover:border-[var(--accent)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-              >
-                <Download size={14} className="text-[var(--accent)]" />
-                <span>Download resume (PDF)</span>
-              </a>
             </div>
 
-            {/* Privacy & Retention Disclosure + Work Authorization */}
-            <p className="mt-3 text-xs text-[var(--text-tertiary)] text-center sm:text-left">
-              I keep messages for 90 days, then they are deleted automatically.
-            </p>
-            <div className="mt-4 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] p-3.5 text-xs text-[var(--text-secondary)] leading-relaxed">
-              <span className="font-semibold text-[var(--text-primary)]">Work Authorization: </span>
-              {PERSONAL.workAuthorization}
+            <div>
+              {/* Action Button: Primary Send */}
+              <div className="mt-6">
+                <button
+                  type="submit"
+                  disabled={status === 'sending'}
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[var(--radius-control)] bg-[var(--accent)] px-5 py-3 font-sans text-xs font-semibold text-[var(--accent-ink)] transition-all hover:brightness-105 active:scale-95 disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                >
+                  <Send size={14} />
+                  <span>{status === 'sending' ? 'Dispatching...' : 'Send message'}</span>
+                </button>
+              </div>
+
+              {/* Privacy & Retention Disclosure */}
+              <p className="mt-3 text-xs text-[var(--text-tertiary)] text-center sm:text-left">
+                I keep messages for 90 days, then they are deleted automatically.
+              </p>
             </div>
           </form>
-
-          {/* Right Column: Direct Contact Hub Cards */}
-          <div className="flex flex-col gap-4 font-mono text-xs">
-            <div className="space-y-3.5">
-              {/* Email Card with Direct Copy Button */}
-              <div className="rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)]">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
-                      <Mail size={16} />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-xs uppercase text-[var(--text-tertiary)]">
-                        Direct Email
-                      </p>
-                      <a
-                        href={`mailto:${PERSONAL.email}`}
-                        className="truncate block font-medium text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors text-xs"
-                      >
-                        {PERSONAL.email}
-                      </a>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => copyToClipboard(PERSONAL.email, 'email')}
-                    aria-label="Copy email address"
-                    className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-2.5 py-1.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
-                  >
-                    {copiedKey === 'email' ? (
-                      <>
-                        <Check size={12} className="text-[var(--status-live)]" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy size={12} />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              {/* Phone Card with Click-to-Reveal and Copy */}
-              <div className="rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)]">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
-                      <Phone size={16} />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-xs uppercase text-[var(--text-tertiary)]">
-                        Direct Phone
-                      </p>
-                      {phoneRevealed ? (
-                        <a
-                          href={`tel:${PERSONAL.phone.replace(/\s+/g, '')}`}
-                          className="truncate block font-medium text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors text-xs"
-                        >
-                          {PERSONAL.phone}
-                        </a>
-                      ) : (
-                        <p className="text-xs text-[var(--text-secondary)]">
-                          +91 8700 ••••••
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                  {phoneRevealed ? (
-                    <button
-                      type="button"
-                      onClick={() => copyToClipboard(PERSONAL.phone, 'phone')}
-                      aria-label="Copy phone number"
-                      className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
-                    >
-                      {copiedKey === 'phone' ? (
-                        <>
-                          <Check size={12} className="text-[var(--status-live)]" />
-                          <span>Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy size={12} />
-                          <span>Copy</span>
-                        </>
-                      )}
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setPhoneRevealed(true)}
-                      aria-label="Reveal full phone number"
-                      className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
-                    >
-                      <Eye size={12} />
-                      <span>Reveal</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {/* LinkedIn Direct Link */}
-              <a
-                href={PERSONAL.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)]"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
-                    <Linkedin size={16} />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs uppercase text-[var(--text-tertiary)]">
-                      Professional Profile
-                    </p>
-                    <p className="truncate font-medium text-[var(--text-primary)] text-xs group-hover:text-[var(--accent)] transition-colors">
-                      {PERSONAL.linkedin.replace('https://www.', '')}
-                    </p>
-                  </div>
-                </div>
-                <ExternalLink size={14} className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors" />
-              </a>
-
-              {/* GitHub Direct Link */}
-              <a
-                href={PERSONAL.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)]"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
-                    <Github size={16} />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs uppercase text-[var(--text-tertiary)]">
-                      Code Repositories
-                    </p>
-                    <p className="truncate font-medium text-[var(--text-primary)] text-xs group-hover:text-[var(--accent)] transition-colors">
-                      github.com/rajendrabist07
-                    </p>
-                  </div>
-                </div>
-                <ExternalLink size={14} className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors" />
-              </a>
-            </div>
-          </div>
         </div>
 
         {/* Global Toast Notification */}

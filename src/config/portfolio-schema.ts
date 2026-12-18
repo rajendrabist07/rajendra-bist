@@ -37,7 +37,7 @@ export const portfolioConfigSchema = z.object({
   site: z.object({
     url: z.string().url(),
     name: z.string().min(1),
-    title: z.string().max(70),
+    title: z.string().max(60),
     description: z.string().min(70).max(155),
     ogAlt: z.string().min(10),
     ogStackSummary: z.string().min(5),

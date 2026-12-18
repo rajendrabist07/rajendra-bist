@@ -35,7 +35,7 @@ describe('Server HTML Content Integrity (No-JS / Crawler Verification)', () => {
 
     // 6. Footer brand & identity
     expect(html).toContain('bistrajendra.com.np');
-    expect(html).toContain('Full-stack developer building typed applications');
+    expect(html).toContain('Backend-focused Full-Stack Developer building typed applications');
     expect(html).toContain('© 2026 Rajendra Bist');
   });
 });

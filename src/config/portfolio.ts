@@ -67,7 +67,7 @@ export const PORTFOLIO_CONFIG = {
   site: {
     url: 'https://www.bistrajendra.com.np',
     name: 'Rajendra Bist Portfolio',
-    title: 'Rajendra Bist | Node.js Backend & Full-Stack Developer, Delhi NCR',
+    title: 'Rajendra Bist | Node.js Backend & Full-Stack Developer',
     description:
       'Backend-focused Full-Stack Developer building Next.js, TypeScript, Node.js, and PostgreSQL apps. Available immediately in Delhi NCR / remote.',
     ogAlt: 'Rajendra Bist — Backend-focused Full-Stack Developer Portfolio Preview',
