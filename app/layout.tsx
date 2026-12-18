@@ -63,7 +63,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Rajendra Bist - Full-Stack Developer and AI Systems Engineer Portfolio Preview",
+        alt: "Rajendra Bist — Backend-focused Full-Stack Developer Portfolio Preview",
         type: "image/png",
       },
     ],
