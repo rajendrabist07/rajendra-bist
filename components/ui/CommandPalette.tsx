@@ -281,88 +281,88 @@ export default function CommandPalette() {
         {/* SEARCH MODE */}
         {mode === 'search' && (
           <Command label="Search Navigation and Projects" className="w-full">
-            <div className="flex items-center gap-2.5 border-b border-[--line-hair] px-4 py-3">
-              <Icon name="search" size={16} className="text-[--accent]" />
+            <div className="flex items-center gap-2.5 border-b border-[var(--line-hair)] px-4 py-3">
+              <Icon name="search" size={16} className="text-[var(--accent)]" />
               <Command.Input
                 value={query}
                 onValueChange={setQuery}
                 placeholder="Type a section or command (e.g. projects, nexus, sovereign)..."
                 aria-label="Search sections or projects"
-                className="w-full bg-transparent text-sm text-[--text-primary] placeholder-[--text-tertiary] focus:outline-none font-sans"
+                className="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder-[var(--text-tertiary)] focus:outline-none font-sans"
                 autoFocus
               />
             </div>
 
             <Command.List data-lenis-prevent className="max-h-80 overflow-y-auto overscroll-contain p-2">
-              <Command.Empty className="p-4 text-center text-xs text-[--text-tertiary]">
+              <Command.Empty className="p-4 text-center text-xs text-[var(--text-tertiary)]">
                 No matching section or command found.
               </Command.Empty>
 
-              <Command.Group heading="Navigation" className="text-xs font-sans text-[--text-tertiary] px-2 py-1">
+              <Command.Group heading="Navigation" className="text-xs font-sans text-[var(--text-tertiary)] px-2 py-1">
                 <Command.Item
                   onSelect={() => navigateTo('#about')}
-                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[--text-secondary] hover:text-[--text-primary] hover:bg-[--accent-dim] cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
                 >
-                  <Icon name="arrow-right" size={12} className="text-[--accent]" />
+                  <Icon name="arrow-right" size={12} className="text-[var(--accent)]" />
                   <span>About & Identity</span>
                 </Command.Item>
                 <Command.Item
                   onSelect={() => navigateTo('#projects')}
-                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[--text-secondary] hover:text-[--text-primary] hover:bg-[--accent-dim] cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
                 >
-                  <Icon name="arrow-right" size={12} className="text-[--accent]" />
+                  <Icon name="arrow-right" size={12} className="text-[var(--accent)]" />
                   <span>Projects & Case Studies (Nexus, DevGuard, Sovereign)</span>
                 </Command.Item>
                 <Command.Item
                   onSelect={() => navigateTo('#skills')}
-                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[--text-secondary] hover:text-[--text-primary] hover:bg-[--accent-dim] cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
                 >
-                  <Icon name="arrow-right" size={12} className="text-[--accent]" />
+                  <Icon name="arrow-right" size={12} className="text-[var(--accent)]" />
                   <span>Technical Stack</span>
                 </Command.Item>
                 <Command.Item
                   onSelect={() => navigateTo('#experience')}
-                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[--text-secondary] hover:text-[--text-primary] hover:bg-[--accent-dim] cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
                 >
-                  <Icon name="arrow-right" size={12} className="text-[--accent]" />
+                  <Icon name="arrow-right" size={12} className="text-[var(--accent)]" />
                   <span>Experience & Timeline</span>
                 </Command.Item>
                 <Command.Item
                   onSelect={() => navigateTo('#contact')}
-                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[--text-secondary] hover:text-[--text-primary] hover:bg-[--accent-dim] cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
                 >
-                  <Icon name="arrow-right" size={12} className="text-[--accent]" />
+                  <Icon name="arrow-right" size={12} className="text-[var(--accent)]" />
                   <span>Contact Hub</span>
                 </Command.Item>
               </Command.Group>
 
-              <Command.Group heading="External & Actions" className="text-xs font-sans text-[--text-tertiary] px-2 py-1 mt-2">
+              <Command.Group heading="External & Actions" className="text-xs font-sans text-[var(--text-tertiary)] px-2 py-1 mt-2">
                 <Command.Item
                   onSelect={() => navigateTo(FACTS.resume.url)}
-                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[--text-secondary] hover:text-[--text-primary] hover:bg-[--accent-dim] cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
                 >
-                  <Icon name="copy" size={12} className="text-[--accent]" />
+                  <Icon name="copy" size={12} className="text-[var(--accent)]" />
                   <span>Download Resume (PDF)</span>
                 </Command.Item>
                 <Command.Item
                   onSelect={() => navigateTo(FACTS.contact.github)}
-                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[--text-secondary] hover:text-[--text-primary] hover:bg-[--accent-dim] cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
                 >
-                  <Icon name="github" size={12} className="text-[--text-primary]" />
+                  <Icon name="github" size={12} className="text-[var(--text-primary)]" />
                   <span>GitHub Profile (@rajendrabist07)</span>
                 </Command.Item>
                 <Command.Item
                   onSelect={() => navigateTo(FACTS.contact.linkedin)}
-                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[--text-secondary] hover:text-[--text-primary] hover:bg-[--accent-dim] cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
                 >
-                  <Icon name="linkedin" size={12} className="text-[--text-primary]" />
+                  <Icon name="linkedin" size={12} className="text-[var(--text-primary)]" />
                   <span>LinkedIn Profile</span>
                 </Command.Item>
                 <Command.Item
                   onSelect={() => setMode('ai')}
-                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[--accent] hover:bg-[--accent-dim] cursor-pointer font-medium"
+                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[var(--accent)] hover:bg-[var(--accent-dim)] cursor-pointer font-medium"
                 >
-                  <Icon name="message-square" size={12} className="text-[--accent]" />
+                  <Icon name="message-square" size={12} className="text-[var(--accent)]" />
                   <span>Switch to Ask AI Assistant</span>
                 </Command.Item>
               </Command.Group>

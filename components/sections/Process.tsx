@@ -92,24 +92,24 @@ export default function Process() {
                 variants={itemVariants}
                 className="surface-panel group relative overflow-hidden rounded-2xl p-6 transition-all duration-200 hover:-translate-y-1 hover:border-white/[0.2] hover:shadow-[0_12px_28px_rgba(0,0,0,0.5)]"
               >
-                <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[--accent]/30 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <div className="flex items-center justify-between font-mono text-xs text-[--text-tertiary]">
-                  <span className="font-bold text-[--accent]">
+                <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[var(--accent)]/30 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                <div className="flex items-center justify-between font-mono text-xs text-[var(--text-tertiary)]">
+                  <span className="font-bold text-[var(--accent)]">
                     {step.step}
                   </span>
-                  <span className="rounded-[--radius-control] border border-[--border-hairline] bg-[--bg-surface-2] px-2 py-0.5 text-[9px] text-[--accent]">
+                  <span className="rounded-[--radius-control] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-2 py-0.5 text-[9px] text-[var(--accent)]">
                     {step.tag}
                   </span>
                 </div>
 
-                <div className="mt-5 inline-flex h-10 w-10 items-center justify-center rounded-[--radius-control] bg-[--bg-surface-2] border border-[--border-hairline] text-[--accent] transition-all group-hover:border-[--border-strong] group-hover:scale-105">
+                <div className="mt-5 inline-flex h-10 w-10 items-center justify-center rounded-[--radius-control] bg-[var(--bg-surface-2)] border border-[var(--border-hairline)] text-[var(--accent)] transition-all group-hover:border-[var(--border-strong)] group-hover:scale-105">
                   <Icon size={19} />
                 </div>
 
-                <h3 className="mt-4 font-mono text-base font-bold text-[--text-primary] tracking-tight">
+                <h3 className="mt-4 font-mono text-base font-bold text-[var(--text-primary)] tracking-tight">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[--text-secondary]">
+                <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                   {step.description}
                 </p>
               </motion.article>

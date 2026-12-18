@@ -57,7 +57,7 @@ export default function ProjectCard({
       {imageUrl ? (
         <motion.div
           variants={hoverVariants}
-          className="relative aspect-[16/10] overflow-hidden rounded-[1.15rem] border border-[--border] bg-[--bg-code]"
+          className="relative aspect-[16/10] overflow-hidden rounded-[1.15rem] border border-[var(--border)] bg-[var(--bg-code)]"
         >
           <Image
             src={imageUrl}

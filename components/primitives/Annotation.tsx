@@ -16,7 +16,7 @@ export const Annotation: React.FC<AnnotationProps> = ({
 }) => {
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 font-mono text-xs tracking-tight text-[--accent] bg-[--accent-dim] border border-[--accent] rounded-[--radius-control] font-medium ${className}`}
+      className={`inline-flex items-center px-2.5 py-0.5 font-mono text-xs tracking-tight text-[var(--accent)] bg-[var(--accent-dim)] border border-[var(--accent)] rounded-[--radius-control] font-medium ${className}`}
       {...props}
     >
       {children}

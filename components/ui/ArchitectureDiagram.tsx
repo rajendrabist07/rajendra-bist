@@ -67,14 +67,14 @@ export default function ArchitectureDiagram({
     <figure
       ref={containerRef}
       aria-label={`Architecture Diagram for ${projectTitle}`}
-      className="relative rounded-[--radius-card] border border-[--border-hairline] bg-[--bg-surface-1] p-4 sm:p-6 overflow-hidden"
+      className="relative rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 sm:p-6 overflow-hidden"
     >
-      <div className="flex items-center justify-between mb-4 pb-2 border-b border-[--border-hairline] font-mono text-xs">
+      <div className="flex items-center justify-between mb-4 pb-2 border-b border-[var(--border-hairline)] font-mono text-xs">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[--accent]" />
-          <span className="font-semibold text-[--text-primary]">Architecture (simplified)</span>
+          <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
+          <span className="font-semibold text-[var(--text-primary)]">Architecture (simplified)</span>
         </div>
-        <span className="text-[--text-tertiary] text-[11px] hidden sm:inline">
+        <span className="text-[var(--text-tertiary)] text-[11px] hidden sm:inline">
           Interactive Node Map · Click / Hover for Details
         </span>
       </div>
@@ -92,26 +92,26 @@ export default function ArchitectureDiagram({
                 aria-expanded={isActive}
                 className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-[--radius-control] border text-left transition-colors cursor-pointer ${
                   isActive
-                    ? 'border-[--accent] bg-[--bg-surface-3]'
-                    : 'border-[--border-hairline] bg-[--bg-surface-2]'
+                    ? 'border-[var(--accent)] bg-[var(--bg-surface-3)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--bg-surface-2)]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-sans font-semibold text-sm text-[--text-primary]">
+                  <span className="font-sans font-semibold text-sm text-[var(--text-primary)]">
                     {node.label}
                   </span>
-                  <span className="font-mono text-xs text-[--accent]">
+                  <span className="font-mono text-xs text-[var(--accent)]">
                     {node.sublabel}
                   </span>
                 </div>
                 {isActive && (
-                  <p className="mt-1.5 font-mono text-xs text-[--text-secondary] leading-relaxed">
+                  <p className="mt-1.5 font-mono text-xs text-[var(--text-secondary)] leading-relaxed">
                     {node.tooltip}
                   </p>
                 )}
               </button>
               {idx < nodes.length - 1 && (
-                <div className="flex items-center justify-center py-1 font-mono text-xs text-[--text-tertiary]" aria-hidden="true">
+                <div className="flex items-center justify-center py-1 font-mono text-xs text-[var(--text-tertiary)]" aria-hidden="true">
                   ↓ {outEdge?.label || ''}
                 </div>
               )}
@@ -264,15 +264,15 @@ export default function ArchitectureDiagram({
         {activeNode && (
           <div
             role="tooltip"
-            className="absolute bottom-2 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-xs rounded-[--radius-control] border border-[--border-strong] bg-[--bg-surface-3] p-2.5 shadow-xl font-mono text-xs text-[--text-secondary] pointer-events-none z-20 animate-in fade-in zoom-in-95 duration-150"
+            className="absolute bottom-2 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-xs rounded-[--radius-control] border border-[var(--border-strong)] bg-[var(--bg-surface-3)] p-2.5 shadow-xl font-mono text-xs text-[var(--text-secondary)] pointer-events-none z-20 animate-in fade-in zoom-in-95 duration-150"
           >
-            <div className="flex items-center justify-between mb-1 text-[11px] font-bold text-[--text-primary]">
+            <div className="flex items-center justify-between mb-1 text-[11px] font-bold text-[var(--text-primary)]">
               <span>{activeNode.label}</span>
-              <span className="text-[--accent] uppercase tracking-wider text-[11px]">
+              <span className="text-[var(--accent)] uppercase tracking-wider text-[11px]">
                 {activeNode.type}
               </span>
             </div>
-            <p className="text-[11px] leading-relaxed text-[--text-secondary]">
+            <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
               {activeNode.tooltip}
             </p>
           </div>

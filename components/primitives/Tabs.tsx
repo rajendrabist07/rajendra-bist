@@ -26,7 +26,7 @@ export const Tabs: React.FC<TabsProps> = ({
       <div
         role="tablist"
         aria-label="Category tabs"
-        className="flex items-center gap-2 border-b border-[--border-hairline] pb-px overflow-x-auto"
+        className="flex items-center gap-2 border-b border-[var(--border-hairline)] pb-px overflow-x-auto"
       >
         {items.map((tab) => {
           const isSelected = activeTab === tab.id;
@@ -39,10 +39,10 @@ export const Tabs: React.FC<TabsProps> = ({
               aria-controls={`panel-${tab.id}`}
               tabIndex={isSelected ? 0 : -1}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-4 py-2 font-mono text-xs uppercase tracking-wider transition-all duration-[--duration-micro] cursor-pointer rounded-t-[--radius-control] border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring] ${
+              className={`px-4 py-2 font-mono text-xs uppercase tracking-wider transition-all duration-[var(--duration-micro)] cursor-pointer rounded-t-[--radius-control] border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
                 isSelected
-                  ? 'border-[--accent] text-[--accent] bg-[--accent-dim]'
-                  : 'border-transparent text-[--text-tertiary] hover:text-[--text-secondary] hover:border-[--border-strong]'
+                  ? 'border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-dim)]'
+                  : 'border-transparent text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
               }`}
             >
               {tab.label}

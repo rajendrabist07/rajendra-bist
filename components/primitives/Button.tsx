@@ -20,11 +20,11 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ) => {
     const variantStyles = {
       primary:
-        'bg-[--accent] text-[--accent-ink] hover:-translate-y-0.5 hover:shadow-[0_4px_16px_var(--accent-dim)] active:translate-y-0 active:scale-[0.98] border border-[--accent] font-sans font-medium',
+        'bg-[var(--accent)] text-[var(--accent-ink)] hover:-translate-y-0.5 hover:shadow-[0_4px_16px_var(--accent-dim)] active:translate-y-0 active:scale-[0.98] border border-[var(--accent)] font-sans font-medium',
       secondary:
-        'bg-[--bg-surface-2] text-[--text-primary] border border-[--line-soft] hover:border-[--accent] hover:bg-[--bg-surface-3] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] font-sans font-medium',
+        'bg-[var(--bg-surface-2)] text-[var(--text-primary)] border border-[var(--line-soft)] hover:border-[var(--accent)] hover:bg-[var(--bg-surface-3)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] font-sans font-medium',
       ghost:
-        'bg-transparent text-[--text-secondary] hover:text-[--text-primary] hover:bg-[--accent-dim] font-sans font-medium',
+        'bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] font-sans font-medium',
     }[variant];
 
     const sizeStyles = {
@@ -37,7 +37,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         disabled={disabled}
-        className={`inline-flex items-center justify-center gap-2 rounded-[--radius-control] transition-all duration-[--duration-micro] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring] focus-visible:ring-offset-2 focus-visible:ring-offset-[--bg-page] motion-reduce:transform-none ${variantStyles} ${sizeStyles} ${className}`}
+        className={`inline-flex items-center justify-center gap-2 rounded-[--radius-control] transition-all duration-[var(--duration-micro)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-page)] motion-reduce:transform-none ${variantStyles} ${sizeStyles} ${className}`}
         {...props}
       >
         {children}

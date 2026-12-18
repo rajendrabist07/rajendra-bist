@@ -124,12 +124,12 @@ export default function Navbar() {
         <a
           href="#home"
           onClick={handleAnchorClick('#home')}
-          className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[--text-primary] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring] rounded-[--radius-control] p-1"
+          className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded-[--radius-control] p-1"
         >
-          <span className="flex h-[30px] w-[30px] items-center justify-center rounded-[--radius-control] border border-[--line-accent] bg-[--accent-dim] text-xs font-bold text-[--accent] transition-transform group-hover:scale-105">
+          <span className="flex h-[30px] w-[30px] items-center justify-center rounded-[--radius-control] border border-[var(--line-accent)] bg-[var(--accent-dim)] text-xs font-bold text-[var(--accent)] transition-transform group-hover:scale-105">
             RB
           </span>
-          <span className="font-sans font-semibold text-sm text-[--text-primary] group-hover:text-[--accent] transition-colors hidden sm:inline">
+          <span className="font-sans font-semibold text-sm text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors hidden sm:inline">
             Rajendra Bist
           </span>
         </a>
@@ -151,10 +151,10 @@ export default function Navbar() {
                 href={item.href}
                 onClick={handleAnchorClick(item.href)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`px-3 py-1.5 rounded-[--radius-control] transition-all duration-[--duration-micro] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring] ${
+                className={`px-3 py-1.5 rounded-[--radius-control] transition-all duration-[var(--duration-micro)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
                   isActive
-                    ? 'text-[--accent] bg-[--accent-dim] font-semibold'
-                    : 'text-[--text-secondary] hover:text-[--text-primary] hover:bg-[--accent-dim]'
+                    ? 'text-[var(--accent)] bg-[var(--accent-dim)] font-semibold'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)]'
                 }`}
               >
                 {item.label}
@@ -172,12 +172,12 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => openCommandPalette('search')}
-            className="flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 px-2.5 py-1.5 font-sans text-sm md:text-xs text-[--text-secondary] bg-[--bg-surface-2] border border-[--line-soft] hover:border-[--accent] hover:text-[--text-primary] rounded-[--radius-control] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring]"
+            className="flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 px-2.5 py-1.5 font-sans text-sm md:text-xs text-[var(--text-secondary)] bg-[var(--bg-surface-2)] border border-[var(--line-soft)] hover:border-[var(--accent)] hover:text-[var(--text-primary)] rounded-[--radius-control] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
           >
-            <Icon name="search" size={13} className="text-[--accent]" />
+            <Icon name="search" size={13} className="text-[var(--accent)]" />
             <span className="hidden md:inline text-[11px] font-medium">Search</span>
             <span className="md:hidden sr-only">Search</span>
-            <kbd aria-hidden="true" className="hidden sm:inline-block px-1.5 py-0.5 rounded border border-[--line-hair] bg-[--bg-surface-3] text-[10px] text-[--text-tertiary] font-mono">
+            <kbd aria-hidden="true" className="hidden sm:inline-block px-1.5 py-0.5 rounded border border-[var(--line-hair)] bg-[var(--bg-surface-3)] text-[10px] text-[var(--text-tertiary)] font-mono">
               {platformKey}
             </kbd>
           </button>
@@ -187,7 +187,7 @@ export default function Navbar() {
             href={FACTS.resume.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 font-sans text-xs font-medium text-[--accent-ink] bg-[--accent] hover:brightness-105 active:scale-95 rounded-[--radius-control] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring]"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 font-sans text-xs font-medium text-[var(--accent-ink)] bg-[var(--accent)] hover:brightness-105 active:scale-95 rounded-[--radius-control] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
           >
             <span>Resume</span>
           </a>

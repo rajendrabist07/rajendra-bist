@@ -17,7 +17,7 @@ export default async function About() {
   const { html, code } = await getIdentityBlockHtml();
 
   return (
-    <section id="about" className="relative py-20 md:py-28 border-b border-[--border-hairline]">
+    <section id="about" className="relative py-20 md:py-28 border-b border-[var(--border-hairline)]">
       <Container>
         <SectionHeader
           title="About"
@@ -27,7 +27,7 @@ export default async function About() {
         {/* Two-Column About Layout */}
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Column: 3 Narrative Paragraphs (<= 68ch) */}
-          <div className="lg:col-span-6 space-y-6 max-w-[68ch] text-[--text-secondary] text-base sm:text-lg leading-relaxed font-sans">
+          <div className="lg:col-span-6 space-y-6 max-w-[68ch] text-[var(--text-secondary)] text-base sm:text-lg leading-relaxed font-sans">
             {PORTFOLIO_CONFIG.bio.aboutParagraphs.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
@@ -40,12 +40,12 @@ export default async function About() {
         </div>
 
         {/* Process / Engineering Systems Compact Strip */}
-        <div id="process" className="mt-20 pt-12 border-t border-[--border-hairline]">
+        <div id="process" className="mt-20 pt-12 border-t border-[var(--border-hairline)]">
           <div className="mb-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-            <h3 className="text-sm font-mono uppercase tracking-wider text-[--accent] font-semibold">
+            <h3 className="text-sm font-mono uppercase tracking-wider text-[var(--accent)] font-semibold">
               Delivery Sequence · Engineering Discipline
             </h3>
-            <span className="text-xs font-mono text-[--text-tertiary]">
+            <span className="text-xs font-mono text-[var(--text-tertiary)]">
               Practices verified across shipped project repositories
             </span>
           </div>
@@ -56,21 +56,21 @@ export default async function About() {
               return (
                 <div
                   key={step.number}
-                  className="rounded-[--radius-card] border border-[--border-hairline] bg-[--bg-surface-1] p-5 flex flex-col justify-between transition-colors hover:border-[--border-strong] group"
+                  className="rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-5 flex flex-col justify-between transition-colors hover:border-[var(--border-strong)] group"
                 >
                   <div>
                     <div className="flex items-center justify-between font-mono text-xs mb-3">
-                      <span className="font-bold text-[--accent]">{step.number}</span>
-                      <Icon size={16} className="text-[--text-tertiary] group-hover:text-[--accent] transition-colors" />
+                      <span className="font-bold text-[var(--accent)]">{step.number}</span>
+                      <Icon size={16} className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors" />
                     </div>
-                    <h4 className="text-sm font-semibold text-[--text-primary] mb-1.5">
+                    <h4 className="text-sm font-semibold text-[var(--text-primary)] mb-1.5">
                       {step.title}
                     </h4>
-                    <p className="text-xs text-[--text-secondary] leading-relaxed">
+                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                       {step.description}
                     </p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-[--border-hairline] font-mono text-[10px] text-[--text-tertiary]">
+                  <div className="mt-4 pt-3 border-t border-[var(--border-hairline)] font-mono text-[10px] text-[var(--text-tertiary)]">
                     {step.evidence}
                   </div>
                 </div>

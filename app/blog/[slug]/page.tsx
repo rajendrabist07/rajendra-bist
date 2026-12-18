@@ -103,7 +103,7 @@ export default async function BlogPostPage({
   ];
 
   return (
-    <main id="main-content" className="min-h-screen bg-[--bg-page] py-32 text-[--text-primary]">
+    <main id="main-content" className="min-h-screen bg-[var(--bg-page)] py-32 text-[var(--text-primary)]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
@@ -111,12 +111,12 @@ export default async function BlogPostPage({
       <Container className="max-w-3xl">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 font-mono text-xs text-[--text-tertiary] transition-colors hover:text-[--accent] mb-6"
+          className="inline-flex items-center gap-2 font-mono text-xs text-[var(--text-tertiary)] transition-colors hover:text-[var(--accent)] mb-6"
         >
           <ArrowLeft size={14} />
           Back to Notes
         </Link>
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[--accent]">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
           Engineering note // {post.date}
         </p>
         <article

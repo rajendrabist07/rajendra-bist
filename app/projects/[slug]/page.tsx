@@ -128,7 +128,7 @@ export default async function CaseStudyPage({
   ];
 
   return (
-    <main id="main-content" className="min-h-screen bg-[--bg-page] py-28 sm:py-36 text-[--text-primary]">
+    <main id="main-content" className="min-h-screen bg-[var(--bg-page)] py-28 sm:py-36 text-[var(--text-primary)]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
@@ -137,26 +137,26 @@ export default async function CaseStudyPage({
         {/* Navigation & Header */}
         <Link
           href="/#projects"
-          className="inline-flex items-center gap-2 font-mono text-xs text-[--text-tertiary] transition-colors hover:text-[--accent] mb-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring]"
+          className="inline-flex items-center gap-2 font-mono text-xs text-[var(--text-tertiary)] transition-colors hover:text-[var(--accent)] mb-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
         >
           <ArrowLeft size={14} />
           Back to Projects
         </Link>
 
         <div className="flex flex-wrap items-center gap-3">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[--accent] font-semibold">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)] font-semibold">
             Case File // {study.slug}
           </p>
           <span
             className={`font-mono text-[11px] px-2 py-0.5 rounded-[--radius-control] border ${
               study.status === 'Live'
-                ? 'border-[--status-live] text-[--status-live] bg-[--status-live-dim]'
-                : 'border-[--accent] text-[--accent] bg-[--accent-dim]'
+                ? 'border-[var(--status-live)] text-[var(--status-live)] bg-[var(--status-live-dim)]'
+                : 'border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-dim)]'
             }`}
           >
             {study.status === 'Live' ? '● Live Service' : '◐ In Development'}
           </span>
-          <span className="font-mono text-[11px] text-[--text-tertiary]">
+          <span className="font-mono text-[11px] text-[var(--text-tertiary)]">
             {study.timeframe}
           </span>
         </div>
@@ -165,7 +165,7 @@ export default async function CaseStudyPage({
           {study.title}
         </h1>
 
-        <p className="mt-4 text-base sm:text-lg text-[--text-secondary] leading-relaxed">
+        <p className="mt-4 text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
           {study.headline}
         </p>
 
@@ -176,7 +176,7 @@ export default async function CaseStudyPage({
               href={study.links.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[--radius-control] bg-[--accent] text-[--accent-ink] font-semibold hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[--radius-control] bg-[var(--accent)] text-[var(--accent-ink)] font-semibold hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
             >
               <span>Live Application</span>
               <ExternalLink size={13} />
@@ -187,7 +187,7 @@ export default async function CaseStudyPage({
               href={study.links.code}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[--radius-control] border border-[--border-hairline] bg-[--bg-surface-2] text-[--text-secondary] hover:text-[--text-primary] hover:border-[--border-strong] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[--radius-control] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
             >
               <Github size={13} />
               <span>Source Repository</span>
@@ -198,25 +198,25 @@ export default async function CaseStudyPage({
         {/* Problem & Constraints Grid */}
         <div className="mt-12 grid gap-8 sm:grid-cols-2">
           {study.problem && (
-            <article className="rounded-[--radius-card] border border-[--border-hairline] bg-[--bg-surface-1] p-6">
-              <h2 className="font-mono text-xs uppercase tracking-wider text-[--accent] font-semibold">
+            <article className="rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-6">
+              <h2 className="font-mono text-xs uppercase tracking-wider text-[var(--accent)] font-semibold">
                 The Problem
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[--text-secondary]">
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
                 {study.problem}
               </p>
             </article>
           )}
 
           {study.constraints && study.constraints.length > 0 && (
-            <article className="rounded-[--radius-card] border border-[--border-hairline] bg-[--bg-surface-1] p-6">
-              <h2 className="font-mono text-xs uppercase tracking-wider text-[--accent] font-semibold">
+            <article className="rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-6">
+              <h2 className="font-mono text-xs uppercase tracking-wider text-[var(--accent)] font-semibold">
                 Core Constraints
               </h2>
-              <ul className="mt-3 space-y-2 text-sm text-[--text-secondary] leading-relaxed">
+              <ul className="mt-3 space-y-2 text-sm text-[var(--text-secondary)] leading-relaxed">
                 {study.constraints.map((c, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="text-[--accent] font-mono text-xs mt-0.5">•</span>
+                    <span className="text-[var(--accent)] font-mono text-xs mt-0.5">•</span>
                     <span>{c}</span>
                   </li>
                 ))}
@@ -226,27 +226,27 @@ export default async function CaseStudyPage({
         </div>
 
         {/* What I Built */}
-        <div className="mt-10 rounded-[--radius-card] border border-[--border-hairline] bg-[--bg-surface-1] p-6">
-          <h2 className="font-mono text-xs uppercase tracking-wider text-[--accent] font-semibold mb-4">
+        <div className="mt-10 rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-6">
+          <h2 className="font-mono text-xs uppercase tracking-wider text-[var(--accent)] font-semibold mb-4">
             What I Built · Core Deliverables
           </h2>
-          <ul className="space-y-3 text-sm text-[--text-secondary] leading-relaxed">
+          <ul className="space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
             {study.builtBullets.map((bullet, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
-                <CheckCircle2 size={16} className="text-[--accent] shrink-0 mt-0.5" />
+                <CheckCircle2 size={16} className="text-[var(--accent)] shrink-0 mt-0.5" />
                 <span>{bullet}</span>
               </li>
             ))}
           </ul>
           {study.knownLimitations && study.knownLimitations.length > 0 && (
-            <div className="mt-6 pt-5 border-t border-[--border-hairline]">
-              <h3 className="font-mono text-xs uppercase tracking-wider text-[--text-secondary] font-semibold mb-2">
+            <div className="mt-6 pt-5 border-t border-[var(--border-hairline)]">
+              <h3 className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] font-semibold mb-2">
                 Known Limitations
               </h3>
-              <ul className="space-y-1.5 text-sm text-[--text-secondary] leading-relaxed">
+              <ul className="space-y-1.5 text-sm text-[var(--text-secondary)] leading-relaxed">
                 {study.knownLimitations.map((lim, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="text-[--text-tertiary] font-mono text-xs mt-0.5">•</span>
+                    <span className="text-[var(--text-tertiary)] font-mono text-xs mt-0.5">•</span>
                     <span>{lim}</span>
                   </li>
                 ))}
@@ -267,19 +267,19 @@ export default async function CaseStudyPage({
         </section>
 
         {/* Key Architectural Decision Callout */}
-        <div className="mt-10 rounded-[--radius-card] border border-[--border-strong] bg-[--bg-surface-2] p-6">
-          <div className="flex items-center gap-2 text-xs font-mono text-[--accent] font-semibold uppercase tracking-wider">
+        <div className="mt-10 rounded-[--radius-card] border border-[var(--border-strong)] bg-[var(--bg-surface-2)] p-6">
+          <div className="flex items-center gap-2 text-xs font-mono text-[var(--accent)] font-semibold uppercase tracking-wider">
             <ShieldCheck size={16} />
             <span>Key Architectural Decision</span>
           </div>
-          <h3 className="mt-3 text-base sm:text-lg font-bold text-[--text-primary]">
+          <h3 className="mt-3 text-base sm:text-lg font-bold text-[var(--text-primary)]">
             {study.decision.title}
           </h3>
-          <p className="mt-2 text-sm text-[--text-secondary] leading-relaxed">
+          <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
             {study.decision.description}
           </p>
-          <div className="mt-4 pt-3 border-t border-[--border-hairline] font-mono text-xs text-[--text-tertiary]">
-            <span className="text-[--text-secondary] font-semibold">Trade-off: </span>
+          <div className="mt-4 pt-3 border-t border-[var(--border-hairline)] font-mono text-xs text-[var(--text-tertiary)]">
+            <span className="text-[var(--text-secondary)] font-semibold">Trade-off: </span>
             {study.decision.tradeoff}
           </div>
         </div>
@@ -296,15 +296,15 @@ export default async function CaseStudyPage({
 
         {/* Frontend Implementation Note */}
         {study.frontendNote && (
-          <div className="mt-10 rounded-[--radius-card] border border-[--border-hairline] bg-[--bg-surface-1] p-6 font-mono text-xs">
-            <div className="flex items-center gap-2 text-[--text-primary] font-semibold mb-2">
-              <FileCode size={16} className="text-[--accent]" />
+          <div className="mt-10 rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-6 font-mono text-xs">
+            <div className="flex items-center gap-2 text-[var(--text-primary)] font-semibold mb-2">
+              <FileCode size={16} className="text-[var(--accent)]" />
               <span>Frontend Implementation Architecture</span>
             </div>
-            <p className="text-[--text-secondary] leading-relaxed mb-3 font-sans text-sm">
+            <p className="text-[var(--text-secondary)] leading-relaxed mb-3 font-sans text-sm">
               {study.frontendNote.summary}
             </p>
-            <span className="text-[11px] text-[--text-tertiary] bg-[--bg-surface-2] px-2.5 py-1 rounded-[--radius-control] border border-[--border-hairline]">
+            <span className="text-[11px] text-[var(--text-tertiary)] bg-[var(--bg-surface-2)] px-2.5 py-1 rounded-[--radius-control] border border-[var(--border-hairline)]">
               Source Component: {study.frontendNote.filePath}
             </span>
           </div>
@@ -317,13 +317,13 @@ export default async function CaseStudyPage({
               Live Capture
             </h2>
             <CropMarks size={14}>
-              <div className="overflow-hidden rounded-[--radius-card] border border-[--border-hairline] bg-[--bg-surface-2]">
-                <div className="flex items-center justify-between border-b border-[--border-hairline] bg-[--bg-surface-3] px-4 py-2 text-xs font-mono text-[--text-tertiary]">
+              <div className="overflow-hidden rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)]">
+                <div className="flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-surface-3)] px-4 py-2 text-xs font-mono text-[var(--text-tertiary)]">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[--border-strong]" />
-                    <span className="w-2 h-2 rounded-full bg-[--border-strong]" />
-                    <span className="w-2 h-2 rounded-full bg-[--border-strong]" />
-                    <span className="ml-2 text-[11px] text-[--text-secondary] hidden sm:inline">
+                    <span className="w-2 h-2 rounded-full bg-[var(--border-strong)]" />
+                    <span className="w-2 h-2 rounded-full bg-[var(--border-strong)]" />
+                    <span className="w-2 h-2 rounded-full bg-[var(--border-strong)]" />
+                    <span className="ml-2 text-[11px] text-[var(--text-secondary)] hidden sm:inline">
                       {study.links.live}
                     </span>
                   </div>
@@ -356,21 +356,21 @@ export default async function CaseStudyPage({
         )}
 
         {/* Verifiable Repository Evidence */}
-        <section className="mt-12 pt-8 border-t border-[--border-hairline]">
-          <h2 className="font-mono text-xs uppercase tracking-wider text-[--accent] font-semibold mb-4">
+        <section className="mt-12 pt-8 border-t border-[var(--border-hairline)]">
+          <h2 className="font-mono text-xs uppercase tracking-wider text-[var(--accent)] font-semibold mb-4">
             Verifiable Repository Evidence
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {study.evidence.map((ev) => (
               <div
                 key={ev.label}
-                className="rounded-[--radius-card] border border-[--border-hairline] bg-[--bg-surface-1] p-3 text-xs font-mono flex flex-col justify-between"
+                className="rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-3 text-xs font-mono flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-[10px] text-[--text-tertiary] block mb-1">
+                  <span className="text-[10px] text-[var(--text-tertiary)] block mb-1">
                     {ev.label}
                   </span>
-                  <span className="text-xs font-semibold text-[--text-primary] block leading-snug">
+                  <span className="text-xs font-semibold text-[var(--text-primary)] block leading-snug">
                     {ev.value}
                   </span>
                 </div>
@@ -378,7 +378,7 @@ export default async function CaseStudyPage({
                   href={ev.source}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 pt-2 border-t border-[--border-hairline] text-[10px] text-[--accent] hover:underline inline-flex items-center gap-1 truncate"
+                  className="mt-2 pt-2 border-t border-[var(--border-hairline)] text-[10px] text-[var(--accent)] hover:underline inline-flex items-center gap-1 truncate"
                 >
                   <span>Verify Source</span>
                   <ExternalLink size={10} />
@@ -390,14 +390,14 @@ export default async function CaseStudyPage({
 
         {/* What I Would Do Next */}
         {study.whatNext && study.whatNext.length > 0 && (
-          <section className="mt-12 rounded-[--radius-card] border border-[--border-hairline] bg-[--bg-surface-1] p-6">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-[--accent] font-semibold mb-3">
+          <section className="mt-12 rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-6">
+            <h2 className="font-mono text-xs uppercase tracking-wider text-[var(--accent)] font-semibold mb-3">
               Architectural Roadmap · Next Iterations
             </h2>
-            <ul className="space-y-2.5 text-sm text-[--text-secondary] leading-relaxed">
+            <ul className="space-y-2.5 text-sm text-[var(--text-secondary)] leading-relaxed">
               {study.whatNext.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
-                  <ArrowRight size={14} className="text-[--accent] shrink-0 mt-1" />
+                  <ArrowRight size={14} className="text-[var(--accent)] shrink-0 mt-1" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -406,8 +406,8 @@ export default async function CaseStudyPage({
         )}
 
         {/* Contextual Internal Cross-Links to Engineering Notes */}
-        <section className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[--radius-card] border border-[--border-hairline] bg-[--bg-surface-1] px-6 py-4 font-mono text-xs">
-          <span className="text-[--text-tertiary]">
+        <section className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] px-6 py-4 font-mono text-xs">
+          <span className="text-[var(--text-tertiary)]">
             Deep-Dive Engineering Notes &amp; Related Architecture:
           </span>
           <div className="flex flex-wrap items-center gap-4">
@@ -419,7 +419,7 @@ export default async function CaseStudyPage({
                     ? '/blog/multi-model-llm-fallback-router'
                     : '/blog/pgvector-vs-external-vector-db'
               }
-              className="inline-flex items-center gap-1.5 text-[--accent] hover:underline"
+              className="inline-flex items-center gap-1.5 text-[var(--accent)] hover:underline"
             >
               <span>
                 {slug === 'devguard-ai'
@@ -432,7 +432,7 @@ export default async function CaseStudyPage({
             </Link>
             <Link
               href="/projects"
-              className="inline-flex items-center gap-1.5 text-[--text-secondary] hover:text-[--accent] hover:underline"
+              className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent)] hover:underline"
             >
               <span>All Case Files</span>
               <ArrowRight size={13} />

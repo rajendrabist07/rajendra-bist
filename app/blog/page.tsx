@@ -19,16 +19,16 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <main id="main-content" className="min-h-screen bg-[--bg-page] py-32 text-[--text-primary]">
+    <main id="main-content" className="min-h-screen bg-[var(--bg-page)] py-32 text-[var(--text-primary)]">
       <Container>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 font-mono text-xs text-[--text-tertiary] transition-colors hover:text-[--accent] mb-6"
+          className="inline-flex items-center gap-2 font-mono text-xs text-[var(--text-tertiary)] transition-colors hover:text-[var(--accent)] mb-6"
         >
           <ArrowLeft size={14} />
           Back to Overview
         </Link>
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[--accent]">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
           Notes // Engineering
         </p>
         <h1 className="mt-4 text-4xl font-semibold md:text-6xl">
@@ -39,13 +39,13 @@ export default function BlogPage() {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="surface-panel rounded-xl p-6 hover:border-[--border-strong]"
+              className="surface-panel rounded-xl p-6 hover:border-[var(--border-strong)]"
             >
-              <p className="font-mono text-xs text-[--text-tertiary]">
+              <p className="font-mono text-xs text-[var(--text-tertiary)]">
                 {post.date} // {post.readingTime}
               </p>
               <h2 className="mt-4 text-xl font-semibold">{post.title}</h2>
-              <p className="mt-3 text-sm leading-7 text-[--text-secondary]">
+              <p className="mt-3 text-sm leading-7 text-[var(--text-secondary)]">
                 {post.description}
               </p>
             </Link>

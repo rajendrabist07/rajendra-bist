@@ -16,7 +16,7 @@ export const Link: React.FC<LinkProps> = ({
   const external = isExternal ?? (href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:'));
 
   const linkStyles =
-    'inline-flex items-center gap-1 text-[--accent] hover:text-[--text-primary] underline underline-offset-4 decoration-[--border-strong] hover:decoration-[--accent] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring] rounded-sm';
+    'inline-flex items-center gap-1 text-[var(--accent)] hover:text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--border-strong)] hover:decoration-[var(--accent)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded-sm';
 
   if (external) {
     return (

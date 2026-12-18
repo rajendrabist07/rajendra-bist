@@ -240,7 +240,7 @@ export default function Skills() {
   };
 
   return (
-    <section id="skills" className="relative py-20 md:py-28 border-b border-[--border-hairline]">
+    <section id="skills" className="relative py-20 md:py-28 border-b border-[var(--border-hairline)]">
       <div id="stack" className="absolute -top-24" />
       <Container>
         <SectionHeader
@@ -253,7 +253,7 @@ export default function Skills() {
           <div
             role="tablist"
             aria-label="Technology Stack Categories"
-            className="flex items-center gap-1.5 p-1 rounded-[--radius-card] bg-[--bg-surface-2] border border-[--border-hairline] w-max max-w-full font-mono text-xs"
+            className="flex items-center gap-1.5 p-1 rounded-[--radius-card] bg-[var(--bg-surface-2)] border border-[var(--border-hairline)] w-max max-w-full font-mono text-xs"
           >
             {TABS.map((tab, idx) => {
               const isSelected = activeTab === tab.id;
@@ -270,10 +270,10 @@ export default function Skills() {
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => setActiveTab(tab.id)}
                   onKeyDown={(e) => handleKeyDown(e, idx)}
-                  className={`px-3.5 py-1.5 rounded-[--radius-control] transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring] ${
+                  className={`px-3.5 py-1.5 rounded-[--radius-control] transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
                     isSelected
-                      ? 'bg-[--bg-surface-1] text-[--text-primary] font-semibold shadow-sm border border-[--border-hairline]'
-                      : 'text-[--text-tertiary] hover:text-[--text-primary] border border-transparent'
+                      ? 'bg-[var(--bg-surface-1)] text-[var(--text-primary)] font-semibold shadow-sm border border-[var(--border-hairline)]'
+                      : 'text-[var(--text-tertiary)] hover:text-[var(--text-primary)] border border-transparent'
                   }`}
                 >
                   {tab.label}
@@ -296,16 +296,16 @@ export default function Skills() {
               <div
                 key={item.name}
                 tabIndex={0}
-                className="group rounded-[--radius-card] border border-[--border-hairline] bg-[--bg-surface-1] p-4 transition-all hover:border-[--border-strong] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--focus-ring]"
+                className="group rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
               >
                 <div className="flex items-center justify-between mb-3">
                   {/* Real SVG brand logo: monochrome until hover/focus */}
-                  <div className="flex h-9 w-9 items-center justify-center rounded-[--radius-control] bg-[--bg-surface-2] border border-[--border-hairline] text-[--text-secondary] transition-colors group-hover:text-[--accent] group-focus-within:text-[--accent]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-[--radius-control] bg-[var(--bg-surface-2)] border border-[var(--border-hairline)] text-[var(--text-secondary)] transition-colors group-hover:text-[var(--accent)] group-focus-within:text-[var(--accent)]">
                     {Icon ? (
                       <Icon size={18} aria-hidden="true" />
                     ) : (
                       /* Monogram fallback when no SVG icon exists (e.g. Inngest) */
-                      <span className="font-mono font-bold text-xs text-[--text-primary]" aria-hidden="true">
+                      <span className="font-mono font-bold text-xs text-[var(--text-primary)]" aria-hidden="true">
                         {item.monogram}
                       </span>
                     )}
@@ -315,24 +315,24 @@ export default function Skills() {
                   <span
                     className={`font-mono text-[10px] px-2 py-0.5 rounded-[--radius-pill] border ${
                       item.tier === 'Core'
-                        ? 'border-[--accent] text-[--accent] bg-[--accent-dim] font-semibold'
+                        ? 'border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-dim)] font-semibold'
                         : item.tier === 'Working'
-                        ? 'border-[--border-hairline] text-[--text-secondary] bg-[--bg-surface-2]'
+                        ? 'border-[var(--border-hairline)] text-[var(--text-secondary)] bg-[var(--bg-surface-2)]'
                         : item.tier === 'Basics'
-                        ? 'border-[--border-hairline] text-[--text-tertiary] bg-[--bg-surface-2]'
-                        : 'border-dashed border-[--border-hairline] text-[--text-tertiary] bg-[--bg-surface-3]'
+                        ? 'border-[var(--border-hairline)] text-[var(--text-tertiary)] bg-[var(--bg-surface-2)]'
+                        : 'border-dashed border-[var(--border-hairline)] text-[var(--text-tertiary)] bg-[var(--bg-surface-3)]'
                     }`}
                   >
                     {item.tier}
                   </span>
                 </div>
 
-                <h3 className="text-sm font-bold text-[--text-primary] tracking-tight">
+                <h3 className="text-sm font-bold text-[var(--text-primary)] tracking-tight">
                   {item.name}
                 </h3>
 
                 {item.context ? (
-                  <p className="mt-1 text-xs text-[--text-secondary] leading-relaxed line-clamp-2">
+                  <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed line-clamp-2">
                     {item.context}
                   </p>
                 ) : null}
@@ -342,7 +342,7 @@ export default function Skills() {
         </div>
 
         {/* Trademark & Attribution Disclaimer */}
-        <div className="mt-10 pt-4 border-t border-[--line-hair] text-center font-sans text-xs text-[--text-tertiary]">
+        <div className="mt-10 pt-4 border-t border-[var(--line-hair)] text-center font-sans text-xs text-[var(--text-tertiary)]">
           Logos are trademarks of their respective owners.
         </div>
       </Container>

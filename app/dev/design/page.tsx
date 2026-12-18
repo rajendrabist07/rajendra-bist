@@ -65,7 +65,7 @@ CREATE POLICY tenant_isolation ON tenants
       id: 'backend',
       label: 'Backend & Schema',
       content: (
-        <div className="p-4 font-mono text-xs text-[--text-secondary] space-y-2">
+        <div className="p-4 font-mono text-xs text-[var(--text-secondary)] space-y-2">
           <p>• Node.js & Express REST APIs with Zod schema validation</p>
           <p>• PostgreSQL Row-Level Security & pgvector similarity search</p>
           <p>• Prisma ORM with strict migration pipelines</p>
@@ -76,7 +76,7 @@ CREATE POLICY tenant_isolation ON tenants
       id: 'frontend',
       label: 'Frontend & UI',
       content: (
-        <div className="p-4 font-mono text-xs text-[--text-secondary] space-y-2">
+        <div className="p-4 font-mono text-xs text-[var(--text-secondary)] space-y-2">
           <p>• Next.js 15 App Router with server-rendered reading surfaces</p>
           <p>• Tailwind CSS v4 design tokens and semantic variables</p>
           <p>• Keyboard-accessible dialogs and WAI-ARIA command palettes</p>
@@ -86,19 +86,19 @@ CREATE POLICY tenant_isolation ON tenants
   ];
 
   return (
-    <main className="min-h-screen bg-[--bg-page] text-[--text-primary] py-12 selection:bg-[--accent-dim] selection:text-[--text-primary]">
+    <main className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] py-12 selection:bg-[var(--accent-dim)] selection:text-[var(--text-primary)]">
       <Container>
         {/* Header bar */}
-        <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-[--border-hairline]">
+        <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-[var(--border-hairline)]">
           <div>
             <div className="flex items-center gap-2 mb-2">
               <Annotation>Design Specification</Annotation>
               <Chip variant="blueprint">Direction A Blueprint</Chip>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[--text-primary]">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
               Design System & Primitives
             </h1>
-            <p className="mt-1 text-sm text-[--text-secondary] max-w-[68ch]">
+            <p className="mt-1 text-sm text-[var(--text-secondary)] max-w-[68ch]">
               Complete catalog of accessible, WCAG 2.2 compliant tokens and UI primitives built for the Rajendra Bist portfolio rebuild.
             </p>
           </div>
@@ -113,7 +113,7 @@ CREATE POLICY tenant_isolation ON tenants
         <Section id="buttons">
           <div className="mb-4">
             <Annotation>Interactive Actions</Annotation>
-            <h2 className="text-xl font-bold mt-1 text-[--text-primary]">Buttons & Links</h2>
+            <h2 className="text-xl font-bold mt-1 text-[var(--text-primary)]">Buttons & Links</h2>
           </div>
           <Surface level={1} className="p-6 space-y-6">
             <div className="flex flex-wrap items-center gap-4">
@@ -136,7 +136,7 @@ CREATE POLICY tenant_isolation ON tenants
                 Disabled
               </Button>
             </div>
-            <div className="flex items-center gap-6 pt-4 border-t border-[--border-hairline]">
+            <div className="flex items-center gap-6 pt-4 border-t border-[var(--border-hairline)]">
               <Link href="/">Internal Link</Link>
               <Link href="https://github.com/rajendrabist07/nexus-ai-workspace" isExternal>
                 External GitHub Link
@@ -149,27 +149,27 @@ CREATE POLICY tenant_isolation ON tenants
         <Section id="surfaces">
           <div className="mb-4">
             <Annotation>Elevation Tiers</Annotation>
-            <h2 className="text-xl font-bold mt-1 text-[--text-primary]">Surface Levels (3 Tiers)</h2>
+            <h2 className="text-xl font-bold mt-1 text-[var(--text-primary)]">Surface Levels (3 Tiers)</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Surface level={1} interactive className="p-6">
-              <span className="font-mono text-xs text-[--accent]">Surface Level 1</span>
-              <h3 className="text-base font-semibold mt-2 text-[--text-primary]">Card Base</h3>
-              <p className="text-sm text-[--text-secondary] mt-1">
+              <span className="font-mono text-xs text-[var(--accent)]">Surface Level 1</span>
+              <h3 className="text-base font-semibold mt-2 text-[var(--text-primary)]">Card Base</h3>
+              <p className="text-sm text-[var(--text-secondary)] mt-1">
                 Base card surface (<code className="text-xs">--bg-surface-1</code>) with hairline border.
               </p>
             </Surface>
             <Surface level={2} interactive className="p-6">
-              <span className="font-mono text-xs text-[--accent]">Surface Level 2</span>
-              <h3 className="text-base font-semibold mt-2 text-[--text-primary]">Elevated Surface</h3>
-              <p className="text-sm text-[--text-secondary] mt-1">
+              <span className="font-mono text-xs text-[var(--accent)]">Surface Level 2</span>
+              <h3 className="text-base font-semibold mt-2 text-[var(--text-primary)]">Elevated Surface</h3>
+              <p className="text-sm text-[var(--text-secondary)] mt-1">
                 Elevated card (<code className="text-xs">--bg-surface-2</code>) with strong border.
               </p>
             </Surface>
             <Surface level={3} className="p-6">
-              <span className="font-mono text-xs text-[--accent]">Surface Level 3</span>
-              <h3 className="text-base font-semibold mt-2 text-[--text-primary]">Code Container</h3>
-              <p className="text-sm text-[--text-secondary] mt-1">
+              <span className="font-mono text-xs text-[var(--accent)]">Surface Level 3</span>
+              <h3 className="text-base font-semibold mt-2 text-[var(--text-primary)]">Code Container</h3>
+              <p className="text-sm text-[var(--text-secondary)] mt-1">
                 Inset container (<code className="text-xs">--bg-surface-3</code>) for code and data.
               </p>
             </Surface>
@@ -180,7 +180,7 @@ CREATE POLICY tenant_isolation ON tenants
         <Section id="chips">
           <div className="mb-4">
             <Annotation>Status & Metadata</Annotation>
-            <h2 className="text-xl font-bold mt-1 text-[--text-primary]">Chips, Annotations & Tooltips</h2>
+            <h2 className="text-xl font-bold mt-1 text-[var(--text-primary)]">Chips, Annotations & Tooltips</h2>
           </div>
           <Surface level={1} className="p-6 flex flex-wrap items-center gap-4">
             <Chip variant="status" activeDot>
@@ -191,7 +191,7 @@ CREATE POLICY tenant_isolation ON tenants
             <Chip variant="blueprint">Deployed Services: 2</Chip>
             <Annotation>New Delhi, India</Annotation>
             <Tooltip content="Live in New Delhi, India (IST UTC+5:30)">
-              <button className="px-3 py-1 font-mono text-xs text-[--text-secondary] border border-[--border-hairline] rounded-[--radius-control] hover:border-[--border-strong] cursor-help">
+              <button className="px-3 py-1 font-mono text-xs text-[var(--text-secondary)] border border-[var(--border-hairline)] rounded-[--radius-control] hover:border-[var(--border-strong)] cursor-help">
                 Hover for Tooltip
               </button>
             </Tooltip>
@@ -202,7 +202,7 @@ CREATE POLICY tenant_isolation ON tenants
         <Section id="code">
           <div className="mb-4">
             <Annotation>Schema Definition</Annotation>
-            <h2 className="text-xl font-bold mt-1 text-[--text-primary]">CodeWindow (Blueprint CAD Frame)</h2>
+            <h2 className="text-xl font-bold mt-1 text-[var(--text-primary)]">CodeWindow (Blueprint CAD Frame)</h2>
           </div>
           <CodeWindow
             title="migration.sql"
@@ -218,7 +218,7 @@ CREATE POLICY tenant_isolation ON tenants
             <div>
               <div className="mb-4">
                 <Annotation>Category Filters</Annotation>
-                <h2 className="text-xl font-bold mt-1 text-[--text-primary]">Tabs (WAI-ARIA)</h2>
+                <h2 className="text-xl font-bold mt-1 text-[var(--text-primary)]">Tabs (WAI-ARIA)</h2>
               </div>
               <Surface level={1} className="p-6">
                 <Tabs items={tabItems} />
@@ -227,7 +227,7 @@ CREATE POLICY tenant_isolation ON tenants
             <div>
               <div className="mb-4">
                 <Annotation>Milestone Log</Annotation>
-                <h2 className="text-xl font-bold mt-1 text-[--text-primary]">Timeline (Dual-Lane Log)</h2>
+                <h2 className="text-xl font-bold mt-1 text-[var(--text-primary)]">Timeline (Dual-Lane Log)</h2>
               </div>
               <Surface level={1} className="p-6">
                 <Timeline entries={timelineEntries} />
@@ -240,7 +240,7 @@ CREATE POLICY tenant_isolation ON tenants
         <Section id="fields">
           <div className="mb-4">
             <Annotation>Input Fields</Annotation>
-            <h2 className="text-xl font-bold mt-1 text-[--text-primary]">Form Fields & Validation</h2>
+            <h2 className="text-xl font-bold mt-1 text-[var(--text-primary)]">Form Fields & Validation</h2>
           </div>
           <Surface level={1} className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
             <Field
@@ -268,12 +268,12 @@ CREATE POLICY tenant_isolation ON tenants
         <Section id="cropmarks">
           <div className="mb-4">
             <Annotation>Identity Viewfinder</Annotation>
-            <h2 className="text-xl font-bold mt-1 text-[--text-primary]">CropMarks & 4:5 Portrait Viewfinder</h2>
+            <h2 className="text-xl font-bold mt-1 text-[var(--text-primary)]">CropMarks & 4:5 Portrait Viewfinder</h2>
           </div>
           <div className="flex flex-col sm:flex-row items-center gap-8">
             <div className="w-64 max-w-[400px]">
               <CropMarks size={18}>
-                <div className="relative aspect-[4/5] w-full rounded-[--radius-control] overflow-hidden border border-[--border-hairline] bg-[--bg-surface-2]">
+                <div className="relative aspect-[4/5] w-full rounded-[--radius-control] overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface-2)]">
                   <Image
                     src="/images/rajendra-bist-portrait.webp"
                     alt="Rajendra Bist"
@@ -281,17 +281,17 @@ CREATE POLICY tenant_isolation ON tenants
                     sizes="(max-width: 640px) 100vw, 256px"
                     className="object-cover object-top"
                   />
-                  <div className="absolute bottom-2 right-2 bg-[--bg-page] border border-[--border-strong] px-2 py-0.5 rounded-[--radius-control] font-mono text-[10px] text-[--accent]">
+                  <div className="absolute bottom-2 right-2 bg-[var(--bg-page)] border border-[var(--border-strong)] px-2 py-0.5 rounded-[--radius-control] font-mono text-[10px] text-[var(--accent)]">
                     New Delhi, India
                   </div>
                 </div>
               </CropMarks>
             </div>
             <div className="space-y-4 max-w-[68ch]">
-              <h3 className="text-lg font-semibold text-[--text-primary]">
+              <h3 className="text-lg font-semibold text-[var(--text-primary)]">
                 Technical Viewfinder Anatomy
               </h3>
-              <p className="text-sm text-[--text-secondary] leading-relaxed">
+              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                 Replaces conventional AI template rounded avatars with an engineering drafting viewfinder.
                 Corner L-brackets (CropMarks) frame the portrait with high-contrast coordinate chips and WebP/AVIF 4:5 derivatives under 35 KB.
               </p>
@@ -308,14 +308,14 @@ CREATE POLICY tenant_isolation ON tenants
         <Section id="toasts-icons">
           <div className="mb-4">
             <Annotation>System Notifications</Annotation>
-            <h2 className="text-xl font-bold mt-1 text-[--text-primary]">Toasts & Icons</h2>
+            <h2 className="text-xl font-bold mt-1 text-[var(--text-primary)]">Toasts & Icons</h2>
           </div>
           <Surface level={1} className="p-6 space-y-6">
             <div className="flex flex-wrap items-center gap-4">
               <Toast message="Email copied to clipboard (rajendrabist396@gmail.com)" variant="success" />
               <Toast message="System status: Available immediately" variant="info" />
             </div>
-            <div className="pt-4 border-t border-[--border-hairline] flex items-center gap-6 text-[--text-primary]">
+            <div className="pt-4 border-t border-[var(--border-hairline)] flex items-center gap-6 text-[var(--text-primary)]">
               <Icon name="github" size={20} label="GitHub" />
               <Icon name="linkedin" size={20} label="LinkedIn" />
               <Icon name="mail" size={20} label="Email" />

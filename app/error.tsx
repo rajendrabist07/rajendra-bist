@@ -13,15 +13,15 @@ export default function Error({
   }, []);
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[--bg-page] px-6 text-[--text-primary]">
+    <main className="flex min-h-screen items-center justify-center bg-[var(--bg-page)] px-6 text-[var(--text-primary)]">
       <section className="max-w-md text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[--accent]">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
           500 // SYSTEM ERROR
         </p>
         <h1 className="mt-4 text-3xl font-semibold">
           This page failed to load.
         </h1>
-        <p className="mt-3 text-[--text-secondary]">
+        <p className="mt-3 text-[var(--text-secondary)]">
           The error was recorded locally. Try the page again.
         </p>
         <div className="mt-6 flex justify-center gap-3 font-mono text-xs">
@@ -34,7 +34,7 @@ export default function Error({
           </button>
           <a
             href="/"
-            className="premium-button-secondary rounded-xl px-5 py-3 font-semibold transition-all hover:border-[--accent]"
+            className="premium-button-secondary rounded-xl px-5 py-3 font-semibold transition-all hover:border-[var(--accent)]"
           >
             Return Home
           </a>

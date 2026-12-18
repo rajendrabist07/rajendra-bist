@@ -29,11 +29,11 @@ export const Tooltip: React.FC<TooltipProps> = ({
         <div
           id={tooltipId}
           role="tooltip"
-          className="absolute z-50 px-2.5 py-1 text-xs font-mono text-[--text-primary] bg-[--bg-surface-3] border border-[--border-strong] rounded-[--radius-control] shadow-lg whitespace-nowrap bottom-full left-1/2 -translate-x-1/2 mb-1.5 pointer-events-none"
+          className="absolute z-50 px-2.5 py-1 text-xs font-mono text-[var(--text-primary)] bg-[var(--bg-surface-3)] border border-[var(--border-strong)] rounded-[--radius-control] shadow-lg whitespace-nowrap bottom-full left-1/2 -translate-x-1/2 mb-1.5 pointer-events-none"
         >
           {content}
           <div
-            className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[--border-strong]"
+            className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[var(--border-strong)]"
             aria-hidden="true"
           />
         </div>
