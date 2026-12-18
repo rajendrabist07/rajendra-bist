@@ -37,22 +37,13 @@ test.describe('Phase 4A Sections & Primitives', () => {
     await expect(credentialsBlock).toBeVisible();
     await expect(credentialsBlock.getByText('Full-Stack Web Development Certification')).toBeVisible();
 
-    // 4. Stack section: tablist keyboard navigation & SVG logos
+    // 4. Stack section: 4 grouped categories & SVG logos
     const stackSection = page.locator('#skills');
     await expect(stackSection).toBeVisible();
-    const tablist = stackSection.getByRole('tablist');
-    await expect(tablist).toBeVisible();
-
-    const allTab = stackSection.getByRole('tab', { name: 'All Technologies' });
-    const backendTab = stackSection.getByRole('tab', { name: 'Backend & Systems' });
-    await expect(allTab).toHaveAttribute('aria-selected', 'true');
-
-    // Keyboard navigation on tabs
-    await allTab.focus();
-    await page.keyboard.press('ArrowRight');
-    await expect(backendTab).toHaveAttribute('aria-selected', 'true');
-    await page.keyboard.press('ArrowLeft');
-    await expect(allTab).toHaveAttribute('aria-selected', 'true');
+    await expect(stackSection.getByRole('heading', { name: 'Backend' })).toBeVisible();
+    await expect(stackSection.getByRole('heading', { name: 'Database' })).toBeVisible();
+    await expect(stackSection.getByRole('heading', { name: 'Frontend' })).toBeVisible();
+    await expect(stackSection.getByRole('heading', { name: 'Tooling' })).toBeVisible();
 
     // Verify Monogram fallback for Inngest
     await expect(stackSection.getByText('IN', { exact: true })).toBeVisible();

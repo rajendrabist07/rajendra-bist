@@ -85,30 +85,20 @@ test.describe('WCAG 2.2 AA Axe Audits - Interactive States', () => {
       expect(results.violations).toEqual([]);
     });
 
-    test(`Axe interactive: Skills Tab Panels switched (${theme} theme)`, async ({ page, context }) => {
+    test(`Axe interactive: Project Details Disclosure expanded (${theme} theme)`, async ({ page, context }) => {
       await page.setViewportSize({ width: 1280, height: 800 });
       await context.addCookies([{ name: 'theme', value: theme, domain: '127.0.0.1', path: '/' }]);
       await page.emulateMedia({ colorScheme: theme });
       await page.goto('/');
       await page.waitForLoadState('networkidle');
 
-      // Switch to Backend tab
-      const backendTab = page.locator('#tab-backend');
-      await backendTab.scrollIntoViewIfNeeded();
-      await backendTab.click();
+      // Expand first project's Details disclosure
+      const detailsSummary = page.locator('#project-nexus-ai-workspace details summary').first();
+      await detailsSummary.scrollIntoViewIfNeeded();
+      await detailsSummary.click();
       await page.waitForTimeout(300);
 
-      let results = await new AxeBuilder({ page })
-        .withTags(AXE_TAGS)
-        .analyze();
-      expect(results.violations).toEqual([]);
-
-      // Switch to Frontend tab
-      const frontendTab = page.locator('#tab-frontend');
-      await frontendTab.click();
-      await page.waitForTimeout(300);
-
-      results = await new AxeBuilder({ page })
+      const results = await new AxeBuilder({ page })
         .withTags(AXE_TAGS)
         .analyze();
       expect(results.violations).toEqual([]);
