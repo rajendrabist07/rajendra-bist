@@ -148,7 +148,7 @@ export default async function CaseStudyPage({
             Case File // {study.slug}
           </p>
           <span
-            className={`font-mono text-[11px] px-2 py-0.5 rounded-[--radius-control] border ${
+            className={`font-mono text-[11px] px-2 py-0.5 rounded-[var(--radius-control)] border ${
               study.status === 'Live'
                 ? 'border-[var(--status-live)] text-[var(--status-live)] bg-[var(--status-live-dim)]'
                 : 'border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-dim)]'
@@ -176,7 +176,7 @@ export default async function CaseStudyPage({
               href={study.links.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[--radius-control] bg-[var(--accent)] text-[var(--accent-ink)] font-semibold hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--accent)] text-[var(--accent-ink)] font-semibold hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
             >
               <span>Live Application</span>
               <ExternalLink size={13} />
@@ -187,7 +187,7 @@ export default async function CaseStudyPage({
               href={study.links.code}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[--radius-control] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
             >
               <Github size={13} />
               <span>Source Repository</span>
@@ -198,7 +198,7 @@ export default async function CaseStudyPage({
         {/* Problem & Constraints Grid */}
         <div className="mt-12 grid gap-8 sm:grid-cols-2">
           {study.problem && (
-            <article className="rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-6">
+            <article className="rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-6">
               <h2 className="font-mono text-xs uppercase tracking-wider text-[var(--accent)] font-semibold">
                 The Problem
               </h2>
@@ -209,7 +209,7 @@ export default async function CaseStudyPage({
           )}
 
           {study.constraints && study.constraints.length > 0 && (
-            <article className="rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-6">
+            <article className="rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-6">
               <h2 className="font-mono text-xs uppercase tracking-wider text-[var(--accent)] font-semibold">
                 Core Constraints
               </h2>
@@ -226,7 +226,7 @@ export default async function CaseStudyPage({
         </div>
 
         {/* What I Built */}
-        <div className="mt-10 rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-6">
+        <div className="mt-10 rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-6">
           <h2 className="font-mono text-xs uppercase tracking-wider text-[var(--accent)] font-semibold mb-4">
             What I Built · Core Deliverables
           </h2>
@@ -267,7 +267,7 @@ export default async function CaseStudyPage({
         </section>
 
         {/* Key Architectural Decision Callout */}
-        <div className="mt-10 rounded-[--radius-card] border border-[var(--border-strong)] bg-[var(--bg-surface-2)] p-6">
+        <div className="mt-10 rounded-[var(--radius-card)] border border-[var(--border-strong)] bg-[var(--bg-surface-2)] p-6">
           <div className="flex items-center gap-2 text-xs font-mono text-[var(--accent)] font-semibold uppercase tracking-wider">
             <ShieldCheck size={16} />
             <span>Key Architectural Decision</span>
@@ -296,7 +296,7 @@ export default async function CaseStudyPage({
 
         {/* Frontend Implementation Note */}
         {study.frontendNote && (
-          <div className="mt-10 rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-6 font-mono text-xs">
+          <div className="mt-10 rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-6 font-mono text-xs">
             <div className="flex items-center gap-2 text-[var(--text-primary)] font-semibold mb-2">
               <FileCode size={16} className="text-[var(--accent)]" />
               <span>Frontend Implementation Architecture</span>
@@ -304,7 +304,7 @@ export default async function CaseStudyPage({
             <p className="text-[var(--text-secondary)] leading-relaxed mb-3 font-sans text-sm">
               {study.frontendNote.summary}
             </p>
-            <span className="text-[11px] text-[var(--text-tertiary)] bg-[var(--bg-surface-2)] px-2.5 py-1 rounded-[--radius-control] border border-[var(--border-hairline)]">
+            <span className="text-[11px] text-[var(--text-tertiary)] bg-[var(--bg-surface-2)] px-2.5 py-1 rounded-[var(--radius-control)] border border-[var(--border-hairline)]">
               Source Component: {study.frontendNote.filePath}
             </span>
           </div>
@@ -317,7 +317,7 @@ export default async function CaseStudyPage({
               Live Capture
             </h2>
             <CropMarks size={14}>
-              <div className="overflow-hidden rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)]">
+              <div className="overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)]">
                 <div className="flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-surface-3)] px-4 py-2 text-xs font-mono text-[var(--text-tertiary)]">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[var(--border-strong)]" />
@@ -364,7 +364,7 @@ export default async function CaseStudyPage({
             {study.evidence.map((ev) => (
               <div
                 key={ev.label}
-                className="rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-3 text-xs font-mono flex flex-col justify-between"
+                className="rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-3 text-xs font-mono flex flex-col justify-between"
               >
                 <div>
                   <span className="text-[10px] text-[var(--text-tertiary)] block mb-1">
@@ -390,7 +390,7 @@ export default async function CaseStudyPage({
 
         {/* What I Would Do Next */}
         {study.whatNext && study.whatNext.length > 0 && (
-          <section className="mt-12 rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-6">
+          <section className="mt-12 rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-6">
             <h2 className="font-mono text-xs uppercase tracking-wider text-[var(--accent)] font-semibold mb-3">
               Architectural Roadmap · Next Iterations
             </h2>
@@ -406,7 +406,7 @@ export default async function CaseStudyPage({
         )}
 
         {/* Contextual Internal Cross-Links to Engineering Notes */}
-        <section className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] px-6 py-4 font-mono text-xs">
+        <section className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] px-6 py-4 font-mono text-xs">
           <span className="text-[var(--text-tertiary)]">
             Deep-Dive Engineering Notes &amp; Related Architecture:
           </span>

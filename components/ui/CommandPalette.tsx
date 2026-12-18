@@ -231,7 +231,7 @@ export default function CommandPalette() {
         onClick={(e) => e.stopPropagation()}
         role="document"
         data-lenis-prevent
-        className="w-full max-w-2xl bg-[var(--bg-surface-1)] border border-[var(--line-soft)] rounded-[16px] shadow-2xl overflow-hidden font-sans text-sm text-[var(--text-primary)]"
+        className="w-full max-w-2xl bg-[var(--bg-surface-1)] border border-[var(--line-soft)] rounded-[var(--radius-dialog)] shadow-[var(--shadow-raised)] overflow-hidden font-sans text-sm text-[var(--text-primary)]"
       >
         {/* Mode switcher tabs + Close header */}
         <div className="flex items-center justify-between border-b border-[var(--line-hair)] bg-[var(--bg-surface-2)] px-3 py-2">
@@ -301,35 +301,35 @@ export default function CommandPalette() {
               <Command.Group heading="Navigation" className="text-xs font-sans text-[var(--text-tertiary)] px-2 py-1">
                 <Command.Item
                   onSelect={() => navigateTo('#about')}
-                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
                 >
                   <Icon name="arrow-right" size={12} className="text-[var(--accent)]" />
                   <span>About & Identity</span>
                 </Command.Item>
                 <Command.Item
                   onSelect={() => navigateTo('#projects')}
-                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
                 >
                   <Icon name="arrow-right" size={12} className="text-[var(--accent)]" />
                   <span>Projects & Case Studies (Nexus, DevGuard, Sovereign)</span>
                 </Command.Item>
                 <Command.Item
                   onSelect={() => navigateTo('#skills')}
-                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
                 >
                   <Icon name="arrow-right" size={12} className="text-[var(--accent)]" />
                   <span>Technical Stack</span>
                 </Command.Item>
                 <Command.Item
                   onSelect={() => navigateTo('#experience')}
-                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
                 >
                   <Icon name="arrow-right" size={12} className="text-[var(--accent)]" />
                   <span>Experience & Timeline</span>
                 </Command.Item>
                 <Command.Item
                   onSelect={() => navigateTo('#contact')}
-                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
                 >
                   <Icon name="arrow-right" size={12} className="text-[var(--accent)]" />
                   <span>Contact Hub</span>
@@ -339,28 +339,28 @@ export default function CommandPalette() {
               <Command.Group heading="External & Actions" className="text-xs font-sans text-[var(--text-tertiary)] px-2 py-1 mt-2">
                 <Command.Item
                   onSelect={() => navigateTo(FACTS.resume.url)}
-                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
                 >
                   <Icon name="copy" size={12} className="text-[var(--accent)]" />
                   <span>Download Resume (PDF)</span>
                 </Command.Item>
                 <Command.Item
                   onSelect={() => navigateTo(FACTS.contact.github)}
-                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
                 >
                   <Icon name="github" size={12} className="text-[var(--text-primary)]" />
                   <span>GitHub Profile (@rajendrabist07)</span>
                 </Command.Item>
                 <Command.Item
                   onSelect={() => navigateTo(FACTS.contact.linkedin)}
-                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--accent-dim)] cursor-pointer"
                 >
                   <Icon name="linkedin" size={12} className="text-[var(--text-primary)]" />
                   <span>LinkedIn Profile</span>
                 </Command.Item>
                 <Command.Item
                   onSelect={() => setMode('ai')}
-                  className="flex items-center gap-2 px-3 py-2 rounded-[--radius-control] text-xs text-[var(--accent)] hover:bg-[var(--accent-dim)] cursor-pointer font-medium"
+                  className="flex items-center gap-2 px-3 py-2 rounded-[var(--radius-control)] text-xs text-[var(--accent)] hover:bg-[var(--accent-dim)] cursor-pointer font-medium"
                 >
                   <Icon name="message-square" size={12} className="text-[var(--accent)]" />
                   <span>Switch to Ask AI Assistant</span>
@@ -442,8 +442,8 @@ export default function CommandPalette() {
                       <div
                         className={`max-w-[88%] px-3.5 py-2.5 text-[13px] leading-relaxed ${
                           msg.role === 'user'
-                            ? 'bg-[var(--accent-dim)] text-[var(--text-primary)] border border-[var(--line-accent)] rounded-[14px] rounded-br-[4px] font-medium'
-                            : 'bg-[var(--bg-surface-2)] text-[var(--text-primary)] border border-[var(--line-soft)] rounded-[14px] rounded-bl-[4px]'
+                            ? 'bg-[var(--accent-dim)] text-[var(--text-primary)] border border-[var(--line-accent)] rounded-[var(--radius-card)] font-medium'
+                            : 'bg-[var(--bg-surface-2)] text-[var(--text-primary)] border border-[var(--line-soft)] rounded-[var(--radius-card)]'
                         }`}
                       >
                         {msg.role === 'user' ? (

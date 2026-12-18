@@ -99,13 +99,13 @@
 }
 
 :root {
-  /* Radii — Soft Blueprint (Message 9B) */
-  --radius-control: 8px;
-  --radius-card: 14px;
-  --radius-feature: 20px;
+  /* Radii — Crisp 4px Blueprint Scale */
+  --radius-control: 4px;
+  --radius-card: 4px;
+  --radius-feature: 8px;
   --radius-pill: 999px;
-  --radius-dialog: 16px;
-  --radius-annotation: 6px;
+  --radius-dialog: 4px;
+  --radius-annotation: 4px;
 
   /* Fluid Typography Scale */
   --text-display: clamp(2.5rem, 6vw, 4.2rem);

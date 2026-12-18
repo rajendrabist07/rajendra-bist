@@ -13,13 +13,13 @@ export const Surface: React.FC<SurfaceProps> = ({
   ...props
 }) => {
   const levelStyles = {
-    1: 'bg-[var(--bg-surface-1)] border border-[var(--border-hairline)] rounded-[--radius-card]',
-    2: 'bg-[var(--bg-surface-2)] border border-[var(--border-strong)] rounded-[--radius-card]',
-    3: 'bg-[var(--bg-surface-3)] border border-[var(--border-hairline)] rounded-[--radius-control]',
+    1: 'bg-[var(--bg-surface-1)] border border-[var(--border-hairline)] rounded-[var(--radius-card)]',
+    2: 'bg-[var(--bg-surface-2)] border border-[var(--border-strong)] rounded-[var(--radius-card)]',
+    3: 'bg-[var(--bg-surface-3)] border border-[var(--border-hairline)] rounded-[var(--radius-control)]',
   }[level];
 
   const interactiveStyles = interactive
-    ? 'hover:border-[var(--border-strong)] hover:shadow-[0_0_24px_var(--accent-dim)] transition-all duration-[var(--duration-standard)]'
+    ? 'hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-soft)] transition-all duration-[var(--duration-standard)]'
     : '';
 
   return (

@@ -56,7 +56,7 @@ export default async function About() {
               return (
                 <div
                   key={step.number}
-                  className="rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-5 flex flex-col justify-between transition-colors hover:border-[var(--border-strong)] group"
+                  className="rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-5 flex flex-col justify-between transition-colors hover:border-[var(--border-strong)] group"
                 >
                   <div>
                     <div className="flex items-center justify-between font-mono text-xs mb-3">

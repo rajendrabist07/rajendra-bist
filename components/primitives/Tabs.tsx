@@ -39,7 +39,7 @@ export const Tabs: React.FC<TabsProps> = ({
               aria-controls={`panel-${tab.id}`}
               tabIndex={isSelected ? 0 : -1}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-4 py-2 font-mono text-xs uppercase tracking-wider transition-all duration-[var(--duration-micro)] cursor-pointer rounded-t-[--radius-control] border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
+              className={`px-4 py-2 font-mono text-xs uppercase tracking-wider transition-all duration-[var(--duration-micro)] cursor-pointer rounded-t-[var(--radius-control)] border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
                 isSelected
                   ? 'border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-dim)]'
                   : 'border-transparent text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] hover:border-[var(--border-strong)]'

@@ -176,11 +176,11 @@ export default function Contact() {
 
         {/* Availability & Timezone Badges */}
         <div className="mt-4 flex flex-wrap items-center gap-3 font-sans text-xs">
-          <span className="inline-flex items-center gap-2 rounded-[--radius-control] border border-[var(--status-live)]/30 bg-[var(--status-live-dim)] px-3 py-1 text-[var(--status-live)] font-medium">
+          <span className="inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-[var(--status-live)]/30 bg-[var(--status-live-dim)] px-3 py-1 text-[var(--status-live)] font-medium">
             <span className="h-2 w-2 rounded-full bg-[var(--status-live)] animate-pulse" />
             {PERSONAL.availability.formatted}
           </span>
-          <span className="rounded-[--radius-control] border border-[var(--line-hair)] bg-[var(--bg-surface-2)] px-3 py-1 text-[var(--text-tertiary)]">
+          <span className="rounded-[var(--radius-control)] border border-[var(--line-hair)] bg-[var(--bg-surface-2)] px-3 py-1 text-[var(--text-tertiary)]">
             New Delhi · IST (UTC+5:30)
           </span>
         </div>
@@ -190,7 +190,7 @@ export default function Contact() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="rounded-[--radius-card] border border-[var(--line-soft)] bg-[var(--bg-surface-1)] p-6 shadow-xl [box-shadow:var(--inner-highlight)] sm:p-8"
+            className="rounded-[var(--radius-card)] border border-[var(--line-soft)] bg-[var(--bg-surface-1)] p-6 shadow-xl [box-shadow:var(--inner-highlight)] sm:p-8"
           >
             <div className="flex items-center justify-between border-b border-[var(--line-hair)] pb-4 font-sans text-xs">
               <span className="font-bold text-[var(--text-primary)]">
@@ -206,7 +206,7 @@ export default function Contact() {
               <div
                 role="alert"
                 aria-live="assertive"
-                className="mt-6 flex items-start gap-2.5 rounded-[--radius-control] border border-red-500/40 bg-red-500/10 p-3.5 font-mono text-xs text-red-700 dark:text-red-400 font-medium"
+                className="mt-6 flex items-start gap-2.5 rounded-[var(--radius-control)] border border-red-500/40 bg-red-500/10 p-3.5 font-mono text-xs text-red-700 dark:text-red-400 font-medium"
               >
                 <AlertCircle size={16} className="shrink-0 mt-0.5" />
                 <span>
@@ -230,7 +230,7 @@ export default function Contact() {
               <div
                 role="status"
                 aria-live="polite"
-                className="mt-6 flex items-start gap-2.5 rounded-[--radius-control] border border-[var(--status-live)] bg-[var(--status-live-dim)] p-3.5 font-mono text-xs text-[var(--status-live)]"
+                className="mt-6 flex items-start gap-2.5 rounded-[var(--radius-control)] border border-[var(--status-live)] bg-[var(--status-live-dim)] p-3.5 font-mono text-xs text-[var(--status-live)]"
               >
                 <CheckCircle2 size={16} className="shrink-0 mt-0.5" />
                 <span>{feedback}</span>
@@ -261,7 +261,7 @@ export default function Contact() {
                   onChange={(e) => updateField('name', e.target.value)}
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                  className={`mt-1.5 w-full rounded-[--radius-control] border bg-[var(--bg-surface-2)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition-all placeholder:text-[var(--text-tertiary)] focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--focus-ring)] ${
+                  className={`mt-1.5 w-full rounded-[var(--radius-control)] border bg-[var(--bg-surface-2)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition-all placeholder:text-[var(--text-tertiary)] focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--focus-ring)] ${
                     errors.name ? 'border-red-500/80 ring-1 ring-red-500/40' : 'border-[var(--border-hairline)]'
                   }`}
                   placeholder="e.g. Alex Mercer"
@@ -287,7 +287,7 @@ export default function Contact() {
                   onChange={(e) => updateField('email', e.target.value)}
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                  className={`mt-1.5 w-full rounded-[--radius-control] border bg-[var(--bg-surface-2)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition-all placeholder:text-[var(--text-tertiary)] focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--focus-ring)] ${
+                  className={`mt-1.5 w-full rounded-[var(--radius-control)] border bg-[var(--bg-surface-2)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition-all placeholder:text-[var(--text-tertiary)] focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--focus-ring)] ${
                     errors.email ? 'border-red-500/80 ring-1 ring-red-500/40' : 'border-[var(--border-hairline)]'
                   }`}
                   placeholder="alex@company.com"
@@ -313,7 +313,7 @@ export default function Contact() {
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? 'contact-message-error' : undefined}
                   rows={5}
-                  className={`mt-1.5 w-full resize-none rounded-[--radius-control] border bg-[var(--bg-surface-2)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition-all placeholder:text-[var(--text-tertiary)] focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--focus-ring)] ${
+                  className={`mt-1.5 w-full resize-none rounded-[var(--radius-control)] border bg-[var(--bg-surface-2)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition-all placeholder:text-[var(--text-tertiary)] focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--focus-ring)] ${
                     errors.message ? 'border-red-500/80 ring-1 ring-red-500/40' : 'border-[var(--border-hairline)]'
                   }`}
                   placeholder="Detail the engineering team, role requirements, or architectural challenges..."
@@ -332,7 +332,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-[--radius-control] bg-[var(--accent)] px-5 py-3.5 font-sans text-xs font-semibold text-[var(--accent-ink)] transition-all hover:brightness-105 active:scale-95 disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-[var(--radius-control)] bg-[var(--accent)] px-5 py-3.5 font-sans text-xs font-semibold text-[var(--accent-ink)] transition-all hover:brightness-105 active:scale-95 disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
               >
                 <Send size={14} />
                 <span>{status === 'sending' ? 'Dispatching...' : 'Send message'}</span>
@@ -341,7 +341,7 @@ export default function Contact() {
               <a
                 href={PERSONAL.resumeUrl}
                 download="Rajendra_Bist_Full_Stack_Developer.pdf"
-                className="inline-flex items-center justify-center gap-2 rounded-[--radius-control] border border-[var(--line-soft)] bg-[var(--bg-surface-2)] px-4 py-3.5 font-sans text-xs font-medium text-[var(--text-secondary)] transition-all hover:text-[var(--text-primary)] hover:border-[var(--accent)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                className="inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] border border-[var(--line-soft)] bg-[var(--bg-surface-2)] px-4 py-3.5 font-sans text-xs font-medium text-[var(--text-secondary)] transition-all hover:text-[var(--text-primary)] hover:border-[var(--accent)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
               >
                 <Download size={14} className="text-[var(--accent)]" />
                 <span>Download resume (PDF)</span>
@@ -358,10 +358,10 @@ export default function Contact() {
           <div className="flex flex-col justify-between gap-4 font-mono text-xs">
             <div className="space-y-3.5">
               {/* Email Card with Direct Copy Button */}
-              <div className="rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)]">
+              <div className="rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)]">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[--radius-control] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
                       <Mail size={16} />
                     </span>
                     <div className="min-w-0">
@@ -380,7 +380,7 @@ export default function Contact() {
                     type="button"
                     onClick={() => copyToClipboard(PERSONAL.email, 'email')}
                     aria-label="Copy email address"
-                    className="inline-flex items-center gap-1.5 rounded-[--radius-control] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-2.5 py-1.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-2.5 py-1.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
                   >
                     {copiedKey === 'email' ? (
                       <>
@@ -398,10 +398,10 @@ export default function Contact() {
               </div>
 
               {/* Phone Card with Click-to-Reveal and Copy */}
-              <div className="rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)]">
+              <div className="rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)]">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[--radius-control] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
                       <Phone size={16} />
                     </span>
                     <div className="min-w-0">
@@ -427,7 +427,7 @@ export default function Contact() {
                       type="button"
                       onClick={() => copyToClipboard(PERSONAL.phone, 'phone')}
                       aria-label="Copy phone number"
-                      className="inline-flex items-center gap-1.5 rounded-[--radius-control] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-2.5 py-1.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-2.5 py-1.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
                     >
                       {copiedKey === 'phone' ? (
                         <>
@@ -446,7 +446,7 @@ export default function Contact() {
                       type="button"
                       onClick={() => setPhoneRevealed(true)}
                       aria-label="Reveal full phone number"
-                      className="inline-flex items-center gap-1.5 rounded-[--radius-control] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-2.5 py-1.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-2.5 py-1.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
                     >
                       <Eye size={12} />
                       <span>Reveal</span>
@@ -460,10 +460,10 @@ export default function Contact() {
                 href={PERSONAL.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)]"
+                className="group flex items-center justify-between rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)]"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[--radius-control] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
                     <Linkedin size={16} />
                   </span>
                   <div className="min-w-0">
@@ -483,10 +483,10 @@ export default function Contact() {
                 href={PERSONAL.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)]"
+                className="group flex items-center justify-between rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)]"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[--radius-control] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--accent)]">
                     <Github size={16} />
                   </span>
                   <div className="min-w-0">
@@ -503,7 +503,7 @@ export default function Contact() {
             </div>
 
             {/* Work Authorization Notice */}
-            <div className="rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] p-4 text-[11px] text-[var(--text-tertiary)] leading-relaxed">
+            <div className="rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] p-4 text-[11px] text-[var(--text-tertiary)] leading-relaxed">
               <span className="font-semibold text-[var(--text-secondary)]">Work Authorization: </span>
               {PERSONAL.workAuthorization}
             </div>

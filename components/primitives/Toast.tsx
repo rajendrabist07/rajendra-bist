@@ -17,7 +17,7 @@ export const Toast: React.FC<ToastProps> = ({
     <div
       role="status"
       aria-live="polite"
-      className={`inline-flex items-center justify-between gap-4 px-4 py-2.5 bg-[var(--bg-surface-2)] border border-[var(--border-strong)] rounded-[--radius-control] shadow-xl text-sm text-[var(--text-primary)] font-mono ${className}`}
+      className={`inline-flex items-center justify-between gap-4 px-4 py-2.5 bg-[var(--bg-surface-2)] border border-[var(--border-strong)] rounded-[var(--radius-control)] shadow-xl text-sm text-[var(--text-primary)] font-mono ${className}`}
     >
       <div className="flex items-center gap-2">
         <span

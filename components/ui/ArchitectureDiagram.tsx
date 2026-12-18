@@ -50,15 +50,15 @@ export default function ArchitectureDiagram({
 
   const { nodes, edges, requestPath } = architecture;
 
-  // ViewBox coordinates: compact height when single-row to avoid excess empty space
+  // ViewBox coordinates: generous width & vertical space so edge labels never collide with nodes
   const hasLowerRow = nodes.some((n) => n.y > 60);
-  const W = 1020;
-  const H = hasLowerRow ? 210 : 140;
+  const W = 1200;
+  const H = hasLowerRow ? 230 : 165;
 
   // Map 0-100 coordinates to ViewBox pixels with generous horizontal padding
   const getNodePos = (node: ArchitectureNode) => ({
-    x: (node.x / 100) * (W - 160) + 80,
-    y: hasLowerRow ? (node.y / 100) * (H - 76) + 38 : H / 2 + 4,
+    x: (node.x / 100) * (W - 200) + 100,
+    y: hasLowerRow ? (node.y / 100) * (H - 86) + 46 : H / 2 + 16,
   });
 
   const activeNode = nodes.find((n) => n.id === activeNodeId);
@@ -67,7 +67,7 @@ export default function ArchitectureDiagram({
     <figure
       ref={containerRef}
       aria-label={`Architecture Diagram for ${projectTitle}`}
-      className="relative rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 sm:p-6 overflow-hidden"
+      className="relative rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 sm:p-6 overflow-hidden"
     >
       <div className="flex items-center justify-between mb-4 pb-2 border-b border-[var(--border-hairline)] font-mono text-xs">
         <div className="flex items-center gap-2">
@@ -90,7 +90,7 @@ export default function ArchitectureDiagram({
                 type="button"
                 onClick={() => setActiveNodeId(isActive ? null : node.id)}
                 aria-expanded={isActive}
-                className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-[--radius-control] border text-left transition-colors cursor-pointer ${
+                className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-[var(--radius-control)] border text-left transition-colors cursor-pointer ${
                   isActive
                     ? 'border-[var(--accent)] bg-[var(--bg-surface-3)]'
                     : 'border-[var(--border-hairline)] bg-[var(--bg-surface-2)]'
@@ -122,7 +122,7 @@ export default function ArchitectureDiagram({
 
       {/* Desktop SVG Diagram Canvas (>= 768px) */}
       <div className="hidden md:block relative w-full overflow-x-auto pb-1 select-none">
-        <div className={`relative w-full min-w-[680px] ${hasLowerRow ? 'aspect-[102/21]' : 'aspect-[102/14]'}`}>
+        <div className={`relative w-full min-w-[780px] ${hasLowerRow ? 'aspect-[120/23]' : 'aspect-[120/16.5]'}`}>
         <svg
           viewBox={`0 0 ${W} ${H}`}
           className="w-full h-full"
@@ -188,15 +188,25 @@ export default function ArchitectureDiagram({
                   }}
                 />
                 {edge.label && (
-                  <text
-                    x={(p1.x + p2.x) / 2}
-                    y={(p1.y + p2.y) / 2 - 10}
-                    textAnchor="middle"
-                    fill="var(--text-secondary)"
-                    className="font-mono text-[11px] select-none"
-                  >
-                    {edge.label}
-                  </text>
+                  <g>
+                    <rect
+                      x={(p1.x + p2.x) / 2 - 36}
+                      y={isCurved ? (p1.y + p2.y) / 2 - 18 : (p1.y + p2.y) / 2 - 44}
+                      width="72"
+                      height="16"
+                      rx="4"
+                      fill="var(--bg-surface-1)"
+                    />
+                    <text
+                      x={(p1.x + p2.x) / 2}
+                      y={isCurved ? (p1.y + p2.y) / 2 - 6 : (p1.y + p2.y) / 2 - 32}
+                      textAnchor="middle"
+                      fill="var(--text-secondary)"
+                      className="font-mono text-[11px] select-none"
+                    >
+                      {edge.label}
+                    </text>
+                  </g>
                 )}
               </g>
             );
@@ -264,7 +274,7 @@ export default function ArchitectureDiagram({
         {activeNode && (
           <div
             role="tooltip"
-            className="absolute bottom-2 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-xs rounded-[--radius-control] border border-[var(--border-strong)] bg-[var(--bg-surface-3)] p-2.5 shadow-xl font-mono text-xs text-[var(--text-secondary)] pointer-events-none z-20 animate-in fade-in zoom-in-95 duration-150"
+            className="absolute bottom-2 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-xs rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[var(--bg-surface-3)] p-2.5 shadow-xl font-mono text-xs text-[var(--text-secondary)] pointer-events-none z-20 animate-in fade-in zoom-in-95 duration-150"
           >
             <div className="flex items-center justify-between mb-1 text-[11px] font-bold text-[var(--text-primary)]">
               <span>{activeNode.label}</span>

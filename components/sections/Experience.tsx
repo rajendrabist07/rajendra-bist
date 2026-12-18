@@ -10,25 +10,27 @@ export default function Experience() {
     <section id="experience" className="relative py-20 md:py-28 border-b border-[var(--line-hair)]">
       <Container>
         <SectionHeader
-          title="Experience"
+          title="Projects timeline"
           description="Shipped software systems and engineering milestones."
         />
 
         {/* "Today" Live Marker */}
-        <div className="mt-12 flex items-center justify-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--line-soft)] bg-[var(--bg-surface-2)] px-4 py-1.5 font-sans text-xs text-[var(--text-primary)] shadow-sm">
+        <div className="mt-12 flex items-center justify-start">
+          <div className="inline-flex items-center gap-2 rounded-[var(--radius-pill)] border border-[var(--line-soft)] bg-[var(--bg-surface-2)] px-4 py-1.5 font-sans text-xs text-[var(--text-primary)] shadow-[var(--shadow-hairline)]">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--status-live)] opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--status-live)]" />
             </span>
             <span className="font-semibold text-[var(--text-primary)]">Today</span>
             <span className="text-[var(--text-tertiary)]">·</span>
-            <span className="text-[var(--text-secondary)]">{PORTFOLIO_CONFIG.identity.availability.formatted}</span>
+            <span className="text-[var(--text-secondary)]">
+              {PORTFOLIO_CONFIG.identity.availability.status} · {PORTFOLIO_CONFIG.identity.availability.noticePeriod}
+            </span>
           </div>
         </div>
 
         {/* Single Shipped Software Lane (Education lives exclusively in #credentials) */}
-        <div className="mt-10 max-w-4xl mx-auto space-y-6">
+        <div className="mt-10 w-full space-y-6">
           <h3 className="flex items-center gap-2 pb-3 border-b border-[var(--line-hair)] font-sans text-xs text-[var(--accent)] font-semibold">
             <Hammer size={15} />
             <span>Building · Shipped Software</span>
@@ -38,7 +40,7 @@ export default function Experience() {
             {PORTFOLIO_CONFIG.experience.map((item) => (
               <article
                 key={item.org}
-                className="rounded-[--radius-card] border border-[var(--line-soft)] bg-[var(--bg-surface-1)] p-5 flex flex-col justify-between transition-all hover:border-[var(--line-accent)] [box-shadow:var(--inner-highlight)] focus-within:ring-2 focus-within:ring-[var(--focus-ring)]"
+                className="rounded-[var(--radius-card)] border border-[var(--line-soft)] bg-[var(--bg-surface-1)] p-5 flex flex-col justify-between transition-all hover:border-[var(--line-accent)] [box-shadow:var(--inner-highlight)] focus-within:ring-2 focus-within:ring-[var(--focus-ring)]"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-1.5">
@@ -59,7 +61,7 @@ export default function Experience() {
                   <span className="font-mono text-[12px] text-[var(--text-tertiary)]">{item.role}</span>
                   <Link
                     href="#projects"
-                    className="inline-flex items-center gap-1 font-mono text-[12px] text-[var(--accent)] hover:underline"
+                    className="inline-flex items-center gap-1 font-mono text-[12px] text-[var(--accent)] hover:underline whitespace-nowrap shrink-0"
                   >
                     <span>Case File</span>
                     <ArrowUpRight size={12} />

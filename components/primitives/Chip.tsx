@@ -14,11 +14,11 @@ export const Chip: React.FC<ChipProps> = ({
 }) => {
   const variantStyles = {
     status:
-      'bg-[var(--status-live-dim)] text-[var(--status-live)] border border-[var(--status-live)]/30 font-sans text-xs rounded-[--radius-pill] px-3 py-1 font-medium inline-flex items-center gap-1.5',
+      'bg-[var(--status-live-dim)] text-[var(--status-live)] border border-[var(--status-live)]/30 font-sans text-xs rounded-[var(--radius-pill)] px-3 py-1 font-medium inline-flex items-center gap-1.5',
     tech:
-      'bg-[var(--bg-surface-2)] text-[var(--text-secondary)] border border-[var(--line-hair)] hover:border-[var(--line-accent)] hover:text-[var(--text-primary)] hover:-translate-y-px transition-all font-sans text-xs rounded-[--radius-control] px-2.5 py-0.5 inline-flex items-center gap-1.5 motion-reduce:transform-none',
+      'bg-[var(--bg-surface-2)] text-[var(--text-secondary)] border border-[var(--line-hair)] hover:border-[var(--line-accent)] hover:text-[var(--text-primary)] hover:-translate-y-px transition-all font-sans text-xs rounded-[var(--radius-control)] px-2.5 py-0.5 inline-flex items-center gap-1.5 motion-reduce:transform-none',
     blueprint:
-      'bg-[var(--accent-dim)] text-[var(--accent)] border border-[var(--line-accent)] font-sans text-xs px-2.5 py-0.5 rounded-[--radius-pill] font-medium inline-flex items-center gap-1.5',
+      'bg-[var(--accent-dim)] text-[var(--accent)] border border-[var(--line-accent)] font-sans text-xs px-2.5 py-0.5 rounded-[var(--radius-pill)] font-medium inline-flex items-center gap-1.5',
   }[variant];
 
   return (

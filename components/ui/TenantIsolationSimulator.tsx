@@ -27,13 +27,13 @@ export default function TenantIsolationSimulator() {
   );
 
   return (
-    <div className="rounded-[--radius-feature] border border-[var(--border-strong)] bg-[var(--bg-surface-2)] p-5 sm:p-6 font-mono text-xs">
+    <div className="rounded-[var(--radius-feature)] border border-[var(--border-strong)] bg-[var(--bg-surface-2)] p-5 sm:p-6 font-mono text-xs">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
         <div className="flex items-center gap-2 text-[var(--text-primary)]">
           <Shield size={16} className="text-[var(--status-live)]" />
           <span className="font-bold tracking-tight">PostgreSQL Row-Level Security (RLS) Simulator</span>
         </div>
-        <span className="rounded-[--radius-pill] border border-[var(--border-hairline)] bg-[var(--bg-surface-3)] px-2.5 py-0.5 text-[10px] text-[var(--text-tertiary)]">
+        <span className="rounded-[var(--radius-pill)] border border-[var(--border-hairline)] bg-[var(--bg-surface-3)] px-2.5 py-0.5 text-[10px] text-[var(--text-tertiary)]">
           Illustrative simulation
         </span>
       </div>
@@ -43,13 +43,13 @@ export default function TenantIsolationSimulator() {
         <div
           role="group"
           aria-label="Select active tenant session"
-          className="inline-flex rounded-[--radius-control] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-1"
+          className="inline-flex rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-1"
         >
           <button
             type="button"
             aria-pressed={activeTenant === "org_alpha"}
             onClick={() => setActiveTenant("org_alpha")}
-            className={`rounded-[--radius-control] px-3 py-1 text-xs font-semibold transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
+            className={`rounded-[var(--radius-control)] px-3 py-1 text-xs font-semibold transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
               activeTenant === "org_alpha"
                 ? "bg-[var(--accent)] text-[var(--accent-ink)]"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -61,7 +61,7 @@ export default function TenantIsolationSimulator() {
             type="button"
             aria-pressed={activeTenant === "org_beta"}
             onClick={() => setActiveTenant("org_beta")}
-            className={`rounded-[--radius-control] px-3 py-1 text-xs font-semibold transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
+            className={`rounded-[var(--radius-control)] px-3 py-1 text-xs font-semibold transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
               activeTenant === "org_beta"
                 ? "bg-[var(--accent)] text-[var(--accent-ink)]"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -72,7 +72,7 @@ export default function TenantIsolationSimulator() {
         </div>
       </div>
 
-      <div className="mt-4 rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-3 text-[11px] text-[var(--text-tertiary)]">
+      <div className="mt-4 rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-3 text-[11px] text-[var(--text-tertiary)]">
         <code>
           SELECT * FROM workflow_records WHERE tenant_id = current_setting(&apos;app.current_tenant_id&apos;);
         </code>

@@ -17,17 +17,17 @@ export default function CaseFile({ project }: CaseFileProps) {
   return (
     <article
       id={`project-${project.slug}`}
-      className={`relative rounded-[--radius-feature] border bg-[var(--bg-surface-1)] p-6 sm:p-8 lg:p-10 transition-all hover:border-[var(--line-accent)] [box-shadow:var(--inner-highlight)] ${
+      className={`relative rounded-[var(--radius-card)] border bg-[var(--bg-surface-1)] p-6 sm:p-8 lg:p-10 transition-colors duration-[var(--duration-micro)] hover:border-[var(--line-accent)] shadow-[var(--shadow-soft)] ${
         isLead
-          ? 'border-[var(--line-accent)] shadow-2xl ring-1 ring-[var(--accent-dim)]'
-          : 'border-[var(--line-soft)] shadow-lg'
+          ? 'border-[var(--line-accent)]'
+          : 'border-[var(--border-strong)]'
       }`}
     >
       {/* Top Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[var(--line-hair)]">
         <div className="flex flex-wrap items-center gap-3">
           <span
-            className={`font-sans text-xs px-2.5 py-1 rounded-[--radius-control] border ${
+            className={`font-sans text-xs px-2.5 py-1 rounded-[var(--radius-control)] border ${
               project.status === 'Live'
                 ? 'border-[var(--status-live)]/30 text-[var(--status-live)] bg-[var(--status-live-dim)] font-semibold'
                 : 'border-[var(--line-accent)] text-[var(--accent)] bg-[var(--accent-dim)] font-semibold'
@@ -43,7 +43,7 @@ export default function CaseFile({ project }: CaseFileProps) {
             {project.title}
           </h3>
           {isLead && (
-            <span className="font-sans text-[11px] text-[var(--accent)] bg-[var(--accent-dim)] px-2 py-0.5 rounded-[--radius-pill] border border-[var(--line-accent)]">
+            <span className="font-sans text-[11px] text-[var(--accent)] bg-[var(--accent-dim)] px-2 py-0.5 rounded-[var(--radius-pill)] border border-[var(--line-accent)]">
               Featured
             </span>
           )}
@@ -56,7 +56,7 @@ export default function CaseFile({ project }: CaseFileProps) {
               href={project.links.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[--radius-control] border border-[var(--line-hair)] bg-[var(--bg-surface-2)] text-[var(--text-primary)] hover:border-[var(--line-accent)] hover:text-[var(--accent)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--line-hair)] bg-[var(--bg-surface-2)] text-[var(--text-primary)] hover:border-[var(--line-accent)] hover:text-[var(--accent)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
               aria-label={`Live Site for ${project.title}`}
             >
               <span>Live Site</span>
@@ -68,7 +68,7 @@ export default function CaseFile({ project }: CaseFileProps) {
               href={project.links.code}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[--radius-control] border border-[var(--line-hair)] bg-[var(--bg-surface-2)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--line-hair)] bg-[var(--bg-surface-2)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
               aria-label={`Code repository for ${project.title}`}
             >
               <Github size={13} />
@@ -77,7 +77,7 @@ export default function CaseFile({ project }: CaseFileProps) {
           )}
           <Link
             href={project.links.caseStudy}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[--radius-control] bg-[var(--accent)] text-[var(--accent-ink)] font-semibold hover:brightness-105 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--accent)] text-[var(--accent-ink)] font-semibold hover:brightness-105 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
             aria-label={`Case study: ${project.title}`}
           >
             <span>Case Study</span>
@@ -95,7 +95,7 @@ export default function CaseFile({ project }: CaseFileProps) {
       {/* Problem -> Failure Mode & Resilience -> Verified Outcome */}
       {project.proofPoints && (
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div className="rounded-[--radius-card] border border-[var(--line-hair)] bg-[var(--bg-surface-2)] p-4">
+          <div className="rounded-[var(--radius-card)] border border-[var(--line-hair)] bg-[var(--bg-surface-2)] p-4">
             <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-tertiary)] block mb-1.5">
               01 · Problem
             </span>
@@ -103,7 +103,7 @@ export default function CaseFile({ project }: CaseFileProps) {
               {project.proofPoints.problem}
             </p>
           </div>
-          <div className="rounded-[--radius-card] border border-[var(--line-hair)] bg-[var(--bg-surface-2)] p-4">
+          <div className="rounded-[var(--radius-card)] border border-[var(--line-hair)] bg-[var(--bg-surface-2)] p-4">
             <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--accent)] block mb-1.5">
               02 · Failure Mode &amp; Resilience
             </span>
@@ -111,7 +111,7 @@ export default function CaseFile({ project }: CaseFileProps) {
               {project.proofPoints.resilience}
             </p>
           </div>
-          <div className="rounded-[--radius-card] border border-[var(--line-hair)] bg-[var(--bg-surface-2)] p-4">
+          <div className="rounded-[var(--radius-card)] border border-[var(--line-hair)] bg-[var(--bg-surface-2)] p-4">
             <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--status-live)] block mb-1.5">
               03 · Verified Outcome
             </span>
@@ -140,7 +140,7 @@ export default function CaseFile({ project }: CaseFileProps) {
 
           {/* Frontend UI Note with Repo File Path */}
           {project.frontendNote && (
-            <div className="mt-6 rounded-[--radius-card] border border-[var(--line-hair)] bg-[var(--bg-surface-2)] p-4 text-xs font-mono">
+            <div className="mt-6 rounded-[var(--radius-card)] border border-[var(--line-hair)] bg-[var(--bg-surface-2)] p-4 text-xs font-mono">
               <div className="flex items-center gap-2 text-[var(--text-primary)] font-semibold mb-1">
                 <FileCode size={14} className="text-[var(--accent)]" />
                 <span>Frontend Implementation:</span>
@@ -148,7 +148,7 @@ export default function CaseFile({ project }: CaseFileProps) {
               <p className="text-[var(--text-secondary)] leading-relaxed mb-2 font-sans">
                 {project.frontendNote.summary}
               </p>
-              <span className="text-[11px] text-[var(--text-tertiary)] bg-[var(--bg-surface-3)] px-2 py-0.5 rounded-[--radius-control] border border-[var(--line-hair)]">
+              <span className="text-[11px] text-[var(--text-tertiary)] bg-[var(--bg-surface-3)] px-2 py-0.5 rounded-[var(--radius-control)] border border-[var(--line-hair)]">
                 Source: {project.frontendNote.filePath}
               </span>
             </div>
@@ -156,7 +156,7 @@ export default function CaseFile({ project }: CaseFileProps) {
         </div>
 
         {/* Right Column: Key Decision & Tradeoff */}
-        <div className="lg:col-span-5 rounded-[--radius-card] border border-[var(--line-hair)] bg-[var(--bg-surface-2)] p-5 space-y-3">
+        <div className="lg:col-span-5 rounded-[var(--radius-card)] border border-[var(--line-hair)] bg-[var(--bg-surface-2)] p-5 space-y-3">
           <div className="flex items-center gap-2 text-xs font-sans text-[var(--accent)] font-semibold">
             <ShieldCheck size={15} />
             <span>Key Decision & Trade-Off</span>
@@ -184,7 +184,7 @@ export default function CaseFile({ project }: CaseFileProps) {
 
           {/* Collapsed-by-default System Design Disclosure (keyboard accessible) */}
           <details className="pt-3 border-t border-[var(--line-hair)] group">
-            <summary className="cursor-pointer select-none list-none flex items-center justify-between font-mono text-xs font-semibold text-[var(--accent)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded-[--radius-control] py-1">
+            <summary className="cursor-pointer select-none list-none flex items-center justify-between font-mono text-xs font-semibold text-[var(--accent)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded-[var(--radius-control)] py-1">
               <span>System design</span>
               <span aria-hidden="true" className="text-[var(--text-tertiary)] group-open:rotate-180 transition-transform">▾</span>
             </summary>
@@ -226,7 +226,7 @@ export default function CaseFile({ project }: CaseFileProps) {
       {project.screenshot && (
         <div className="mt-10">
           <CropMarks size={14}>
-            <div className="overflow-hidden rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)]">
+            <div className="overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)]">
               {/* Browser Mockup Chrome */}
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-surface-3)] px-4 py-2 text-xs font-mono text-[var(--text-tertiary)]">
                 <div className="flex items-center gap-2">
@@ -259,7 +259,7 @@ export default function CaseFile({ project }: CaseFileProps) {
                   alt={project.screenshot.alt}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-auto object-cover max-h-[500px]"
+                  className="w-full h-auto object-contain object-top"
                 />
               </picture>
             </div>
@@ -277,7 +277,7 @@ export default function CaseFile({ project }: CaseFileProps) {
           {project.evidence.map((ev) => (
             <div
               key={ev.label}
-              className="rounded-[--radius-card] border border-[var(--line-hair)] bg-[var(--bg-surface-2)] p-3 text-xs font-mono flex flex-col justify-between"
+              className="rounded-[var(--radius-card)] border border-[var(--line-hair)] bg-[var(--bg-surface-2)] p-3 text-xs font-mono flex flex-col justify-between"
             >
               <div>
                 <span className="text-[10px] text-[var(--text-tertiary)] block mb-1">

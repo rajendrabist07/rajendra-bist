@@ -137,7 +137,7 @@ export const PORTFOLIO_CONFIG = {
   ],
   experience: [
     {
-      role: 'Full-Stack Software Engineer',
+      role: 'Independent project · Sole author',
       org: 'Nexus AI Workspace',
       timeframe: 'Jul 2026 – Dec 2026',
       summary:
@@ -145,7 +145,7 @@ export const PORTFOLIO_CONFIG = {
       evidenceUrl: `https://github.com/rajendrabist07/nexus-ai-workspace/commit/${NEXUS_SHA}`,
     },
     {
-      role: 'Full-Stack Software Engineer',
+      role: 'Independent project · Sole author',
       org: 'DevGuard AI',
       timeframe: 'Jul 2026 – Aug 2026',
       summary:
@@ -153,11 +153,11 @@ export const PORTFOLIO_CONFIG = {
       evidenceUrl: `https://github.com/rajendrabist07/dev-guard-ai/commit/${DEVGUARD_SHA}`,
     },
     {
-      role: 'Full-Stack Software Engineer',
+      role: 'Independent project · Sole author',
       org: 'Sovereign (In Development)',
       timeframe: 'Oct 2026 – Present',
       summary:
-        'Engineering a multi-tenant B2B workflow platform in a Turborepo monorepo with fail-closed PostgreSQL FORCE ROW LEVEL SECURITY across 9 tables and Inngest approval gates.',
+        'Engineering a multi-tenant B2B workflow platform in a Turborepo monorepo with fail-closed PostgreSQL FORCE ROW LEVEL SECURITY across 10 tables (9 tenant-scoped + users) and Inngest approval gates.',
       evidenceUrl: `https://github.com/rajendrabist07/sovereign/commit/${SOVEREIGN_SHA}`,
     },
   ],
@@ -190,7 +190,7 @@ export const PORTFOLIO_CONFIG = {
       id: 'sovereign-rls',
       question: 'How does Sovereign isolate multi-tenant organization data?',
       answer:
-        'Sovereign enforces PostgreSQL FORCE ROW LEVEL SECURITY across 9 tenant-scoped tables so queries fail closed when app.tenant_id is unset, paired with an audit_log table that is append-only for the app_user database role and resumable Inngest approvals.',
+        'Sovereign enforces PostgreSQL FORCE ROW LEVEL SECURITY across 10 tables (9 tenant-scoped + users) so queries fail closed when app.tenant_id or app.clerk_id is unset, paired with an audit_log table that is append-only for the app_user database role and resumable Inngest approvals.',
     },
   ],
   caseStudies: [
@@ -455,12 +455,12 @@ export const PORTFOLIO_CONFIG = {
         problem:
           'Application-level WHERE tenant_id filters risk cross-tenant leaks if a query slips, and long agent runs lose state on timeouts.',
         resilience:
-          'PostgreSQL FORCE ROW LEVEL SECURITY across 9 tables fails closed when app.tenant_id is unset; append-only audit_log for app_user + Inngest approvals.',
+          'PostgreSQL FORCE ROW LEVEL SECURITY across 10 tables (9 tenant-scoped + users) fails closed when app.tenant_id or app.clerk_id is unset; append-only audit_log for app_user + Inngest approvals.',
         outcome:
           'Database-layer tenant isolation and resumable human-in-the-loop workflow orchestration in a Turborepo monorepo (In Development).',
       },
       constraints: [
-        'Tenant isolation is enforced at the database layer with PostgreSQL FORCE ROW LEVEL SECURITY on 9 tenant-scoped tables.',
+        'Tenant isolation is enforced at the database layer with PostgreSQL FORCE ROW LEVEL SECURITY on 10 tables (9 tenant-scoped + users).',
         'Agent workflows are resumable and support human-in-the-loop approvals before sensitive actions.',
         'LLM tool outputs are schema-validated before modifying persistent state.',
       ],
@@ -474,7 +474,7 @@ export const PORTFOLIO_CONFIG = {
         'Automated end-to-end integration tests across all approval and quota flows.',
       ],
       builtBullets: [
-        'PostgreSQL FORCE ROW LEVEL SECURITY across 9 tenant-scoped tables, failing closed when app.tenant_id is unset.',
+        'PostgreSQL FORCE ROW LEVEL SECURITY across 10 tables (9 tenant-scoped + users), failing closed when app.tenant_id or app.clerk_id is unset.',
         'Workflow execution with Inngest step functions and human-in-the-loop approvals that pause runs until authorized in the UI.',
         'Append-only audit_log for the app_user role enforced by database migration revoking UPDATE, DELETE, and TRUNCATE.',
       ],
@@ -538,14 +538,14 @@ export const PORTFOLIO_CONFIG = {
           'Next.js 16 + Clerk authenticates operator and attaches tenant context.',
           'tRPC API validates request payloads with Zod schemas.',
           'Inngest runs durable steps and pauses at step.waitForEvent for approvals.',
-          'PostgreSQL enforces FORCE ROW LEVEL SECURITY across 9 tenant tables.',
+          'PostgreSQL enforces FORCE ROW LEVEL SECURITY across 10 tables (9 tenant-scoped + users).',
           'Agent Loop executes bounded tool calls with <untrusted> input wrapping.',
         ],
         nodes: [
           { id: 'client', label: 'Browser Client', sublabel: 'Approvals UI', type: 'client', tooltip: 'Next.js operator & approval dashboard', x: 8, y: 38 },
           { id: 'trpc', label: 'Next.js + tRPC', sublabel: 'Clerk & Zod', type: 'service', tooltip: 'Typed API boundary with Clerk org session', x: 28, y: 38 },
           { id: 'inngest', label: 'Inngest Queue', sublabel: 'step.waitForEvent', type: 'queue', tooltip: 'Durable background steps & human approval pause', x: 50, y: 38 },
-          { id: 'postgres', label: 'PostgreSQL', sublabel: 'FORCE RLS (9 tables)', type: 'database', tooltip: 'Fail-closed row-level security & append-only audit_log', x: 72, y: 38 },
+          { id: 'postgres', label: 'PostgreSQL', sublabel: 'FORCE RLS (10 tables)', type: 'database', tooltip: 'Fail-closed row-level security & append-only audit_log', x: 72, y: 38 },
           { id: 'agent', label: 'Agent Loop', sublabel: 'Bounded Tool Calls', type: 'ai', tooltip: 'Groq tool-calling loop with hard iteration limits', x: 92, y: 38 },
         ],
         edges: [

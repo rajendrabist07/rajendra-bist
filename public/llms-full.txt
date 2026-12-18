@@ -103,4 +103,4 @@ Nexus AI Workspace enforces server-side role checks (OWNER, ADMIN, MEMBER, VIEWE
 DevGuard AI runs AST static checks across 13 CWE categories, OSV.dev CVE scans, and CI test-evidence checks before wrapping diff chunks in boundary delimiters for Groq or Gemini explanation, falling back to AST rules if model providers fail.
 
 ### How does Sovereign isolate multi-tenant organization data?
-Sovereign enforces PostgreSQL FORCE ROW LEVEL SECURITY across 9 tenant-scoped tables so queries fail closed when app.tenant_id is unset, paired with an audit_log table that is append-only for the app_user database role and resumable Inngest approvals.
+Sovereign enforces PostgreSQL FORCE ROW LEVEL SECURITY across 10 tables (9 tenant-scoped + users) so queries fail closed when app.tenant_id or app.clerk_id is unset, paired with an audit_log table that is append-only for the app_user database role and resumable Inngest approvals.

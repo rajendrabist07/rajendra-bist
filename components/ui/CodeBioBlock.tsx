@@ -79,7 +79,7 @@ export default function CodeBioBlock() {
   };
 
   return (
-    <div className="code-card overflow-hidden rounded-[--radius-feature] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] font-mono text-xs sm:text-sm shadow-2xl transition-all duration-200 hover:border-[var(--border-strong)]">
+    <div className="code-card overflow-hidden rounded-[var(--radius-feature)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] font-mono text-xs sm:text-sm shadow-2xl transition-all duration-200 hover:border-[var(--border-strong)]">
       {/* Titlebar */}
       <div className="flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-surface-1)] px-4 py-3">
         <div className="flex items-center gap-2">
@@ -94,7 +94,7 @@ export default function CodeBioBlock() {
         <button
           type="button"
           onClick={handleCopy}
-          className="flex items-center gap-1 rounded-[--radius-control] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)] transition-all duration-200 hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+          className="flex items-center gap-1 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)] transition-all duration-200 hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
           title="Copy config to clipboard"
           aria-label="Copy config to clipboard"
         >

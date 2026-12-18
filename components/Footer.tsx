@@ -73,9 +73,6 @@ export default function Footer() {
             >
               {PERSONAL.email}
             </a>
-            <p className="mt-2 text-[11px] text-[var(--text-tertiary)]">
-              New Delhi, India · Available for Delhi NCR &amp; Remote
-            </p>
 
             <div className="mt-5 flex gap-2.5">
               {SOCIAL_LINKS.map(({ icon: Icon, href, label }) => (
@@ -85,7 +82,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-[--radius-control] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--text-secondary)] transition-all duration-200 hover:border-[var(--border-strong)] hover:text-[var(--accent)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)]"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] text-[var(--text-secondary)] transition-all duration-200 hover:border-[var(--border-strong)] hover:text-[var(--accent)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus-ring)]"
                 >
                   <Icon size={16} />
                 </a>

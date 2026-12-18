@@ -19,7 +19,6 @@ import {
   SiGithubactions,
   SiVitest,
   SiTurborepo,
-  SiDocker,
   SiMongodb,
   SiFramer,
   type IconProps,
@@ -180,18 +179,12 @@ const STACK_DATA: StackItem[] = [
     context: 'REST API coursework (Vcare Technical Institute)',
   },
   {
-    name: 'Docker',
-    category: 'devops',
-    tier: 'Basics',
-    icon: SiDocker,
-    context: '',
-  },
-  {
     name: 'Linux CLI',
     category: 'devops',
     tier: 'Basics',
     icon: SiGit,
-    context: '',
+    context: 'Bash CI reproduction script (scripts/ci-local.sh)',
+    proofUrl: 'https://raw.githubusercontent.com/rajendrabist07/rajendra-bist/0c11042e545b68da67aca5ecf0c91a7874d17adb/scripts/ci-local.sh',
   },
   {
     name: 'MongoDB',
@@ -253,7 +246,7 @@ export default function Skills() {
           <div
             role="tablist"
             aria-label="Technology Stack Categories"
-            className="flex items-center gap-1.5 p-1 rounded-[--radius-card] bg-[var(--bg-surface-2)] border border-[var(--border-hairline)] w-max max-w-full font-mono text-xs"
+            className="flex items-center gap-1.5 p-1 rounded-[var(--radius-card)] bg-[var(--bg-surface-2)] border border-[var(--border-hairline)] w-max max-w-full font-mono text-xs"
           >
             {TABS.map((tab, idx) => {
               const isSelected = activeTab === tab.id;
@@ -270,7 +263,7 @@ export default function Skills() {
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => setActiveTab(tab.id)}
                   onKeyDown={(e) => handleKeyDown(e, idx)}
-                  className={`px-3.5 py-1.5 rounded-[--radius-control] transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
+                  className={`px-3.5 py-1.5 rounded-[var(--radius-control)] transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
                     isSelected
                       ? 'bg-[var(--bg-surface-1)] text-[var(--text-primary)] font-semibold shadow-sm border border-[var(--border-hairline)]'
                       : 'text-[var(--text-tertiary)] hover:text-[var(--text-primary)] border border-transparent'
@@ -296,11 +289,11 @@ export default function Skills() {
               <div
                 key={item.name}
                 tabIndex={0}
-                className="group rounded-[--radius-card] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                className="group rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-4 transition-all hover:border-[var(--border-strong)] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
               >
                 <div className="flex items-center justify-between mb-3">
                   {/* Real SVG brand logo: monochrome until hover/focus */}
-                  <div className="flex h-9 w-9 items-center justify-center rounded-[--radius-control] bg-[var(--bg-surface-2)] border border-[var(--border-hairline)] text-[var(--text-secondary)] transition-colors group-hover:text-[var(--accent)] group-focus-within:text-[var(--accent)]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-[var(--radius-control)] bg-[var(--bg-surface-2)] border border-[var(--border-hairline)] text-[var(--text-secondary)] transition-colors group-hover:text-[var(--accent)] group-focus-within:text-[var(--accent)]">
                     {Icon ? (
                       <Icon size={18} aria-hidden="true" />
                     ) : (
@@ -313,7 +306,7 @@ export default function Skills() {
 
                   {/* Subtle Tier Label */}
                   <span
-                    className={`font-mono text-[10px] px-2 py-0.5 rounded-[--radius-pill] border ${
+                    className={`font-mono text-[10px] px-2 py-0.5 rounded-[var(--radius-pill)] border ${
                       item.tier === 'Core'
                         ? 'border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-dim)] font-semibold'
                         : item.tier === 'Working'

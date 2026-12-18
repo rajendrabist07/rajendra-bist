@@ -97,12 +97,12 @@ export default function Process() {
                   <span className="font-bold text-[var(--accent)]">
                     {step.step}
                   </span>
-                  <span className="rounded-[--radius-control] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-2 py-0.5 text-[9px] text-[var(--accent)]">
+                  <span className="rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-2 py-0.5 text-[9px] text-[var(--accent)]">
                     {step.tag}
                   </span>
                 </div>
 
-                <div className="mt-5 inline-flex h-10 w-10 items-center justify-center rounded-[--radius-control] bg-[var(--bg-surface-2)] border border-[var(--border-hairline)] text-[var(--accent)] transition-all group-hover:border-[var(--border-strong)] group-hover:scale-105">
+                <div className="mt-5 inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] bg-[var(--bg-surface-2)] border border-[var(--border-hairline)] text-[var(--accent)] transition-all group-hover:border-[var(--border-strong)] group-hover:scale-105">
                   <Icon size={19} />
                 </div>
 

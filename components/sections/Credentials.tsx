@@ -21,15 +21,15 @@ export default function Credentials() {
             return (
               <article
                 key={card.degree}
-                className="rounded-[--radius-card] border border-[var(--line-soft)] bg-[var(--bg-surface-1)] p-6 flex flex-col justify-between transition-all hover:border-[var(--line-accent)] [box-shadow:var(--inner-highlight)] focus-within:ring-2 focus-within:ring-[var(--focus-ring)]"
+                className="rounded-[var(--radius-card)] border border-[var(--line-soft)] bg-[var(--bg-surface-1)] p-6 flex flex-col justify-between transition-all hover:border-[var(--line-accent)] [box-shadow:var(--inner-highlight)] focus-within:ring-2 focus-within:ring-[var(--focus-ring)]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[--radius-control] bg-[var(--bg-surface-2)] border border-[var(--line-hair)] text-[var(--accent)]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-[var(--bg-surface-2)] border border-[var(--line-hair)] text-[var(--accent)]">
                       <Icon size={18} />
                     </div>
                     {card.timeframe && (
-                      <span className="inline-flex items-center gap-1 font-mono text-xs text-[var(--text-tertiary)] bg-[var(--bg-surface-2)] px-2.5 py-1 rounded-[--radius-control]">
+                      <span className="inline-flex items-center gap-1 font-mono text-xs text-[var(--text-tertiary)] bg-[var(--bg-surface-2)] px-2.5 py-1 rounded-[var(--radius-control)]">
                         <Calendar size={12} aria-hidden="true" />
                         {card.timeframe}
                       </span>
@@ -61,7 +61,7 @@ export default function Credentials() {
                       href={card.verifyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--accent)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded-[--radius-control]"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--accent)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded-[var(--radius-control)]"
                     >
                       <span>Verify certificate</span>
                       <ExternalLink size={12} aria-hidden="true" />

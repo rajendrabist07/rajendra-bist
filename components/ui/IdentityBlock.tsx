@@ -27,7 +27,7 @@ export default function IdentityBlock({ highlightedHtml, rawCode }: IdentityBloc
   return (
     <div className="w-full">
       <CropMarks size={14}>
-        <div className="overflow-hidden rounded-[--radius-card] border border-[var(--border-strong)] bg-[var(--bg-surface-1)] shadow-xl">
+        <div className="overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-strong)] bg-[var(--bg-surface-1)] shadow-xl">
           {/* Header Bar */}
           <div className="flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-surface-2)] px-4 py-2.5 font-mono text-xs">
             <div className="flex items-center gap-2 text-[var(--text-secondary)]">
@@ -38,7 +38,7 @@ export default function IdentityBlock({ highlightedHtml, rawCode }: IdentityBloc
             <button
               type="button"
               onClick={handleCopy}
-              className="flex items-center gap-1.5 rounded-[--radius-control] border border-[var(--border-hairline)] bg-[var(--bg-surface-3)] px-2.5 py-1 text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+              className="flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--bg-surface-3)] px-2.5 py-1 text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
               aria-label={copied ? 'Code copied to clipboard' : 'Copy identity specification code'}
             >
               {copied ? (

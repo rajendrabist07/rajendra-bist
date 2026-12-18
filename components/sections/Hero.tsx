@@ -103,13 +103,13 @@ export default function Hero() {
             </ul>
 
             {/* Verified Social & Contact Links */}
-            <div className="flex items-center gap-5 pt-4 text-[var(--text-secondary)]">
+            <div className="flex items-center gap-4 pt-3 -ml-1.5 text-[var(--text-secondary)]">
               <Tooltip content="GitHub Profile: @rajendrabist07">
                 <a
                   href={FACTS.contact.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[var(--text-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded-[--radius-control] p-1.5"
+                  className="hover:text-[var(--text-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded-[var(--radius-control)] p-1.5"
                   aria-label="GitHub Profile"
                 >
                   <Icon name="github" size={20} />
@@ -121,7 +121,7 @@ export default function Hero() {
                   href={FACTS.contact.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[var(--text-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded-[--radius-control] p-1.5"
+                  className="hover:text-[var(--text-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded-[var(--radius-control)] p-1.5"
                   aria-label="LinkedIn Profile"
                 >
                   <Icon name="linkedin" size={20} />
@@ -131,7 +131,7 @@ export default function Hero() {
               <Tooltip content="Direct Email: rajendrabist396@gmail.com">
                 <a
                   href={`mailto:${FACTS.contact.email}`}
-                  className="hover:text-[var(--text-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded-[--radius-control] p-1.5"
+                  className="hover:text-[var(--text-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded-[var(--radius-control)] p-1.5"
                   aria-label="Email Rajendra Bist"
                 >
                   <Icon name="mail" size={20} />
@@ -149,7 +149,7 @@ export default function Hero() {
               style={tiltStyle}
             >
               <CropMarks size={18}>
-                <div className="relative aspect-[4/5] w-full rounded-[--radius-control] overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface-2)]">
+                <div className="relative aspect-[4/5] w-full rounded-[var(--radius-control)] overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface-2)]">
                   <picture>
                     <source
                       media="(max-width: 640px)"
@@ -180,13 +180,6 @@ export default function Hero() {
                       className="w-full h-full object-cover object-top"
                     />
                   </picture>
-
-                  {/* Static solid location chip */}
-                  <div className="absolute bottom-3 right-3 pointer-events-none">
-                    <Annotation className="!bg-[var(--bg-surface-1)] !text-[var(--text-primary)] !border-[var(--line-soft)] shadow-sm">
-                      {PORTFOLIO_CONFIG.identity.timezoneChip}
-                    </Annotation>
-                  </div>
                 </div>
               </CropMarks>
             </div>

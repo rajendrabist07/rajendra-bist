@@ -42,12 +42,12 @@ export default function ProjectsIndexPage() {
             <Link
               key={study.slug}
               href={`/projects/${study.slug}`}
-              className="group flex flex-col justify-between rounded-[--radius-feature] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-6 transition-all hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+              className="group flex flex-col justify-between rounded-[var(--radius-feature)] border border-[var(--border-hairline)] bg-[var(--bg-surface-1)] p-6 transition-all hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span
-                    className={`font-mono text-[11px] px-2 py-0.5 rounded-[--radius-control] border ${
+                    className={`font-mono text-[11px] px-2 py-0.5 rounded-[var(--radius-control)] border ${
                       study.status === 'Live'
                         ? 'border-[var(--status-live)] text-[var(--status-live)] bg-[var(--status-live-dim)]'
                         : 'border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-dim)]'

@@ -191,7 +191,7 @@ CREATE POLICY tenant_isolation ON tenants
             <Chip variant="blueprint">Deployed Services: 2</Chip>
             <Annotation>New Delhi, India</Annotation>
             <Tooltip content="Live in New Delhi, India (IST UTC+5:30)">
-              <button className="px-3 py-1 font-mono text-xs text-[var(--text-secondary)] border border-[var(--border-hairline)] rounded-[--radius-control] hover:border-[var(--border-strong)] cursor-help">
+              <button className="px-3 py-1 font-mono text-xs text-[var(--text-secondary)] border border-[var(--border-hairline)] rounded-[var(--radius-control)] hover:border-[var(--border-strong)] cursor-help">
                 Hover for Tooltip
               </button>
             </Tooltip>
@@ -273,7 +273,7 @@ CREATE POLICY tenant_isolation ON tenants
           <div className="flex flex-col sm:flex-row items-center gap-8">
             <div className="w-64 max-w-[400px]">
               <CropMarks size={18}>
-                <div className="relative aspect-[4/5] w-full rounded-[--radius-control] overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface-2)]">
+                <div className="relative aspect-[4/5] w-full rounded-[var(--radius-control)] overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface-2)]">
                   <Image
                     src="/images/rajendra-bist-portrait.webp"
                     alt="Rajendra Bist"
@@ -281,7 +281,7 @@ CREATE POLICY tenant_isolation ON tenants
                     sizes="(max-width: 640px) 100vw, 256px"
                     className="object-cover object-top"
                   />
-                  <div className="absolute bottom-2 right-2 bg-[var(--bg-page)] border border-[var(--border-strong)] px-2 py-0.5 rounded-[--radius-control] font-mono text-[10px] text-[var(--accent)]">
+                  <div className="absolute bottom-2 right-2 bg-[var(--bg-page)] border border-[var(--border-strong)] px-2 py-0.5 rounded-[var(--radius-control)] font-mono text-[10px] text-[var(--accent)]">
                     New Delhi, India
                   </div>
                 </div>
