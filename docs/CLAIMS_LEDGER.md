@@ -69,7 +69,7 @@ Every claim on the portfolio and resume must trace to a real file path and commi
 
 | Claim | File Path | Commit SHA | Status | Honest Wording |
 | :--- | :--- | :--- | :--- | :--- |
-| 3-tier model failover router (Groq -> Gemini -> AST rules) | `lib/agent/router.ts` | `7bd7b2333d3ef942fc2f3056d2e3eded322df44b` | **Verified** | Falls back from Groq to Gemini to deterministic AST rule engine. |
+| 3-tier model failover router (Groq -> Gemini -> AST rules) | `lib/agent/providers/resilient-provider.ts` | `7bd7b2333d3ef942fc2f3056d2e3eded322df44b` | **Verified** | Falls back from Groq to Gemini to deterministic AST rule engine. |
 | Runtime Zod schemas for webhook payloads & findings | `lib/validation/schemas.ts` | `7bd7b2333d3ef942fc2f3056d2e3eded322df44b` | **Verified** | Validates GitHub webhook payloads and structured finding outputs. |
 | Offline eval runner | `evals/run-eval.ts` | `7bd7b2333d3ef942fc2f3056d2e3eded322df44b` | **Verified** | Runs offline benchmark evaluations (`--gate`, `--update-baseline`). |
 | HMAC webhook signature verification tests | `__tests__/github/webhook-verify.test.ts` | `7bd7b2333d3ef942fc2f3056d2e3eded322df44b` | **Verified** | Unit tests covering HMAC signature verification and replay checks. |

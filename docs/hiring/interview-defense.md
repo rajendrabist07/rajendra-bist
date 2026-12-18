@@ -35,7 +35,7 @@ Every answer below is grounded in verified code from `/tmp/hiring-verify/` (`nex
    - Asking an LLM to invent vulnerabilities from raw diffs causes false positives. Running 13 CWE AST rules (`lib/agent/tools/ast-analyzer.ts` + `trojan-source.ts`) and OSV.dev CVE scans first gives the model verified findings to explain.
 2. **What do the random nonce diff delimiters stop—and what do they NOT stop?**
    - Wrapping diff chunks in random per-request boundary delimiters helps separate untrusted PR code/comments from system instructions. It reduces injection risk, but does not mathematically guarantee immunity if a model ignores instructions—which is why deterministic AST/CVE findings are never overwritten by LLM text.
-3. **How does the 3-tier failover router work (`lib/agent/router.ts`)?**
+3. **How does the 3-tier failover router work (`lib/agent/providers/resilient-provider.ts`)?**
    - Tries Groq first, falls over to Gemini on failure/timeout, and falls back to deterministic AST rules if both model providers are unavailable.
 4. **How are GitHub webhooks authenticated?**
    - Verifies `X-Hub-Signature-256` with HMAC-SHA256 using `crypto.timingSafeEqual` and checks replay protection (`__tests__/github/webhook-verify.test.ts`).

@@ -36,7 +36,7 @@ Plain-English explanations and likely technical follow-up questions for every pu
 ## 2. DevGuard AI (`rajendrabist07/dev-guard-ai`)
 
 ### Static Analysis Before LLM + 3-Tier Failover Router
-- **Explanation:** When a GitHub PR webhook arrives, DevGuard AI verifies the `X-Hub-Signature-256` HMAC signature, applies Upstash Redis rate limiting, and runs AST static linting and OSV.dev CVE checks first. The 3-tier router (`lib/agent/router.ts`) tries Groq, then Gemini, and finally falls back to deterministic AST rules.
+- **Explanation:** When a GitHub PR webhook arrives, DevGuard AI verifies the `X-Hub-Signature-256` HMAC signature, applies Upstash Redis rate limiting, and runs AST static linting and OSV.dev CVE checks first. The 3-tier router (`lib/agent/providers/resilient-provider.ts`) tries Groq, then Gemini, and finally falls back to deterministic AST rules.
 - **Likely Follow-Up:** *"If both Groq and Gemini are down, what does the PR review actually contain?"*
 - **Honest Answer:** The AST and CVE checks still run and produce deterministic severity-tagged findings; only the natural-language explanation layer falls back to template formatting from the rule engine.
 

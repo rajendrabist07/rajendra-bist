@@ -111,7 +111,7 @@ export const PORTFOLIO_CONFIG = {
       number: '04',
       title: 'Resilient Fallbacks',
       description: 'Multi-provider model fallback routing and deterministic local modes.',
-      evidence: 'DevGuard router.ts · Nexus lib/ai/providers.ts',
+      evidence: 'DevGuard resilient-provider.ts · Nexus lib/ai/providers.ts',
     },
   ],
   education: [
@@ -375,7 +375,7 @@ export const PORTFOLIO_CONFIG = {
         {
           label: 'Model Failover Router',
           value: '3-tier router (Groq -> Gemini -> AST rules)',
-          source: `https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/${DEVGUARD_SHA}/lib/agent/router.ts`,
+          source: `https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/${DEVGUARD_SHA}/lib/agent/providers/resilient-provider.ts`,
           verifiedOn: '2026-12-02',
         },
         {

@@ -52,7 +52,7 @@ I focus on failure-mode resilience: runtime Zod schema validation, reversible mi
   - The rule-based fallback detects patterns covered by the 13 maintained CWE AST rules rather than cross-module business logic bugs.
   - Live GitHub PR comment posting requires configured GitHub App installation credentials.
 - Pinned Source Evidence:
-  - Model Failover Router: 3-tier router (Groq -> Gemini -> AST rules) (https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/7bd7b2333d3ef942fc2f3056d2e3eded322df44b/lib/agent/router.ts)
+  - Model Failover Router: 3-tier router (Groq -> Gemini -> AST rules) (https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/7bd7b2333d3ef942fc2f3056d2e3eded322df44b/lib/agent/providers/resilient-provider.ts)
   - Runtime Schema Validation: Zod schemas for webhook payloads and findings (https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/7bd7b2333d3ef942fc2f3056d2e3eded322df44b/lib/validation/schemas.ts)
   - Automated Eval Runner: Offline evaluation benchmark suite (https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/7bd7b2333d3ef942fc2f3056d2e3eded322df44b/evals/run-eval.ts)
   - Webhook Signature Auth: HMAC verification suite with replay defense (https://raw.githubusercontent.com/rajendrabist07/dev-guard-ai/7bd7b2333d3ef942fc2f3056d2e3eded322df44b/__tests__/github/webhook-verify.test.ts)

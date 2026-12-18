@@ -90,7 +90,8 @@ export default function Contact() {
     }
 
     setErrors(errs);
-    return Object.keys(errs).length === 0;
+    const firstInvalid = (['name', 'email', 'message'] as const).find((key) => Boolean(errs[key]));
+    return firstInvalid ?? null;
   };
 
   const updateField = (field: keyof typeof form, value: string) => {
@@ -102,9 +103,11 @@ export default function Contact() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!validateForm()) {
+    const firstInvalid = validateForm();
+    if (firstInvalid) {
       setStatus('error');
       setFeedback('Please resolve the highlighted errors below before submitting.');
+      document.getElementById(`contact-${firstInvalid}`)?.focus();
       return;
     }
 
