@@ -78,18 +78,18 @@ async function run() {
   fs.writeFileSync('app/apple-icon.png', b180);
   fs.writeFileSync('public/apple-touch-icon.png', b180);
 
-  // 4. Generate app/icon.png (512x512) and manifest icons
+  // 4. Generate app/icon.png (192x192) and manifest icons
   const b192 = await sharp(croppedBuffer).resize(192, 192).png().toBuffer();
   const b512 = await sharp(croppedBuffer).resize(512, 512).png().toBuffer();
   fs.writeFileSync('public/icon-192.png', b192);
   fs.writeFileSync('public/icon-512.png', b512);
   fs.writeFileSync('public/icon-maskable-512.png', b512);
-  fs.writeFileSync('app/icon.png', b512);
+  fs.writeFileSync('app/icon.png', b192);
 
   console.log('✓ Successfully generated:');
   console.log('  - app/favicon.ico, public/favicon.ico (16, 32, 48 multi-size)');
   console.log('  - app/apple-icon.png, public/apple-touch-icon.png (180x180)');
-  console.log('  - app/icon.png (512x512)');
+  console.log('  - app/icon.png (192x192)');
   console.log('  - public/favicon-16x16.png, favicon-32x32.png, favicon-48x48.png');
   console.log('  - public/icon-192.png, public/icon-512.png, public/icon-maskable-512.png');
   console.log('  - docs/seo/monogram-16.png, monogram-32.png, monogram-48.png');
