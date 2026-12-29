@@ -209,14 +209,16 @@ describe('Phase 7: SEO, GEO & Metadata Integrity Test Suite', () => {
       expect(dateStrings.size).toBeGreaterThan(1);
     });
 
-    it('robots.txt references sitemap and disallows /api/ while allowing crawlable pages', () => {
+    it('robots.txt references sitemap and disallows /api/ and /dev/ in a single rule', () => {
       const config = robots();
       expect(config.sitemap).toContain(`${SITE_URL}/sitemap.xml`);
       const rules = Array.isArray(config.rules) ? config.rules : [config.rules];
-      const generalRule = rules.find((r) => r.userAgent === '*');
-      expect(generalRule).toBeDefined();
+      expect(rules).toHaveLength(1);
+      const generalRule = rules[0];
+      expect(generalRule?.userAgent).toBe('*');
       expect(generalRule?.allow).toBe('/');
       expect(generalRule?.disallow).toContain('/api/');
+      expect(generalRule?.disallow).toContain('/dev/');
     });
   });
 });
