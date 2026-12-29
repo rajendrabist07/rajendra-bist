@@ -84,7 +84,6 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
@@ -141,10 +140,9 @@ const jsonLdGraph = {
       ],
       url: SITE_URL,
       mainEntityOfPage: webPageId,
-      image: `${SITE_URL}/images/rajendra-bist-portrait.webp`,
+      image: `${SITE_URL}/images/rajendra-bist-square.jpg`,
       jobTitle: PERSONAL.role,
       description: SITE_DESCRIPTION,
-      telephone: "+91-8700918036",
       seeks: {
         "@type": "Demand",
         name: "Full-Stack Developer & Backend Engineering Roles in Delhi NCR & Remote",
@@ -236,7 +234,7 @@ const jsonLdGraph = {
       },
       primaryImageOfPage: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/images/rajendra-bist-portrait.webp`,
+        url: `${SITE_URL}/images/rajendra-bist-square.jpg`,
       },
       breadcrumb: {
         "@id": `${SITE_URL}/#breadcrumb`,

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const SVG_PATH = path.resolve('public/favicon.svg');
+const PORTRAIT_PATH = path.resolve('public/images/rajendra-bist-portrait.png');
 const DOCS_SEO_DIR = path.resolve('docs/seo');
 fs.mkdirSync(DOCS_SEO_DIR, { recursive: true });
 
@@ -37,14 +37,25 @@ async function createIcoFromPngs(pngBuffers) {
 }
 
 async function run() {
-  console.log('Generating crisp static favicon suite from public/favicon.svg...');
+  console.log('Generating portrait favicon suite from public/images/rajendra-bist-portrait.png...');
 
-  const svgBuffer = fs.readFileSync(SVG_PATH);
+  const meta = await sharp(PORTRAIT_PATH).metadata();
+  const width = meta.width ?? 0;
+  const height = meta.height ?? 0;
+  const side = Math.round(width * 0.62);
+  const left = Math.round(width * 0.18);
+  const top = Math.round(height * 0.12);
+
+  console.log(`Source: ${width}x${height} -> square crop: left=${left}, top=${top}, side=${side}`);
+
+  const croppedBuffer = await sharp(PORTRAIT_PATH)
+    .extract({ left, top, width: side, height: side })
+    .toBuffer();
 
   // 1. Generate 16x16, 32x32, 48x48 PNGs
-  const b16 = await sharp(svgBuffer).resize(16, 16).png().toBuffer();
-  const b32 = await sharp(svgBuffer).resize(32, 32).png().toBuffer();
-  const b48 = await sharp(svgBuffer).resize(48, 48).png().toBuffer();
+  const b16 = await sharp(croppedBuffer).resize(16, 16).png().toBuffer();
+  const b32 = await sharp(croppedBuffer).resize(32, 32).png().toBuffer();
+  const b48 = await sharp(croppedBuffer).resize(48, 48).png().toBuffer();
 
   fs.writeFileSync('public/favicon-16x16.png', b16);
   fs.writeFileSync('public/favicon-32x32.png', b32);
@@ -53,7 +64,7 @@ async function run() {
   fs.writeFileSync(path.join(DOCS_SEO_DIR, 'monogram-32.png'), b32);
   fs.writeFileSync(path.join(DOCS_SEO_DIR, 'monogram-48.png'), b48);
 
-  // 2. Generate multi-size app/favicon.ico
+  // 2. Generate multi-size app/favicon.ico and public/favicon.ico
   const icoBuffer = await createIcoFromPngs([
     { width: 16, height: 16, buffer: b16 },
     { width: 32, height: 32, buffer: b32 },
@@ -63,22 +74,23 @@ async function run() {
   fs.writeFileSync('public/favicon.ico', icoBuffer);
 
   // 3. Generate apple-icon (180x180)
-  const b180 = await sharp(svgBuffer).resize(180, 180).png().toBuffer();
+  const b180 = await sharp(croppedBuffer).resize(180, 180).png().toBuffer();
   fs.writeFileSync('app/apple-icon.png', b180);
   fs.writeFileSync('public/apple-touch-icon.png', b180);
 
   // 4. Generate app/icon.png (512x512) and manifest icons
-  const b192 = await sharp(svgBuffer).resize(192, 192).png().toBuffer();
-  const b512 = await sharp(svgBuffer).resize(512, 512).png().toBuffer();
+  const b192 = await sharp(croppedBuffer).resize(192, 192).png().toBuffer();
+  const b512 = await sharp(croppedBuffer).resize(512, 512).png().toBuffer();
   fs.writeFileSync('public/icon-192.png', b192);
   fs.writeFileSync('public/icon-512.png', b512);
   fs.writeFileSync('public/icon-maskable-512.png', b512);
   fs.writeFileSync('app/icon.png', b512);
 
   console.log('✓ Successfully generated:');
-  console.log('  - app/favicon.ico (16, 32, 48 multi-size)');
-  console.log('  - app/apple-icon.png (180x180)');
+  console.log('  - app/favicon.ico, public/favicon.ico (16, 32, 48 multi-size)');
+  console.log('  - app/apple-icon.png, public/apple-touch-icon.png (180x180)');
   console.log('  - app/icon.png (512x512)');
+  console.log('  - public/favicon-16x16.png, favicon-32x32.png, favicon-48x48.png');
   console.log('  - public/icon-192.png, public/icon-512.png, public/icon-maskable-512.png');
   console.log('  - docs/seo/monogram-16.png, monogram-32.png, monogram-48.png');
 }
